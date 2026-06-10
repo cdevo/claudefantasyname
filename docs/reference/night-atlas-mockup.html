@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Night Atlas — Design Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#0A0E2A; --bg-night:#131845; --bg-surface:#1C2356; --bg-surface-2:#252C68;
+  --accent-magenta:#E54B9B; --accent-magenta-hi:#FF6BB5; --accent-pink:#FF8FCF; --accent-glow:#FFB3DC;
+  --cyan:#5CD1FF; --cyan-hi:#8FE5FF; --cyan-pale:#C2F0FF;
+  --text:#F0E6FF; --text-2:#B8AED8; --muted:#8077A8;
+  --border-subtle:rgba(255,255,255,.08); --border-default:rgba(255,255,255,.15);
+  --glow-cyan:0 0 20px rgba(92,209,255,.5); --glow-cyan-soft:0 0 12px rgba(92,209,255,.3);
+  --glow-mag:0 0 20px rgba(229,75,155,.5); --glow-mag-soft:0 0 12px rgba(229,75,155,.3);
+  --font-display:'Pixelify Sans','VT323',monospace;
+  --font-body:'EB Garamond','Crimson Pro',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg-deep);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.7;overflow-x:hidden}
+::selection{background:rgba(229,75,155,.4)}
+button{font-family:inherit;cursor:pointer}
+.px{image-rendering:pixelated}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;background:linear-gradient(180deg,rgba(10,14,42,.85),rgba(10,14,42,0));backdrop-filter:blur(2px)}
+.wordmark{font-family:var(--font-display);font-size:20px;letter-spacing:.06em;color:var(--text);text-decoration:none;display:flex;gap:9px;align-items:center}
+.wordmark .star{color:var(--cyan);text-shadow:var(--glow-cyan-soft)}
+.satchel{font-family:var(--font-display);font-size:14px;letter-spacing:.05em;color:var(--text-2);background:rgba(28,35,86,.6);
+  border:1px solid var(--border-subtle);border-radius:999px;padding:7px 16px;display:flex;gap:8px;align-items:center;transition:all .2s}
+.satchel.bump{border-color:rgba(229,75,155,.5);color:var(--accent-pink);box-shadow:var(--glow-mag-soft)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;
+  background:linear-gradient(180deg,#070a22 0%,var(--bg-deep) 38%,var(--bg-night) 78%,#182056 100%)}
+.layer{position:absolute;left:-4%;width:108%;will-change:transform}
+.stars1,.stars2{position:absolute;inset:0;border-radius:50%}
+.stars1{width:2px;height:2px;background:transparent;box-shadow:8vw 12vh #C2F0FF,22vw 8vh #8FE5FF,31vw 22vh #C2F0FFcc,44vw 6vh #fff9,57vw 16vh #8FE5FF,66vw 9vh #C2F0FF,78vw 19vh #fff8,88vw 7vh #8FE5FF,94vw 24vh #C2F0FFaa,15vw 30vh #fff6,50vw 28vh #C2F0FF99,72vw 31vh #8FE5FFbb,38vw 14vh #C2F0FF,84vw 36vh #fff7,5vw 25vh #8FE5FF99}
+.stars2{width:1px;height:1px;background:transparent;opacity:.7;box-shadow:11vw 18vh #fff,26vw 27vh #C2F0FF,36vw 9vh #fff,48vw 21vh #8FE5FF,61vw 30vh #fff,70vw 14vh #C2F0FF,81vw 26vh #fff,91vw 13vh #C2F0FF,18vw 6vh #fff,55vw 11vh #fff,76vw 5vh #C2F0FF,96vw 33vh #fff,42vw 33vh #fff,8vw 34vh #C2F0FF}
+.tw{animation:twinkle 4.5s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.85}50%{opacity:.45}}
+.moon{position:absolute;top:11vh;right:14vw;width:74px;height:74px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#E8FBFF 0%,var(--cyan-pale) 38%,var(--cyan) 72%,transparent 74%);
+  box-shadow:0 0 46px 14px rgba(92,209,255,.35),0 0 120px 50px rgba(92,209,255,.12)}
+.ridge{bottom:0;height:46vh}
+.ridge svg{width:100%;height:100%;display:block}
+.r-far path{fill:#11163d}.r-mid path{fill:#0d1133}.r-near path{fill:#080b26}
+.citylight{position:absolute;bottom:24vh;left:30%;width:5px;height:5px;border-radius:50%;background:var(--cyan-hi);
+  box-shadow:0 0 12px 4px rgba(92,209,255,.7);animation:twinkle 3.2s ease-in-out infinite}
+.fg-trees{bottom:-2px;height:17vh;display:flex;align-items:flex-end;gap:0;filter:drop-shadow(0 -2px 8px rgba(0,0,0,.5))}
+.tree{width:7%;background:#05071c;clip-path:polygon(50% 0,68% 34%,58% 34%,78% 66%,64% 66%,92% 100%,8% 100%,36% 66%,22% 66%,42% 34%,32% 34%)}
+.tree:nth-child(2n){height:78%}.tree:nth-child(2n+1){height:100%}.tree:nth-child(3n){height:62%}
+#motes{position:absolute;inset:0;pointer-events:none}
+.hero-bloom{position:absolute;width:340px;height:340px;border-radius:50%;pointer-events:none;opacity:.55;
+  background:radial-gradient(circle,rgba(92,209,255,.12) 0%,transparent 70%);transform:translate(-50%,-50%)}
+.hero-content{position:relative;z-index:5;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px}
+h1.title{font-family:var(--font-display);font-weight:600;font-size:clamp(44px,8.5vw,86px);letter-spacing:.015em;line-height:1.05;
+  text-shadow:0 2px 8px rgba(0,0,0,.6),var(--glow-cyan-soft);opacity:0;animation:bloomIn .9s .25s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes bloomIn{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+.tagline{margin-top:14px;font-size:clamp(17px,2.4vw,23px);color:var(--text-2);font-style:italic;opacity:0;animation:bloomIn .9s .55s cubic-bezier(.16,1,.3,1) forwards}
+.searchbox{margin-top:34px;width:min(520px,92%);display:flex;align-items:center;gap:12px;background:rgba(19,24,69,.78);
+  border:1px solid rgba(229,75,155,.45);border-radius:6px;padding:15px 20px;box-shadow:var(--glow-mag-soft);
+  opacity:0;animation:bloomIn .9s .8s cubic-bezier(.16,1,.3,1) forwards}
+.searchbox span.icn{color:var(--accent-pink)}
+.searchbox input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:var(--font-body);font-size:17px}
+.searchbox input::placeholder{color:var(--muted)}
+.chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;opacity:0;animation:bloomIn .9s 1s forwards}
+.chip{font-family:var(--font-display);font-size:13.5px;letter-spacing:.05em;color:var(--text-2);background:rgba(28,35,86,.55);
+  border:1px solid var(--border-subtle);border-radius:999px;padding:7px 15px;transition:all .2s;text-decoration:none}
+.chip:hover{border-color:rgba(229,75,155,.55);color:var(--text);box-shadow:var(--glow-mag-soft);transform:translateY(-1px)}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:5;font-family:var(--font-display);
+  font-size:12px;letter-spacing:.18em;color:var(--muted);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0);opacity:.7}50%{transform:translate(-50%,7px);opacity:1}}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.inner{max-width:1180px;margin:0 auto;padding:96px 26px}
+.eyebrow{font-family:var(--font-display);font-size:13px;letter-spacing:.22em;color:var(--cyan);text-shadow:var(--glow-cyan-soft);text-transform:uppercase}
+h2{font-family:var(--font-display);font-weight:500;font-size:clamp(28px,4vw,38px);margin:10px 0 8px}
+.sub{color:var(--text-2);max-width:62ch}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- REALMS / DIORAMAS ---------- */
+.realms{background:linear-gradient(180deg,#182056 0%,var(--bg-night) 30%,var(--bg-deep) 100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px;margin-top:44px}
+.card{position:relative;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden;
+  transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,border-color .25s;text-decoration:none;color:inherit;display:block}
+.card:hover{transform:translateY(-3px);border-color:rgba(229,75,155,.4);box-shadow:0 4px 16px rgba(0,0,0,.4),var(--glow-mag-soft)}
+.dio{position:relative;height:172px;overflow:hidden;background:linear-gradient(180deg,#0a0f30,#141a4a)}
+.dio>div{position:absolute;will-change:transform;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.card:hover .d1{transform:translateX(-4px)}.card:hover .d2{transform:translateX(4px)}.card:hover .d3{transform:translateX(8px)}
+.cbody{padding:22px 24px 24px}
+.cname{font-family:var(--font-display);font-size:23px;margin-bottom:3px}
+.crealm{font-family:var(--font-display);font-size:12px;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+.cdesc{color:var(--text-2);font-size:15.5px;margin:9px 0 13px;line-height:1.55}
+.clinks{font-size:14.5px;color:var(--muted)}
+.clinks b{color:var(--cyan);font-weight:500;cursor:pointer}
+.clinks b:hover{color:var(--cyan-hi);text-decoration:underline}
+.ccount{display:block;margin-top:13px;font-family:var(--font-display);font-size:12.5px;letter-spacing:.08em;color:var(--accent-pink)}
+/* diorama art (CSS fallback tier) */
+.mtn{bottom:0;width:120%;left:-10%;height:60%;clip-path:polygon(0 100%,8% 55%,18% 78%,30% 32%,42% 70%,55% 22%,68% 64%,80% 38%,92% 72%,100% 50%,100% 100%)}
+.firefly{width:3px;height:3px;border-radius:50%;background:var(--cyan-hi);box-shadow:0 0 7px 2px rgba(92,209,255,.7);animation:drift 5.5s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0);opacity:.9}50%{transform:translate(9px,-13px);opacity:.35}}
+.roof{bottom:0;height:52%;width:115%;left:-7%;background:#0a0e30;clip-path:polygon(0 100%,0 42%,10% 42%,10% 24%,22% 24%,22% 50%,34% 50%,34% 14%,48% 14%,48% 44%,60% 44%,60% 30%,74% 30%,74% 56%,86% 56%,86% 20%,100% 20%,100% 100%)}
+.win{width:5px;height:7px;background:var(--accent-magenta);box-shadow:0 0 8px 2px rgba(229,75,155,.6);animation:flick 3.1s steps(2) infinite}
+@keyframes flick{0%,100%{opacity:1}50%{opacity:.45}}
+.glyph{font-family:var(--font-display);color:var(--cyan);font-size:17px;text-shadow:var(--glow-cyan-soft);animation:rise 7s linear infinite;opacity:.85}
+@keyframes rise{from{transform:translateY(28px) rotate(0)}to{transform:translateY(-150px) rotate(180deg)}}
+.aurora{top:-22%;left:-12%;width:130%;height:62%;background:linear-gradient(100deg,transparent,rgba(92,209,255,.34) 30%,rgba(143,229,255,.16) 55%,rgba(229,75,155,.13) 75%,transparent);filter:blur(13px);animation:aur 7s ease-in-out infinite}
+@keyframes aur{0%,100%{transform:translateX(0) skewX(-8deg)}50%{transform:translateX(26px) skewX(-13deg);opacity:.75}}
+.stone{bottom:0;width:13%;background:#0b1034;border-radius:5px 5px 0 0}
+.isle{border-radius:42% 46% 30% 34%;background:#0c1136;animation:hover 6.5s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.moon2{border-radius:50%}
+.hill{bottom:-26%;left:-12%;width:130%;height:66%;border-radius:50%;background:#0b1033}
+.lant{width:4px;height:4px;border-radius:50%;background:var(--accent-pink);box-shadow:0 0 7px 2px rgba(255,143,207,.6)}
+.shoot{top:18%;left:-10%;width:46px;height:1.5px;background:linear-gradient(90deg,transparent,var(--cyan-pale));animation:shoot 8s ease-in 2.5s infinite}
+@keyframes shoot{0%,88%{transform:translate(0,0);opacity:0}90%{opacity:1}100%{transform:translate(330px,72px);opacity:0}}
+.cave{inset:0;background:radial-gradient(ellipse 78% 110% at 50% 120%,transparent 38%,#05071e 72%)}
+.egg{width:9px;height:12px;border-radius:50% 50% 46% 46%;background:#1a2152;box-shadow:inset 0 -3px 5px rgba(92,209,255,.5),0 0 9px rgba(92,209,255,.35)}
+.eye{width:7px;height:7px;border-radius:50%;background:var(--accent-magenta-hi);box-shadow:0 0 9px 2px rgba(255,107,181,.7);animation:blink 4.6s steps(1) infinite}
+.eye.l{animation-delay:.06s}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}94%,97%{transform:scaleY(.08)}}
+
+/* ---------- GENERATOR ---------- */
+.gen-sec{background:var(--bg-deep)}
+.frame{position:relative;background:var(--bg-night);border:1px solid var(--border-default);border-radius:8px;
+  padding:38px clamp(20px,4vw,46px) 42px;margin-top:46px;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.corner{position:absolute;width:26px;height:26px;border:2px solid var(--cyan);opacity:.65;filter:drop-shadow(0 0 5px rgba(92,209,255,.5))}
+.corner.tl{top:-2px;left:-2px;border-right:none;border-bottom:none}
+.corner.tr{top:-2px;right:-2px;border-left:none;border-bottom:none}
+.corner.bl{bottom:-2px;left:-2px;border-right:none;border-top:none}
+.corner.br{bottom:-2px;right:-2px;border-left:none;border-top:none}
+.gen-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
+.gen-title{font-family:var(--font-display);font-size:clamp(24px,3.4vw,32px)}
+.gen-title small{display:block;font-size:12.5px;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase;margin-bottom:5px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{font-family:var(--font-display);font-size:13px;letter-spacing:.05em;color:var(--text-2);background:var(--bg-surface);
+  border:1px solid var(--border-subtle);border-radius:999px;padding:7px 15px;transition:all .15s}
+.pill.on{color:var(--cyan-pale);border-color:rgba(92,209,255,.5);box-shadow:var(--glow-cyan-soft)}
+.pill:hover{background:var(--bg-surface-2)}
+.namegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px;margin:8px 0 26px}
+.ncard{position:relative;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:5px;
+  padding:18px 16px 14px;text-align:center;cursor:pointer;transition:all .18s;min-height:118px;display:flex;flex-direction:column;justify-content:center}
+.ncard:hover{background:var(--bg-surface-2);border-color:rgba(92,209,255,.4)}
+.ncard:hover .nval{text-shadow:var(--glow-cyan)}
+.ncard.locked{border-color:rgba(229,75,155,.55);box-shadow:var(--glow-mag-soft)}
+.nval{font-family:var(--font-display);color:var(--cyan);text-shadow:var(--glow-cyan-soft);line-height:1.18;word-break:keep-all;transition:text-shadow .2s}
+.npron{margin-top:7px;font-size:13.5px;color:var(--muted);letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:8px}
+.spk{background:none;border:none;color:var(--muted);font-size:13px;padding:2px;line-height:1;transition:color .15s}
+.spk:hover{color:var(--cyan-hi)}
+.nacts{position:absolute;top:7px;right:8px;display:flex;gap:5px;opacity:0;transition:opacity .15s}
+.ncard:hover .nacts,.ncard.locked .nacts{opacity:1}
+.iact{background:rgba(10,14,42,.6);border:1px solid var(--border-subtle);border-radius:4px;color:var(--text-2);
+  font-size:12px;width:25px;height:25px;line-height:1;transition:all .15s}
+.iact:hover{color:var(--accent-pink);border-color:rgba(229,75,155,.5)}
+.iact.on{color:var(--accent-magenta-hi);border-color:rgba(229,75,155,.6);box-shadow:var(--glow-mag-soft)}
+.pin{position:absolute;top:-7px;left:-7px;width:15px;height:15px;border-radius:50%;background:var(--accent-magenta);
+  box-shadow:var(--glow-mag-soft);display:none;align-items:center;justify-content:center;font-size:9px;color:#fff}
+.ncard.locked .pin{display:flex}
+.gen-foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+.genbtn{position:relative;font-family:var(--font-display);font-size:16.5px;font-weight:500;letter-spacing:.06em;color:#fff;
+  background:var(--accent-magenta);border:none;border-radius:5px;padding:15px 38px;
+  box-shadow:0 4px 16px rgba(0,0,0,.4),var(--glow-mag-soft);transition:all .2s cubic-bezier(.16,1,.3,1)}
+.genbtn:hover{background:var(--accent-magenta-hi);box-shadow:0 8px 32px rgba(0,0,0,.5),var(--glow-mag);transform:translateY(-1px)}
+.genbtn:active{transform:translateY(0)}
+.ring{position:absolute;inset:0;border-radius:5px;border:2px solid var(--accent-glow);opacity:0;pointer-events:none}
+.ring.go{animation:ringout .45s cubic-bezier(.16,1,.3,1)}
+@keyframes ringout{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.28)}}
+.hint{font-size:14px;color:var(--muted)}
+@keyframes appear{from{opacity:0;transform:translateY(8px);filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}
+.ncard.new{animation:appear .3s cubic-bezier(.16,1,.3,1) backwards}
+
+/* ---------- SPOTLIGHT ---------- */
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(10,14,42,.86);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:22px}
+.overlay.open{display:flex}
+.spot{position:relative;width:min(560px,100%);background:var(--bg-night);border:1px solid rgba(92,209,255,.3);
+  border-radius:10px;padding:44px 36px 34px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.6),var(--glow-cyan-soft);
+  animation:appear .28s cubic-bezier(.16,1,.3,1)}
+.spot .close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--muted);font-size:19px}
+.spot .close:hover{color:var(--text)}
+#constel{width:100%;max-width:380px;height:84px;margin:0 auto 4px;display:block}
+.cdot{fill:var(--cyan);filter:drop-shadow(0 0 4px rgba(92,209,255,.8));transition:r .18s}
+.cdot.stress{fill:var(--cyan-pale)}
+.cdot.pulse{fill:#fff;filter:drop-shadow(0 0 9px rgba(194,240,255,1))}
+.cline{stroke:rgba(92,209,255,.4);stroke-width:1}
+.spotname{font-family:var(--font-display);font-size:clamp(30px,5.5vw,42px);color:var(--cyan);text-shadow:var(--glow-cyan)}
+.spotpron{margin-top:9px;font-size:16.5px;color:var(--text-2);letter-spacing:.04em;display:flex;justify-content:center;align-items:center;gap:11px}
+.playbtn{background:var(--bg-surface);border:1px solid rgba(92,209,255,.4);border-radius:999px;color:var(--cyan-hi);
+  font-size:13px;padding:6px 15px;font-family:var(--font-display);letter-spacing:.05em;transition:all .15s}
+.playbtn:hover{box-shadow:var(--glow-cyan-soft);color:var(--cyan-pale)}
+.parts{margin:24px auto 0;max-width:420px;text-align:left;border-top:1px solid var(--border-subtle);padding-top:19px}
+.part{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:15.5px}
+.part .pt{font-family:var(--font-display);font-size:12px;letter-spacing:.14em;color:var(--accent-pink);text-transform:uppercase;min-width:64px;padding-top:3px}
+.part .pv b{color:var(--text);font-weight:500}
+.part .pv i{color:var(--muted)}
+.spotacts{margin-top:24px;display:flex;flex-wrap:wrap;gap:11px;justify-content:center}
+.sbtn{font-family:var(--font-display);font-size:13.5px;letter-spacing:.05em;border-radius:5px;padding:10px 19px;transition:all .15s;border:1px solid var(--border-default);background:var(--bg-surface);color:var(--text-2)}
+.sbtn:hover{background:var(--bg-surface-2);color:var(--text)}
+.sbtn.prime{background:var(--accent-magenta);border-color:transparent;color:#fff;box-shadow:var(--glow-mag-soft)}
+.sbtn.prime:hover{background:var(--accent-magenta-hi)}
+
+/* ---------- CODEX ---------- */
+.codex{background:linear-gradient(180deg,var(--bg-deep),var(--bg-night))}
+.codex-grid{display:grid;grid-template-columns:190px 1fr;gap:54px;margin-top:42px}
+.toc{position:sticky;top:90px;align-self:start;border-left:2px solid var(--border-subtle);padding-left:18px}
+.toc .tlab{font-family:var(--font-display);font-size:11.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:13px}
+.toc a{display:block;font-size:14.5px;color:var(--text-2);text-decoration:none;padding:5px 0;transition:color .15s}
+.toc a:hover{color:var(--cyan-hi)}
+.toc a.cur{color:var(--cyan);position:relative}
+.toc a.cur::before{content:"";position:absolute;left:-20px;top:6px;bottom:6px;width:2px;background:var(--cyan);box-shadow:var(--glow-cyan-soft)}
+.prose{max-width:70ch}
+.divider{display:flex;align-items:center;gap:13px;margin:6px 0 19px}
+.divider .gem{width:9px;height:9px;background:var(--cyan);transform:rotate(45deg);box-shadow:var(--glow-cyan-soft)}
+.divider .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(92,209,255,.5),transparent)}
+.prose h3{font-family:var(--font-display);font-weight:500;font-size:25px;color:var(--cyan);margin-top:36px}
+.prose p{color:var(--text);margin:15px 0}
+.prose a{color:var(--cyan);text-decoration:underline;text-decoration-color:rgba(92,209,255,.4);text-underline-offset:.2em}
+.prose a:hover{color:var(--cyan-hi)}
+.byline{margin-top:42px;font-size:14px;color:var(--muted);border-top:1px solid var(--border-subtle);padding-top:15px}
+.byline b{color:var(--text-2);font-weight:500}
+
+/* ---------- CAMPFIRE FOOTER ---------- */
+footer{position:relative;background:#080b24;padding:88px 26px 42px;text-align:center;overflow:hidden}
+.fireglow{position:absolute;bottom:-70px;left:50%;transform:translateX(-50%);width:430px;height:230px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(229,75,155,.22) 0%,rgba(255,143,207,.08) 45%,transparent 70%);
+  animation:breath 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes breath{0%,100%{opacity:.85;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.07)}}
+.flame{position:relative;display:inline-block;width:13px;height:19px;border-radius:50% 50% 42% 42%;
+  background:linear-gradient(180deg,var(--accent-glow),var(--accent-magenta));
+  box-shadow:0 0 17px 5px rgba(229,75,155,.55);animation:flick .65s steps(3) infinite alternate;margin-bottom:14px}
+.flame::after{content:"";position:absolute;bottom:-8px;left:-9px;width:31px;height:7px;border-radius:4px;background:#1a1030}
+.fnote{font-family:var(--font-display);font-size:15.5px;color:var(--text-2);letter-spacing:.04em}
+.flinks{margin:25px 0 19px;display:flex;flex-wrap:wrap;gap:9px 24px;justify-content:center;font-size:14.5px}
+.flinks a{color:var(--muted);text-decoration:none}
+.flinks a:hover{color:var(--accent-pink)}
+.disclaim{max-width:640px;margin:0 auto;font-size:12.5px;color:#5d5685;line-height:1.6}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:95;background:var(--bg-surface);
+  border:1px solid rgba(229,75,155,.5);border-radius:6px;padding:11px 21px;font-family:var(--font-display);
+  font-size:13.5px;letter-spacing:.05em;color:var(--accent-glow);box-shadow:var(--glow-mag-soft);
+  transition:transform .35s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:860px){.codex-grid{grid-template-columns:1fr}.toc{position:static;display:flex;flex-wrap:wrap;gap:4px 18px;border-left:none;border-bottom:1px solid var(--border-subtle);padding:0 0 14px}.toc .tlab{width:100%}.toc a.cur::before{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.layer{transform:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="wordmark" href="#"><span class="star">✦</span>THE NIGHT ATLAS</a>
+  <div class="satchel" id="satchel">🜍 Satchel · <span id="scount">0</span></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="layer" data-speed="0.12" style="inset:0"><div class="stars1 tw"></div><div class="stars2 tw" style="animation-delay:1.6s"></div></div>
+  <div class="layer" data-speed="0.18" style="inset:0"><div class="moon"></div></div>
+  <div class="layer ridge r-far" data-speed="0.28"><svg viewBox="0 0 1200 320" preserveAspectRatio="none"><path d="M0,320 L0,200 L120,120 L240,190 L360,90 L500,180 L640,70 L780,170 L900,110 L1040,190 L1200,130 L1200,320 Z"/></svg></div>
+  <div class="citylight"></div>
+  <div class="layer ridge r-mid" data-speed="0.45" style="height:34vh"><svg viewBox="0 0 1200 260" preserveAspectRatio="none"><path d="M0,260 L0,170 L150,100 L300,165 L430,80 L590,160 L730,95 L880,170 L1010,110 L1200,160 L1200,260 Z"/></svg></div>
+  <div class="layer ridge r-near" data-speed="0.65" style="height:24vh"><svg viewBox="0 0 1200 190" preserveAspectRatio="none"><path d="M0,190 L0,120 L180,70 L340,125 L520,55 L700,120 L860,75 L1030,125 L1200,90 L1200,190 Z"/></svg></div>
+  <div class="layer fg-trees" data-speed="0.85"><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div></div>
+  <canvas id="motes"></canvas>
+  <div class="hero-bloom" id="bloom" style="display:none"></div>
+  <div class="hero-content">
+    <h1 class="title">THE NIGHT ATLAS</h1>
+    <p class="tagline">Authentic names for every world you build.</p>
+    <div class="searchbox"><span class="icn">✦</span><input placeholder="Search for any entity — elf, dragon, drow…" aria-label="Search entities"></div>
+    <div class="chips">
+      <a class="chip" href="#realms">D&D Elf</a><a class="chip" href="#realms">Tolkien Dwarf</a>
+      <a class="chip" href="#realms">Dragon</a><a class="chip" href="#realms">Drow</a><a class="chip" href="#realms">Argonian</a>
+    </div>
+  </div>
+  <div class="scrollcue">▾ DESCEND ▾</div>
+</header>
+
+<!-- REALMS -->
+<section class="realms" id="realms">
+  <div class="inner">
+    <div class="reveal"><span class="eyebrow">The Descent</span>
+      <h2>Choose your realm</h2>
+      <p class="sub">Six regions of the atlas, each with its own naming traditions, its own light, its own face. Every name within is grounded in the lore and approved by a human hand.</p>
+    </div>
+    <div class="grid">
+
+      <a class="card reveal" href="#gen"><div class="dio">
+          <div class="d1 mtn" style="background:#10153c;width:130%"></div>
+          <div class="d2 mtn" style="background:#0b1031;height:44%;width:125%;left:-12%"></div>
+          <div class="d3 firefly" style="bottom:38px;left:34%"></div><div class="d3 firefly" style="bottom:52px;left:58%;animation-delay:1.7s"></div><div class="d3 firefly" style="bottom:30px;left:74%;animation-delay:3s"></div>
+          <div class="d3 citylight" style="bottom:64px;left:48%"></div>
+        </div>
+        <div class="cbody"><span class="crealm">The Westward Vale</span><div class="cname">Tolkien</div>
+          <p class="cdesc">Names from Middle-earth: The Lord of the Rings, The Hobbit, and The Silmarillion.</p>
+          <div class="clinks">Featured: <b>Elf</b> · <b>Dwarf</b> · <b>Hobbit</b> · <b>Orc</b></div>
+          <span class="ccount">12 generators →</span></div></a>
+
+      <a class="card reveal" href="#gen"><div class="dio">
+          <div class="d1 roof"></div>
+          <div class="d2 win" style="bottom:46px;left:14%"></div><div class="d2 win" style="bottom:62px;left:39%;animation-delay:1.1s"></div><div class="d2 win" style="bottom:38px;left:64%;animation-delay:2s"></div><div class="d2 win" style="bottom:58px;left:82%;animation-delay:.5s"></div>
+          <div class="d3 glyph" style="left:28%;bottom:30px">ᚱ</div><div class="d3 glyph" style="left:56%;bottom:14px;animation-delay:2.6s">ᛗ</div><div class="d3 glyph" style="left:76%;bottom:40px;animation-delay:4.8s">ᛟ</div>
+        </div>
+        <div class="cbody"><span class="crealm">The Arcane Ward</span><div class="cname">Dungeons &amp; Dragons</div>
+          <p class="cdesc">5e races and subraces, grounded in the Player's Handbook and Forgotten Realms canon.</p>
+          <div class="clinks">Featured: <b>Elf</b> · <b>Drow</b> · <b>Tiefling</b> · <b>Dwarf</b></div>
+          <span class="ccount">16 generators →</span></div></a>
+
+      <a class="card reveal" href="#gen"><div class="dio">
+          <div class="d1 aurora"></div>
+          <div class="d2 stone" style="left:16%;height:42%"></div><div class="d2 stone" style="left:34%;height:58%;width:11%"></div><div class="d2 stone" style="left:55%;height:48%"></div><div class="d2 stone" style="left:73%;height:36%;width:10%"></div>
+          <div class="d3 stars2 tw" style="position:absolute;top:10px;left:20px"></div>
+        </div>
+        <div class="cbody"><span class="crealm">The Aurora Ruins</span><div class="cname">Elder Scrolls</div>
+          <p class="cdesc">Names from Tamriel: Skyrim, Oblivion, and Morrowind.</p>
+          <div class="clinks">Featured: <b>Dunmer</b> · <b>Argonian</b> · <b>Nord</b> · <b>Khajiit</b></div>
+          <span class="ccount">10 generators →</span></div></a>
+
+      <a class="card reveal" href="#gen"><div class="dio">
+          <div class="d1 moon2" style="top:18px;left:22%;width:34px;height:34px;background:radial-gradient(circle at 35% 35%,#C2F0FF,#5CD1FF 70%,transparent 72%);box-shadow:0 0 22px 6px rgba(92,209,255,.4)"></div>
+          <div class="d1 moon2" style="top:34px;right:20%;width:23px;height:23px;background:radial-gradient(circle at 35% 35%,#FFB3DC,#E54B9B 70%,transparent 72%);box-shadow:0 0 18px 5px rgba(229,75,155,.4)"></div>
+          <div class="d2 isle" style="bottom:34px;left:12%;width:31%;height:30px"></div>
+          <div class="d2 isle" style="bottom:62px;left:52%;width:36%;height:36px;animation-delay:1.4s"></div>
+          <div class="d3 isle" style="bottom:8px;left:36%;width:24%;height:22px;animation-delay:2.8s;background:#090d2c"></div>
+        </div>
+        <div class="cbody"><span class="crealm">The Riven Sky</span><div class="cname">World of Warcraft</div>
+          <p class="cdesc">The races of Azeroth, Alliance and Horde alike, under two moons.</p>
+          <div class="clinks">Featured: <b>Tauren</b> · <b>Troll</b> · <b>Night Elf</b> · <b>Orc</b></div>
+          <span class="ccount">14 generators →</span></div></a>
+
+      <a class="card reveal" href="#gen"><div class="dio">
+          <div class="d1 stars1 tw" style="position:absolute;top:6px;left:0"></div><div class="d1 stars2 tw" style="position:absolute;top:0;left:30px;animation-delay:2s"></div>
+          <div class="d1 shoot"></div>
+          <div class="d2 hill"></div>
+          <div class="d3 lant" style="bottom:42px;left:24%"></div><div class="d3 lant" style="bottom:35px;left:40%"></div><div class="d3 lant" style="bottom:30px;left:56%"></div><div class="d3 lant" style="bottom:27px;left:72%"></div>
+        </div>
+        <div class="cbody"><span class="crealm">The Star Sea</span><div class="cname">Generic Fantasy</div>
+          <p class="cdesc">Setting-agnostic names for high fantasy and dark fantasy worlds of your own making.</p>
+          <div class="clinks">Featured: <b>Elf</b> · <b>Sorcerer</b> · <b>Knight</b> · <b>Necromancer</b></div>
+          <span class="ccount">18 generators →</span></div></a>
+
+      <a class="card reveal" href="#gen"><div class="dio">
+          <div class="d2 egg" style="bottom:18px;left:42%"></div><div class="d2 egg" style="bottom:14px;left:48%"></div><div class="d2 egg" style="bottom:19px;left:53%"></div>
+          <div class="d3 eye l" style="top:52px;left:30%"></div><div class="d3 eye" style="top:52px;left:36%"></div>
+          <div class="d3 eye l" style="top:38px;right:22%;animation-delay:1.9s"></div><div class="d3 eye" style="top:38px;right:17%;animation-delay:1.9s"></div>
+          <div class="d1 cave"></div>
+        </div>
+        <div class="cbody"><span class="crealm">The Deep Roost</span><div class="cname">Named Creatures</div>
+          <p class="cdesc">Dragons, unicorns, demons, angels, and other legendary beings deserving of a true name.</p>
+          <div class="clinks">Featured: <b>Dragon</b> · <b>Phoenix</b> · <b>Demon</b> · <b>Griffon</b></div>
+          <span class="ccount">9 generators →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- GENERATOR -->
+<section class="gen-sec" id="gen">
+  <div class="inner">
+    <div class="reveal"><span class="eyebrow">The Ritual</span>
+      <h2>Summon a name</h2>
+      <p class="sub">Click any name to open its Spotlight: the constellation of its syllables, its meaning, and how to speak it aloud. Lock the parts you love, then reroll the rest.</p>
+    </div>
+    <div class="frame reveal">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="gen-head">
+        <div class="gen-title"><small>The Arcane Ward · D&amp;D</small>Elf Name Generator</div>
+        <div class="pills">
+          <button class="pill on">Any gender</button><button class="pill">Female</button><button class="pill">Male</button>
+          <button class="pill on">Medium</button><button class="pill">Child name</button>
+        </div>
+      </div>
+      <div class="namegrid" id="namegrid" aria-live="polite"></div>
+      <div class="gen-foot">
+        <button class="genbtn" id="genbtn">✦ GENERATE NAMES<span class="ring" id="ring"></span></button>
+        <span class="hint">Locked names stay. Everything else rerolls.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODEX -->
+<section class="codex">
+  <div class="inner">
+    <div class="reveal"><span class="eyebrow">The Codex</span>
+      <h2>Then, the lore beneath</h2>
+      <p class="sub">Below every generator sits a sourced, readable guide. The register calms; nothing moves while you read.</p>
+    </div>
+    <div class="codex-grid reveal">
+      <aside class="toc"><div class="tlab">On this page</div>
+        <a class="cur" href="#">Introduction</a><a href="#">Lore &amp; origins</a><a href="#">Naming conventions</a>
+        <a href="#">Gender notes</a><a href="#">Family names</a><a href="#">Do's and don'ts</a><a href="#">Fun facts</a>
+      </aside>
+      <div class="prose">
+        <div class="divider"><span class="gem"></span><span class="ln"></span></div>
+        <h3 style="margin-top:0">Introduction</h3>
+        <p>In Dungeons &amp; Dragons, an elf's name is never just a label. Elves can live over 700 years, and their names reflect that depth. A single elf might carry a child name from their parents, an adult name they choose for themselves around their hundredth year, and a <a href="#">family name passed down through their lineage</a>, sometimes in Elvish, sometimes translated into Common for easier human pronunciation.</p>
+        <p>Whether you're building a sun elf wizard or a wood elf ranger, the names above follow the canonical conventions. The guide below explains where they come from, so the name you pick can carry its own small mythology to the table.</p>
+        <div class="divider" style="margin-top:34px"><span class="gem"></span><span class="ln"></span></div>
+        <h3>Lore &amp; origins</h3>
+        <p>Elves are known in their own tongue as <b>Tel'Quessir</b>, "The People." Their family names are compressed mythologies: <i>Galanodel</i> breaks into roughly <i>galan</i> (moon) and <i>odel</i> (whisper). These aren't decorations. They're histories worn aloud. <span style="color:var(--muted)">[…sample continues in the full guide…]</span></p>
+        <div class="byline">Researched &amp; curated by <b>Chris</b> · Reviewed June 2026 · Every name on this page was approved by a human.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPFIRE FOOTER -->
+<footer>
+  <div class="fireglow"></div>
+  <span class="flame"></span>
+  <div class="fnote">Rest here, traveler.</div>
+  <div class="flinks"><a href="#">Tolkien</a><a href="#">D&amp;D</a><a href="#">Elder Scrolls</a><a href="#">WoW</a><a href="#">Generic Fantasy</a><a href="#">Named Creatures</a><a href="#">About</a><a href="#">Privacy</a></div>
+  <p class="disclaim">The Night Atlas is an independent fan resource. It is not affiliated with, endorsed by, or sponsored by Wizards of the Coast, the Tolkien Estate, ZeniMax/Bethesda, Blizzard Entertainment, or any other rights holder. All trademarks are the property of their respective owners. Generated names are original creations.</p>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="spot" id="spot">
+    <button class="close" id="closeSpot" aria-label="Close">✕</button>
+    <svg id="constel" viewBox="0 0 380 84"></svg>
+    <div class="spotname" id="spotName"></div>
+    <div class="spotpron"><span id="spotPron"></span><button class="playbtn" id="playBtn">▶ HEAR IT</button></div>
+    <div class="parts" id="spotParts"></div>
+    <div class="spotacts">
+      <button class="sbtn prime" id="saveSpot">♥ Save to Satchel</button>
+      <button class="sbtn" id="copySpot">Copy</button>
+      <button class="sbtn">Share</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- DATA (sample D&D elf pool) ---------- */
+const GIVEN=[
+ {v:'Aelindra',p:'ay-LIN-druh',m:'starlight-born'},{v:'Caelar',p:'KAY-lar',m:'of the bright sky'},
+ {v:'Mialira',p:'mee-ah-LEER-ah',m:'song of dawn'},{v:'Theren',p:'THAIR-en',m:'quiet river'},
+ {v:'Saelinde',p:'say-LIN-day',m:'silver-eyed'},{v:'Quaroth',p:'KWAH-roth',m:'seeker of old paths'},
+ {v:'Ielwen',p:'ee-EL-wen',m:'twilight maiden'},{v:'Belorian',p:'beh-LOR-ee-an',m:'keeper of lore'},
+ {v:'Faelyn',p:'FAY-lin',m:'woodland spark'},{v:'Erevath',p:'AIR-eh-vath',m:'wanderer beneath leaves'},
+ {v:'Velantha',p:'veh-LAN-thah',m:'evening bloom'},{v:'Iolanth',p:'YO-lanth',m:'violet flame'}];
+const FAMILY=[
+ {v:'Galanwen',p:'GAL-an-wen',m:'moon-song'},{v:'Aelorath',p:'AY-lor-ath',m:'star-dew'},
+ {v:'Eldumir',p:'EL-doo-meer',m:'oaken-shade'},{v:'Caphlirian',p:'kaf-LEER-ee-an',m:'moon-petal'},
+ {v:'Holisseir',p:'ho-LIS-air',m:'diamond-leaf'},{v:'Liaressar',p:'lee-ah-RESS-ar',m:'silver-wind'},
+ {v:'Mystrian',p:'MISS-tree-an',m:'star-crown'},{v:'Xilothras',p:'zil-OTH-rass',m:'golden-mist'}];
+const RUNES='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛋᛏᛒᛖᛗᛚᛜᛟᛞ';
+
+/* ---------- GENERATOR ---------- */
+const grid=document.getElementById('namegrid');
+let cards=[]; // {given,family,locked:{given:bool,family:bool},el}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function newName(exclude){
+  let g,f,guard=0;
+  do{g=pick(GIVEN);f=pick(FAMILY);guard++}while(guard<30&&exclude.has(g.v+' '+f.v));
+  return {given:g,family:f};
+}
+function fitSize(t){const n=t.length;return n<=12?'27px':n<=17?'23px':n<=22?'19.5px':'16.5px'}
+function speak(text){
+  if(!('speechSynthesis' in window))return 0;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.replace(/-/g,' ').toLowerCase());
+  u.rate=.85;speechSynthesis.speak(u);
+  return text.split(/[-\s]+/).length*300; // estimated total ms
+}
+function renderCard(c,i,fresh){
+  const full=c.given.v+' '+c.family.v;
+  const el=document.createElement('div');
+  el.className='ncard'+(c.locked.given||c.locked.family?' locked':'')+(fresh&&!reduced?' new':'');
+  el.style.animationDelay=(i*30)+'ms';
+  el.setAttribute('role','button');el.tabIndex=0;
+  el.innerHTML=`<span class="pin">⚓</span>
+    <div class="nval" style="font-size:${fitSize(full)}">${full}</div>
+    <div class="npron">${c.given.p} ${c.family.p}
+      <button class="spk" aria-label="Hear pronunciation">🔊</button></div>
+    <div class="nacts">
+      <button class="iact lk ${c.locked.given?'on':''}" title="Lock this name">⚓</button>
+      <button class="iact sv" title="Save to Satchel">♥</button>
+    </div>`;
+  el.querySelector('.spk').onclick=e=>{e.stopPropagation();speak(c.given.p+' '+c.family.p)};
+  el.querySelector('.lk').onclick=e=>{e.stopPropagation();const on=!(c.locked.given);c.locked={given:on,family:on};
+    el.classList.toggle('locked',on);el.querySelector('.lk').classList.toggle('on',on)};
+  el.querySelector('.sv').onclick=e=>{e.stopPropagation();saveName(full)};
+  el.onclick=()=>openSpot(c);
+  el.onkeydown=e=>{if(e.key==='Enter')openSpot(c)};
+  c.el=el;return el;
+}
+function scramble(el,final){
+  if(reduced){return}
+  const span=el.querySelector('.nval');let frame=0;
+  const iv=setInterval(()=>{
+    frame++;
+    if(frame>3){span.textContent=final;clearInterval(iv);return}
+    span.textContent=final.split('').map(ch=>ch===' '?' ':RUNES[Math.floor(Math.random()*RUNES.length)]).join('');
+  },70);
+}
+function generate(){
+  const ring=document.getElementById('ring');
+  if(!reduced){ring.classList.remove('go');void ring.offsetWidth;ring.classList.add('go')}
+  const seen=new Set(cards.map(c=>c.given.v+' '+c.family.v));
+  const next=[];
+  for(let i=0;i<8;i++){
+    const prev=cards[i];
+    if(prev&&(prev.locked.given||prev.locked.family)){next.push(prev);continue}
+    const n=newName(seen);n.locked={given:false,family:false};
+    seen.add(n.given.v+' '+n.family.v);next.push(n);
+  }
+  cards=next;grid.innerHTML='';
+  cards.forEach((c,i)=>{
+    const wasLocked=c.locked.given||c.locked.family;
+    const el=renderCard(c,i,!wasLocked);
+    grid.appendChild(el);
+    if(!wasLocked)scramble(el,c.given.v+' '+c.family.v);
+  });
+}
+document.getElementById('genbtn').onclick=generate;
+generate();
+
+/* ---------- SATCHEL (in-memory for mockup) ---------- */
+let saved=0;
+function saveName(n){
+  saved++;document.getElementById('scount').textContent=saved;
+  const s=document.getElementById('satchel');s.classList.add('bump');setTimeout(()=>s.classList.remove('bump'),700);
+  toast('✦ '+n+' — saved to your Satchel');
+}
+let toastT;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ---------- SPOTLIGHT + CONSTELLATION ---------- */
+const overlay=document.getElementById('overlay');let curSpot=null;
+function syllables(c){return (c.given.p+'-'+c.family.p).split('-').map(s=>s.trim()).filter(Boolean)}
+function openSpot(c){
+  curSpot=c;
+  document.getElementById('spotName').textContent=c.given.v+' '+c.family.v;
+  document.getElementById('spotPron').textContent=c.given.p+' · '+c.family.p;
+  document.getElementById('spotParts').innerHTML=
+    `<div class="part"><span class="pt">Given</span><span class="pv"><b>${c.given.v}</b> — <i>${c.given.m}</i></span></div>
+     <div class="part"><span class="pt">Family</span><span class="pv"><b>${c.family.v}</b> — <i>${c.family.m}</i></span></div>`;
+  drawConstellation(syllables(c));
+  overlay.classList.add('open');
+  document.getElementById('closeSpot').focus();
+}
+function drawConstellation(syls){
+  const svg=document.getElementById('constel');svg.innerHTML='';
+  const n=syls.length,pad=34,W=380;
+  const xs=syls.map((_,i)=>n===1?W/2:pad+i*((W-2*pad)/(n-1)));
+  const ys=syls.map((_,i)=>34+((i*53)%26)-(i%2?9:0));
+  let lines='';
+  for(let i=0;i<n-1;i++)lines+=`<line class="cline" x1="${xs[i]}" y1="${ys[i]}" x2="${xs[i+1]}" y2="${ys[i+1]}"/>`;
+  let dots='';
+  syls.forEach((s,i)=>{const stress=s===s.toUpperCase()&&/[A-Z]/.test(s);
+    dots+=`<circle class="cdot${stress?' stress':''}" id="cd${i}" cx="${xs[i]}" cy="${ys[i]}" r="${stress?5:3.5}"/>
+           <text x="${xs[i]}" y="${ys[i]+19}" text-anchor="middle" font-size="10" fill="#8077A8" font-family="Pixelify Sans,monospace">${s.toLowerCase()}</text>`});
+  svg.innerHTML=lines+dots;
+}
+document.getElementById('playBtn').onclick=()=>{
+  if(!curSpot)return;
+  const syls=syllables(curSpot);
+  const total=speak(curSpot.given.p+' '+curSpot.family.p)||syls.length*300;
+  const step=total/syls.length;
+  syls.forEach((_,i)=>setTimeout(()=>{
+    const d=document.getElementById('cd'+i);if(!d)return;
+    d.classList.add('pulse');d.setAttribute('r',7);
+    setTimeout(()=>{d.classList.remove('pulse');d.setAttribute('r',d.classList.contains('stress')?5:3.5)},step*.8);
+  },i*step));
+};
+document.getElementById('saveSpot').onclick=()=>{saveName(curSpot.given.v+' '+curSpot.family.v)};
+document.getElementById('copySpot').onclick=()=>{
+  navigator.clipboard&&navigator.clipboard.writeText(curSpot.given.v+' '+curSpot.family.v);toast('Copied')};
+document.getElementById('closeSpot').onclick=()=>overlay.classList.remove('open');
+overlay.onclick=e=>{if(e.target===overlay)overlay.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape')overlay.classList.remove('open')});
+
+/* ---------- PARALLAX ---------- */
+const layers=[...document.querySelectorAll('.layer')];
+if(!reduced){
+  let ticking=false;
+  addEventListener('scroll',()=>{
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(()=>{
+      const y=scrollY;
+      layers.forEach(l=>{l.style.transform=`translateY(${y*parseFloat(l.dataset.speed)}px)`});
+      ticking=false;
+    });
+  },{passive:true});
+}
+
+/* ---------- HERO LIGHT BLOOM (desktop only) ---------- */
+const bloom=document.getElementById('bloom');
+if(!reduced&&matchMedia('(pointer:fine)').matches){
+  bloom.style.display='block';
+  document.getElementById('hero').addEventListener('mousemove',e=>{
+    bloom.style.left=e.clientX+'px';bloom.style.top=(e.clientY+scrollY)+'px';
+  });
+}
+
+/* ---------- MOTES ---------- */
+const cv=document.getElementById('motes');
+if(!reduced&&matchMedia('(pointer:fine)').matches){
+  const ctx=cv.getContext('2d');let W,H,P=[];
+  function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+  size();addEventListener('resize',size);
+  for(let i=0;i<110;i++)P.push({x:Math.random()*1600,y:Math.random()*900,r:Math.random()*1.6+.4,
+    vx:(Math.random()-.5)*.18,vy:-Math.random()*.22-.04,a:Math.random()*.5+.15,c:Math.random()<.85?'92,209,255':'255,143,207'});
+  function tick(){
+    if(document.hidden){requestAnimationFrame(tick);return}
+    ctx.clearRect(0,0,W,H);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;
+      if(p.y<-4)p.y=H+4;if(p.x<-4)p.x=W+4;if(p.x>W+4)p.x=-4;
+      ctx.beginPath();ctx.arc(p.x%W,p.y%H,p.r,0,7);
+      ctx.fillStyle=`rgba(${p.c},${p.a})`;ctx.fill()});
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+/* ---------- REVEALS ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(reduced)document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+</script>
+</body>
+</html>

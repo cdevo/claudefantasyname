@@ -1,0 +1,34 @@
+# Secrets — never commit
+.env
+.env.local
+.env*.local
+*.env
+
+# Dependencies
+node_modules/
+
+# Next.js
+/web/.next/
+/web/out/
+/web/.vercel/
+
+# Build artifacts
+dist/
+*.tsbuildinfo
+
+# Agent transient artifacts (canonical lists must never be committed — agent-spec §6)
+/agent/runs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# Claude Code local settings
+.claude/settings.local.json
