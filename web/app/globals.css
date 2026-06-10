@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design tokens — docs/design-tokens.md (v1 lock)
+   Deep cool blues, luminous magenta accent, cyan highlight.
+   Components must use these variables, never literal values.
+   ============================================================ */
+
+:root {
+  /* 2.1 Primary palette */
+  --bg-deep: #0a0e2a;
+  --bg-night: #131845;
+  --bg-surface: #1c2356;
+  --bg-surface-2: #252c68;
+  --bg-overlay: rgba(10, 14, 42, 0.85);
+
+  /* 2.2 Accent palette */
+  --accent-magenta: #e54b9b;
+  --accent-magenta-hi: #ff6bb5;
+  --accent-pink: #ff8fcf;
+  --accent-glow: #ffb3dc;
+
+  /* 2.3 Highlight palette */
+  --highlight-cyan: #5cd1ff;
+  --highlight-cyan-hi: #8fe5ff;
+  --highlight-pale: #c2f0ff;
+  --highlight-glow: rgba(92, 209, 255, 0.4);
+
+  /* 2.4 Text */
+  --text-primary: #f0e6ff;
+  --text-secondary: #b8aed8;
+  --text-muted: #8077a8;
+  --text-on-accent: #ffffff;
+  --text-link: #5cd1ff;
+  --text-link-hover: #8fe5ff;
+
+  /* 2.5 Functional */
+  --success: #5cffb3;
+  --warning: #ffc55c;
+  --error: #ff5c8f;
+  --info: #5cd1ff;
+
+  /* 2.6 Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.25);
+  --border-accent: rgba(229, 75, 155, 0.4);
+  --border-highlight: rgba(92, 209, 255, 0.4);
+
+  /* 2.7 Shadows and glows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --glow-magenta: 0 0 20px rgba(229, 75, 155, 0.5);
+  --glow-magenta-soft: 0 0 12px rgba(229, 75, 155, 0.3);
+  --glow-cyan: 0 0 20px rgba(92, 209, 255, 0.5);
+  --glow-cyan-soft: 0 0 12px rgba(92, 209, 255, 0.3);
+
+  /* 3.1 Fonts (families injected by next/font in layout.tsx) */
+  --font-display: var(--font-pixelify), "VT323", monospace;
+  --font-body: var(--font-garamond), "Crimson Pro", Georgia, serif;
+  --font-ui: var(--font-pixelify), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "Fira Code", monospace;
+
+  /* 3.4 Leading and tracking */
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.7;
+  --leading-loose: 1.9;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+  --tracking-wider: 0.1em;
+
+  /* 7.1 Motion durations */
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --duration-slower: 800ms;
+
+  /* 7.2 Easing */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 11 Hero */
+  --hero-min-height: 80vh;
+  --hero-overlay-opacity: 0.3;
+  --hero-overlay: linear-gradient(
+    180deg,
+    rgba(10, 14, 42, 0) 0%,
+    rgba(10, 14, 42, 0.3) 60%,
+    rgba(10, 14, 42, 0.8) 100%
+  );
+}
+
+/* Tailwind theme mapping — utilities draw from the same source of truth.
+   e.g. bg-night, bg-surface, text-cyan-hl, border-accent-soft, font-display */
+@theme inline {
+  --color-deep: var(--bg-deep);
+  --color-night: var(--bg-night);
+  --color-surface: var(--bg-surface);
+  --color-surface-2: var(--bg-surface-2);
+
+  --color-magenta: var(--accent-magenta);
+  --color-magenta-hi: var(--accent-magenta-hi);
+  --color-pink-soft: var(--accent-pink);
+  --color-pink-glow: var(--accent-glow);
+
+  --color-cyan-hl: var(--highlight-cyan);
+  --color-cyan-hi: var(--highlight-cyan-hi);
+  --color-cyan-pale: var(--highlight-pale);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+
+  --font-display: var(--font-pixelify), "VT323", monospace;
+  --font-body: var(--font-garamond), "Crimson Pro", Georgia, serif;
+  --font-ui: var(--font-pixelify), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "Fira Code", monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --text-6xl: 5.5rem; /* homepage hero only (spec 3.2 overrides Tailwind default) */
+}
+
+/* ============================================================
+   Base styles
+   ============================================================ */
+
+body {
+  background: var(--bg-night);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: var(--leading-normal);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: var(--leading-tight);
+}
+
+h3 {
+  color: var(--highlight-cyan);
+}
+
+a {
+  color: var(--text-link);
+  transition: color var(--duration-instant) ease-out;
+}
+
+a:hover {
+  color: var(--text-link-hover);
+}
+
+::selection {
+  background: var(--accent-magenta);
+  color: var(--text-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--highlight-cyan);
+  outline-offset: 2px;
+}
+
+/* 10 — pixel-perfect rendering for pixel art assets (non-negotiable) */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* 7.4 — reduced motion (non-negotiable) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-video {
+    display: none;
+  }
+  .hero-static-fallback {
+    display: block;
+  }
+}
+
+/* 7.3 — name appearance animation */
+@keyframes name-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
