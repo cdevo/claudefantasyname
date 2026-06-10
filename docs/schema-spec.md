@@ -305,6 +305,8 @@ $$ language plpgsql security definer;
 
 Note `security definer`: the function runs with owner privileges so the publish script can call it via the service role while RLS stays strict for everyone else.
 
+> **Build amendment (2026-06-10):** `search_path` is pinned to `public` on the function (Supabase security lint, no behavior change), and `EXECUTE` is revoked from `public`/`anon`/`authenticated` and granted only to `service_role` — without this, the anon key could publish entities via `/rest/v1/rpc/publish_entity`. Migration `20260610000005_lock_down_publish_entity.sql`.
+
 ---
 
 ## 3. Row Level Security
