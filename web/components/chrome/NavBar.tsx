@@ -201,7 +201,7 @@ export function NavBar({
           href="/saved"
           className="p-2 font-ui text-sm"
           style={{ color: "var(--text-secondary)" }}
-          aria-label="The Satchel — saved names"
+          aria-label="The Satchel: saved names"
           data-satchel-target
         >
           🎒
