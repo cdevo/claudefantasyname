@@ -109,7 +109,7 @@ export function NameCard({
           onOpenSpotlight();
         }
       }}
-      className="group relative flex cursor-pointer flex-col justify-between px-4 py-3 transition-all"
+      className="group relative flex cursor-pointer flex-col px-4 py-3 transition-all"
       style={{
         background: "var(--bg-surface)",
         border: `1px solid ${pinned ? "var(--border-highlight)" : "var(--border-subtle)"}`,
@@ -182,26 +182,28 @@ export function NameCard({
         )}
       </span>
 
-      {/* Meaning on hover (desktop). Tap routes through the Spotlight. */}
-      <span
-        className="hidden font-body text-xs italic opacity-0 transition-opacity group-hover:opacity-100 md:block"
-        style={{
-          color: "var(--text-muted)",
-          transitionDuration: "var(--duration-instant)",
-          minHeight: "1rem",
-        }}
-      >
-        {name.parts
-          .map((p) => p.meaning)
-          .filter(Boolean)
-          .join(" · ")}
-      </span>
+      {/* Bottom row: meaning (hover-revealed, truncated) and actions share
+          in-flow space so they can never overlap, whatever the name height. */}
+      <span className="mt-auto flex items-end justify-between gap-2 pt-1">
+        {/* Meaning on hover (desktop). Tap routes through the Spotlight. */}
+        <span
+          className="hidden min-w-0 flex-1 truncate font-body text-xs italic opacity-0 transition-opacity group-hover:opacity-100 md:block"
+          style={{
+            color: "var(--text-muted)",
+            transitionDuration: "var(--duration-instant)",
+          }}
+        >
+          {name.parts
+            .map((p) => p.meaning)
+            .filter(Boolean)
+            .join(" · ")}
+        </span>
 
-      {/* Actions: hover-revealed on desktop, always visible on mobile */}
-      <span
-        className="absolute bottom-2 right-2 flex gap-1 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100"
-        style={{ transitionDuration: "var(--duration-instant)" }}
-      >
+        {/* Actions: hover-revealed on desktop, always visible on mobile */}
+        <span
+          className="flex shrink-0 gap-1 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100"
+          style={{ transitionDuration: "var(--duration-instant)" }}
+        >
         <button
           type="button"
           aria-label={copied ? "Copied" : `Copy ${name.text}`}
@@ -237,6 +239,7 @@ export function NameCard({
         >
           {saved ? "♥" : "♡"}
         </button>
+        </span>
       </span>
     </div>
   );

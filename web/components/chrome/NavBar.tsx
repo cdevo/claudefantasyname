@@ -40,16 +40,18 @@ export function NavBar({
     setQuery("");
   }, [pathname]);
 
-  // Close on outside click
+  // Close on outside click. mousedown, not click: by click-time React has
+  // already swapped the 🔍 button for the input, so contains() would see the
+  // unmounted button as "outside" and instantly close what was just opened.
   useEffect(() => {
-    function onClick(e: MouseEvent) {
+    function onPress(e: MouseEvent) {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setDropdownOpen(false);
         setSearchOpen(false);
       }
     }
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    document.addEventListener("mousedown", onPress);
+    return () => document.removeEventListener("mousedown", onPress);
   }, []);
 
   const matches =

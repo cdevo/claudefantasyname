@@ -159,7 +159,36 @@ export default async function Home() {
         </div>
       </HomeHero>
 
-      {/* Zone 2: Category grid — directly under the hero, no marketing copy */}
+      {/* Zone 2: Featured generator — moved above the grid (operator call,
+          2026-06-11): visitors get hands-on value before browsing. */}
+      {featured && featuredCategory && featuredInitial && (
+        <section aria-label="Featured generator" className="mx-auto max-w-5xl px-6 pt-16">
+          <h2 className="mb-6 font-display text-3xl">Try it</h2>
+          <GeneratorWidget
+            entity={{
+              id: featured.id,
+              slug: featured.slug,
+              categorySlug: featuredCategory.slug,
+              supportsGender: featured.supports_gender,
+              genderOptions: featured.gender_options ?? [],
+              lengthOptions: featured.length_options ?? ["short", "medium", "long"],
+              childCount: featuredChildCount,
+            }}
+            initialNames={featuredInitial.names}
+            initialReason={featuredReason}
+          />
+          <p className="mt-4 font-body text-sm">
+            <Link
+              href={`/${featuredCategory.slug}/${featured.slug}`}
+              style={{ color: "var(--text-link)" }}
+            >
+              See the full guide for {featured.display_name ?? featured.name} →
+            </Link>
+          </p>
+        </section>
+      )}
+
+      {/* Zone 3: Category grid */}
       <section aria-label="Categories" className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {(categories ?? []).map((cat) => {
@@ -209,34 +238,6 @@ export default async function Home() {
           })}
         </div>
       </section>
-
-      {/* Zone 3: Featured generator */}
-      {featured && featuredCategory && featuredInitial && (
-        <section aria-label="Featured generator" className="mx-auto max-w-5xl px-6 py-8">
-          <h2 className="mb-6 font-display text-3xl">Try it</h2>
-          <GeneratorWidget
-            entity={{
-              id: featured.id,
-              slug: featured.slug,
-              categorySlug: featuredCategory.slug,
-              supportsGender: featured.supports_gender,
-              genderOptions: featured.gender_options ?? [],
-              lengthOptions: featured.length_options ?? ["short", "medium", "long"],
-              childCount: featuredChildCount,
-            }}
-            initialNames={featuredInitial.names}
-            initialReason={featuredReason}
-          />
-          <p className="mt-4 font-body text-sm">
-            <Link
-              href={`/${featuredCategory.slug}/${featured.slug}`}
-              style={{ color: "var(--text-link)" }}
-            >
-              See the full guide for {featured.display_name ?? featured.name} →
-            </Link>
-          </p>
-        </section>
-      )}
 
       {/* Zone 4: Value prop strip */}
       <section
