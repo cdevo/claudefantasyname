@@ -176,7 +176,10 @@ export async function runAgent(
     },
   };
 
-  // On resume, reload prior-phase outputs from the gitignored runs dir.
+  // On resume, reload prior-phase outputs from the gitignored runs dir and
+  // seed the fresh conversation with them (agent-spec §1: prior-phase outputs
+  // are reloaded into a fresh conversation).
+  let pendingContext: string | null = null;
   if (startPhase !== "research") {
     state.research = JSON.parse(
       await readFile(path.join(runsDir, "research.json"), "utf8"),
@@ -186,6 +189,14 @@ export async function runAgent(
         await readFile(path.join(runsDir, "config.json"), "utf8"),
       );
     }
+    pendingContext = `CONTEXT RELOADED FROM A PRIOR INTERRUPTED RUN — treat these as the outputs you produced in earlier phases of this conversation.
+
+NAMING GUIDE:
+${state.research?.naming_guide ?? ""}
+
+SOURCES: ${JSON.stringify(state.research?.sources ?? [])}
+
+${state.config ? `GENERATION RULES:\n${state.config.generation_rules}\n\nCONFIG: ${JSON.stringify({ ...state.config, generation_rules: undefined })}` : ""}`;
   }
 
   const systemBlocks = await buildSystemBlocks();
@@ -194,6 +205,20 @@ export async function runAgent(
   // history breakpoint on the latest turn), append assistant reply.
   async function turn(prompt: string, useWebSearch = false): Promise<string> {
     cost.assertUnderHardStop();
+    // Max 4 cache_control blocks per request: keep ONE rolling breakpoint on
+    // the newest user turn (plus the system block). Earlier breakpoints stay
+    // readable server-side; only the marker moves forward.
+    for (const message of state.messages) {
+      if (Array.isArray(message.content)) {
+        for (const block of message.content) {
+          if ("cache_control" in block) delete block.cache_control;
+        }
+      }
+    }
+    if (pendingContext) {
+      prompt = `${pendingContext}\n\n---\n\n${prompt}`;
+      pendingContext = null;
+    }
     state.messages.push({
       role: "user",
       content: [
