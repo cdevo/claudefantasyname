@@ -201,6 +201,46 @@ a:hover {
   }
 }
 
+/* Guide markdown (rendered via react-markdown inside .guide-content) */
+.prose-night p {
+  margin-bottom: 1em;
+}
+
+.prose-night ul,
+.prose-night ol {
+  margin: 1em 0 1em 1.5em;
+}
+
+.prose-night ul {
+  list-style: disc;
+}
+
+.prose-night ol {
+  list-style: decimal;
+}
+
+.prose-night li {
+  margin-bottom: 0.4em;
+}
+
+.prose-night strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.prose-night a {
+  text-decoration: underline;
+  text-decoration-color: rgba(92, 209, 255, 0.4);
+  text-underline-offset: 0.2em;
+}
+
+.prose-night blockquote {
+  border-left: 2px solid var(--border-accent);
+  padding-left: var(--space-4);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
 /* 7.3 — name appearance animation */
 @keyframes name-appear {
   from {
