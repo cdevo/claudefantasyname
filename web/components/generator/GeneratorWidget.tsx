@@ -235,40 +235,43 @@ export function GeneratorWidget({
     >
       {selector && <div className="mb-5">{selector}</div>}
 
-      {/* Controls row */}
-      <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-        {!childMode && genderPills.length > 0 && (
+      {/* Controls row: filters wrap on the left, Generate anchors right and
+          sits beside them whenever there's room (full-width on mobile). */}
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-3">
+          {!childMode && genderPills.length > 0 && (
+            <PillGroup
+              label="Gender"
+              options={genderPills}
+              value={gender}
+              onChange={changeGender}
+            />
+          )}
           <PillGroup
-            label="Gender"
-            options={genderPills}
-            value={gender}
-            onChange={changeGender}
+            label="Length"
+            options={["any", ...entity.lengthOptions]}
+            value={length}
+            onChange={changeLength}
           />
-        )}
-        <PillGroup
-          label="Length"
-          options={["any", ...entity.lengthOptions]}
-          value={length}
-          onChange={changeLength}
-        />
-        {entity.childCount > 0 && (
-          <button
-            type="button"
-            aria-pressed={childMode}
-            className="cursor-pointer px-3 py-1 font-ui text-sm tracking-wide"
-            style={{
-              color: childMode ? "var(--text-on-accent)" : "var(--text-secondary)",
-              background: childMode ? "var(--accent-magenta)" : "transparent",
-              border: "1px solid var(--border-default)",
-              borderRadius: "var(--radius-full)",
-            }}
-            onClick={toggleChildMode}
-          >
-            Child name
-          </button>
-        )}
+          {entity.childCount > 0 && (
+            <button
+              type="button"
+              aria-pressed={childMode}
+              className="cursor-pointer px-3 py-1 font-ui text-sm tracking-wide"
+              style={{
+                color: childMode ? "var(--text-on-accent)" : "var(--text-secondary)",
+                background: childMode ? "var(--accent-magenta)" : "transparent",
+                border: "1px solid var(--border-default)",
+                borderRadius: "var(--radius-full)",
+              }}
+              onClick={toggleChildMode}
+            >
+              Child name
+            </button>
+          )}
+        </div>
 
-        <span className="relative ml-auto">
+        <span className="relative shrink-0">
           {/* Ritual pulse ring (experience-spec §4.1) */}
           <span
             key={pulse}
@@ -286,7 +289,7 @@ export function GeneratorWidget({
           />
           <button
             type="button"
-            className="generate-button relative cursor-pointer"
+            className="generate-button relative w-full cursor-pointer sm:w-auto"
             style={{
               background: "var(--accent-magenta)",
               color: "var(--text-on-accent)",
@@ -315,7 +318,11 @@ export function GeneratorWidget({
       {/* Names area */}
       <div
         aria-live="polite"
-        className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid gap-3"
+        style={{
+          // As many columns as the viewport fits; rows follow from the batch.
+          gridTemplateColumns: "repeat(auto-fill, minmax(11.5rem, 1fr))",
+        }}
       >
         {visible.map((name, i) => (
           <NameCard
@@ -341,7 +348,7 @@ export function GeneratorWidget({
                 background: "var(--bg-surface-2)",
                 border: "1px solid var(--border-subtle)",
                 borderRadius: "var(--radius-md)",
-                minHeight: "7.5rem",
+                minHeight: "6.25rem",
                 opacity: 0.5,
               }}
             />

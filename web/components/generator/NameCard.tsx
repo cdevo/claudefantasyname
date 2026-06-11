@@ -15,12 +15,12 @@ import { speak, speechAvailable } from "@/lib/pronunciation";
 // hydration fit-pass that measures and shrinks/grows between the floor and
 // ceiling. Wraps to at most two lines, breaking between parts only.
 
-const FIT_MIN = 18; // ≈ --text-lg
-const FIT_MAX = 40; // tuned just below --text-4xl so two long parts still fit
+const FIT_MIN = 15;
+const FIT_MAX = 26; // denser grid wants restrained name sizing
 
 function baselineSize(text: string): number {
   // SSR baseline: looks right before hydration, refined by the fit-pass.
-  return Math.max(FIT_MIN, Math.min(FIT_MAX, Math.round(420 / Math.max(text.length, 6))));
+  return Math.max(FIT_MIN, Math.min(FIT_MAX, Math.round(300 / Math.max(text.length, 6))));
 }
 
 export function NameCard({
@@ -114,7 +114,7 @@ export function NameCard({
         background: "var(--bg-surface)",
         border: `1px solid ${pinned ? "var(--border-highlight)" : "var(--border-subtle)"}`,
         borderRadius: "var(--radius-md)",
-        minHeight: "7.5rem",
+        minHeight: "6.25rem",
         transitionDuration: "var(--duration-instant)",
         animation: animate
           ? `name-appear var(--duration-base) var(--ease-out) backwards`
