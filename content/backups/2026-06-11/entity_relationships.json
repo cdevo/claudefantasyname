@@ -1,0 +1,46 @@
+[
+  {
+    "id": "48a93806-b682-4280-88ba-cd7f7fbaa289",
+    "from_entity_id": "986cb2d7-dd6d-4c89-b83d-15ce63882007",
+    "to_entity_id": null,
+    "to_entity_slug_proposed": "drow",
+    "relationship": "subrace_of",
+    "notes": "Dedicated page planned; house-name system differs sharply.",
+    "surfaced_by": "agent",
+    "status": "proposed",
+    "created_at": "2026-06-11T21:59:04.511814+00:00"
+  },
+  {
+    "id": "7cc1740f-ab61-48af-9b12-66092df9024c",
+    "from_entity_id": "986cb2d7-dd6d-4c89-b83d-15ce63882007",
+    "to_entity_id": null,
+    "to_entity_slug_proposed": "wood-elf",
+    "relationship": "subrace_of",
+    "notes": "Major subrace; likely its own page given search volume.",
+    "surfaced_by": "agent",
+    "status": "proposed",
+    "created_at": "2026-06-11T21:59:04.511814+00:00"
+  },
+  {
+    "id": "9e3dd3d8-03a7-43b9-845c-28914db46ea4",
+    "from_entity_id": "986cb2d7-dd6d-4c89-b83d-15ce63882007",
+    "to_entity_id": null,
+    "to_entity_slug_proposed": "high-elf",
+    "relationship": "subrace_of",
+    "notes": "Major subrace.",
+    "surfaced_by": "agent",
+    "status": "proposed",
+    "created_at": "2026-06-11T21:59:04.511814+00:00"
+  },
+  {
+    "id": "eb9fff01-7692-4cb1-a853-1a60c6672435",
+    "from_entity_id": "986cb2d7-dd6d-4c89-b83d-15ce63882007",
+    "to_entity_id": null,
+    "to_entity_slug_proposed": "half-elf",
+    "relationship": "related_to",
+    "notes": "Lineage-related entity.",
+    "surfaced_by": "agent",
+    "status": "proposed",
+    "created_at": "2026-06-11T21:59:04.511814+00:00"
+  }
+]
