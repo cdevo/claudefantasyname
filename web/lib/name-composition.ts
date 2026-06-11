@@ -47,6 +47,7 @@ export interface ComposeOptions {
   mode?: "default" | "child";
   locks?: Partial<Record<ComponentType, string>>; // component id per locked type
   rng?: () => number; // injectable for deterministic tests
+  statuses?: string[]; // preview route passes ["approved","pending"]; default approved-only
 }
 
 export type ComposeResult =
@@ -247,7 +248,7 @@ export async function getNamesForEntity(
     .from("name_components")
     .select("id, component_type, value, gender, length_bucket, pronunciation, meaning")
     .eq("entity_id", entity.id)
-    .eq("status", "approved")
+    .in("status", opts.statuses ?? ["approved"])
     .in("component_type", types);
 
   if (error) throw error;
