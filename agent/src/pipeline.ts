@@ -499,7 +499,8 @@ ${state.config ? `GENERATION RULES:\n${state.config.generation_rules}\n\nCONFIG:
           }
         }
 
-        if (inserted < POOL_FLOOR) {
+        // Reduced-target pools (neutral given) warn against their own target.
+        if (inserted < Math.min(POOL_FLOOR, target)) {
           const note = `FLOOR NOT MET for ${pool.type}${pool.gender ? `/${pool.gender}` : ""}: ${inserted} after ${batches} batches`;
           log(`  ⚠ ${note}`);
           const { data: row } = await supabase

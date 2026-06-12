@@ -1,0 +1,454 @@
+[
+  {
+    "id": "986cb2d7-dd6d-4c89-b83d-15ce63882007",
+    "slug": "elf",
+    "category_id": "339291c7-38c3-4c9b-808d-a3b927340a9c",
+    "name": "Elf",
+    "display_name": "D&D Elf",
+    "display_order": 1,
+    "publish_status": "published",
+    "generation_mode": "invented",
+    "naming_pattern": "{given} {family}",
+    "supports_gender": true,
+    "gender_options": [
+      "male",
+      "female"
+    ],
+    "supports_lineage": true,
+    "lineage_label": "Family Name",
+    "supports_epithet": false,
+    "epithet_label": null,
+    "length_options": [
+      "short",
+      "medium",
+      "long"
+    ],
+    "default_filters": {
+      "gender": "any",
+      "length": "any"
+    },
+    "prompt_template": null,
+    "generation_rules": "PHONETICS: liquid consonants (l, r, v, n) and soft fricatives (th, s, sh).\nOpen vowel endings common for female-leaning names (-a, -ae, -we), closed\nendings for male-leaning (-or, -il, -ion, -as). No hard plosive clusters.\nLENGTH: adult given names 2-4 syllables, 4-10 letters. Child names 1-2\nsyllables, 3-5 letters. Family names 2-5 syllables, compound-feeling.\nGENDER: distinctions are minimal per the PHB; a meaningful share of the\npool should be neutral (gender null).\nFAMILY NAMES: read as compound Elvish words; meaning field carries the\nCommon translation (e.g. \"green-hall crown\").\nAPOSTROPHES: avoid entirely for surface elves; they belong to drow houses.\nCANONICAL EXAMPLES (max 8, representative): Amakiir, Galanodel, Siannodel,\nCaelynn, Quarion, Soveliss, Mialee, Erevan.\n",
+    "intro_md": "An elf in Dungeons & Dragons can live past 700 years, and elven names are built to carry that span. A single elf might answer to three names before their second century: a child name their parents chose, an [adult name they select for themselves around their hundredth birthday](https://www.dndbeyond.com/species/16563-elf), and a family name their lineage has used since before most human kingdoms had walls.\n\nThis generator composes adult given names and family names that follow the Player's Handbook conventions, with a separate mode for child names. Every name in the pool was written to the documented sound of Elvish and approved by a human before it reached this page.",
+    "lore_md": "In the Forgotten Realms, elves call themselves the [Tel'Quessir, \"the People\"](https://forgottenrealms.fandom.com/wiki/Elf). Their own myths say the first of them rose from drops of divine blood that Corellon Larethian shed in his long war against the orc god Gruumsh. A people who believe they began as something a god bled tend to take names seriously.\n\nThe structure of an elven life shapes the structure of an elven name. Elves mature at the same pace as humans but spend decades longer being treated as young, and they are not considered adults until around their hundredth year. At that point an elf declares adulthood and chooses an adult name, usually in a quiet ceremony in front of their family. Everyone who knew them before that day also knows their child name, and whether someone still uses it is a small social signal. From a parent it lands as tenderness. From a rival it lands as a blade.\n\nFamily names work differently. They are compound Elvish words passed down a lineage, and when elves live among humans they often translate them into Common so their neighbors can actually say them. An elf introducing herself at a human trade post might offer \"Silverfrond\" rather than the Elvish original, because the original takes longer to say than the conversation will last. The drow of the Underdark broke from all of this; their matriarchal houses treat names as declarations of rank, which is why they get [their own page](/dnd/drow).",
+    "naming_conventions_md": "Elvish is a melodic language, and the [phonetic texture](https://forgottenrealms.fandom.com/wiki/Elven_language) does most of the work of making a name read as elven. The rules below are what the generator's pool was written against.\n\n**Sound.** Favor liquid consonants (l, r, v, n) and soft fricatives (th, s). Theralion flows. Grukk does not. Hard consonant clusters belong to dwarves and orcs.\n\n**Length.** Adult given names run two to four syllables: Vaelis, Aelenwe, Maethirion. One-syllable adult names are rare enough to be a statement.\n\n**Stress.** Elven names usually stress an early or middle syllable: ay-LEN-way, theh-RAH-lee-on. The pronunciation under every generated name marks the stressed syllable in capitals.\n\n**Family names are words, not sounds.** A family name like Galathorn carries a meaning (\"green-hall crown\") the way human surnames once did. Hover any generated name to see what each part evokes.\n\n**Apostrophes are a trap.** Canonical surface-elf names almost never use them. They cluster in drow house names (Do'Urden) and in fan names trying too hard. If your table will tease you about it, they're right to.\n\n**Child names are small.** Nym, Sia, Tev. Two syllables at most, easy for a human-paced childhood friend to shout across a meadow.",
+    "gender_notes_md": "The Player's Handbook is explicit that elves see little difference between male and female names, and plenty of canonical names are used by both. In practice, names ending in open vowels (Aelenwe, Naerilla) read female to most modern players, and closed endings (Eryndor, Naelthor) read male. The generator's gender filter follows those leanings, but a meaningful share of the pool is deliberately neutral and appears under any filter. If a name sounds right for your character, the lore is on your side.",
+    "lineage_structure_md": "A family name is the part of an elven name that is not chosen, which makes it the part with history in it. Lineages keep their names for thousands of years, long enough that the founding event the name describes (a hall built in a green valley, a vow kept through a winter siege) has usually passed out of living memory even for elves.\n\nTwo practical notes for character building. First, the translation custom: elves among humans often go by the Common rendering of their family name, so \"Theralion Galathorn\" and \"Theralion of the Green-Hall Crown\" are the same person in different company. Pick whichever fits your campaign's tone, or use both. Second, avoid doubling meanings. If your given name evokes the moon, a moon-themed family name makes the whole thing read like a parody. The generator's meaning hovers exist partly so you can check.",
+    "epithet_traditions_md": null,
+    "subfaction_notes_md": "The subraces share the naming system but not the accent. High elves (sun and moon elves in the Forgotten Realms) hold closest to formal High Elvish: longer names, older forms, family names that have never needed translating because nobody dares shorten them. Wood elves trim everything; their names sit closer to the land (shorter vowel runs, meanings about rivers and seasons rather than halls and crowns). The drow kept the melody and inverted the politics. A drow's surname is a house name, the house is a political faction, and the matriarchs who run it treat the name as a claim of rank rather than an inheritance. Wood elf, high elf, and [drow](/dnd/drow) naming each get their own dedicated pages as those generators come online.",
+    "dos_and_donts_md": "**Do say it aloud three times.** Elven names live in the mouth. If you stumble on Maethirion at the table, take Vaelis instead.\n\n**Do choose the meaning second.** Pick a name your ear likes, then check the hover. \"Quiet blade\" on a barbarian elf is a better story than a name you chose off a spreadsheet of meanings.\n\n**Do use the child name.** A flashback, a parent NPC, an old friend who refuses to update: \"Nym\" landing on a 300-year-old wizard is free characterization.\n\n**Don't borrow the famous ones.** Naming your elf Legolas or Drizzt tells the table you ran out of patience, and every joke for the next six sessions writes itself.\n\n**Don't stack apostrophes.** T'hael'andra is not more elven than Thaelandra. It is the same name wearing costume jewelry.\n\n**Don't make every name long.** A party of Quessanthe Sylvaranthalas and Maethirion Ravalineth needs a Nys or a Sael for contrast. Short elven names exist and they hit hard.",
+    "fun_facts_md": "The suffix \"-iir\" in canonical family names like Amakiir is associated with gemstone imagery in Common translations. A jeweler character with an \"-iir\" family name is a deeper cut than it looks.\n\nAn elf who reaches adulthood picks their own adult name, which means every adult elf name you generate here is, in lore terms, a name somebody chose for themselves at a ceremony. Self-reinvention is built into the species.\n\nElves drop into a trance for four hours instead of sleeping eight. The custom of choosing an adult name reportedly grew from trance visions, which is why some elves treat their name as something they met rather than made.\n\nUsing an adult elf's child name without invitation is roughly the social equivalent of using a retired stage name. Some elves smile. Some duel.",
+    "cultural_context_md": "D&D's elves are downstream of Tolkien, and so is their sound. The liquid consonants and open vowels that read as \"elven\" to modern players come from Quenya and Sindarin, the two Elvish languages Tolkien built from Finnish and Welsh bones. Early D&D borrowed the texture, and four editions of Player's Handbooks taught it to everyone else.\n\nWhat 5e added is structure: the child name, the self-chosen adult name around the hundredth year, and the translatable family name are specific, citable Player's Handbook lore rather than vibes. That structure is what this generator is built around. The pool follows the documented phonetics, the three-name lifecycle drives the child-name mode, and the meanings attached to family names honor the translation custom. None of the names here copy the canonical lists; they are new names written to the same rules, the way an elf naming a child would actually do it.",
+    "famous_examples_md": "**Drizzt Do'Urden.** The most famous elf in D&D is a drow; his apostrophed house name marks the Underdark system, not the surface one.\n\n**Corellon Larethian.** The creator deity of elvenkind; the myth of Corellon's spilled blood is where elves say their whole species began.\n\n**Erevan Ilesere.** The elven trickster god, proof that even divine elven names follow the given-plus-family pattern.\n\n**Mialee.** The iconic 3rd-edition wizard, and a good example of a short, sayable elven given name.\n\n**Tanis Half-Elven.** From Dragonlance; his epithet-as-surname shows what happens to naming when an elf lives between two worlds.",
+    "inspiration_sources_md": "The [5e elf species page on D&D Beyond](https://www.dndbeyond.com/species/16563-elf) is the canonical starting point and the source for the naming lifecycle. The [Forgotten Realms wiki's elf article](https://forgottenrealms.fandom.com/wiki/Elf) goes deeper on the Tel'Quessir and the Corellon myth, and its [Elven language page](https://forgottenrealms.fandom.com/wiki/Elven_language) is the best free reference for the sound of Elvish. For the roots of the whole aesthetic, the appendices of The Lord of the Rings on Quenya and Sindarin pronunciation remain unmatched.",
+    "sources": [
+      {
+        "id": "src_001",
+        "url": "https://www.dndbeyond.com/species/16563-elf",
+        "notes": "Primary canonical source for the naming structure. High trust.",
+        "title": "Elf - D&D Beyond",
+        "snippet": "5e elf species page; adulthood around age 100, child and adult naming structure.",
+        "source_type": "official_lore",
+        "used_inline": true
+      },
+      {
+        "id": "src_002",
+        "url": "https://forgottenrealms.fandom.com/wiki/Elf",
+        "title": "Elf - Forgotten Realms Wiki",
+        "snippet": "Tel'Quessir overview, Corellon origin myth, subrace cultures.",
+        "source_type": "wiki_fandom",
+        "used_inline": true
+      },
+      {
+        "id": "src_003",
+        "url": "https://forgottenrealms.fandom.com/wiki/Elven_language",
+        "title": "Elven language - Forgotten Realms Wiki",
+        "snippet": "Phonetic texture of Elvish; compound word formation.",
+        "source_type": "wiki_fandom",
+        "used_inline": true
+      }
+    ],
+    "citations_render_mode": "inline_only",
+    "meta_title": "D&D Elf Name Generator | Lore-Accurate 5e Elven Names",
+    "meta_description": "Generate elf names that follow real Player's Handbook naming conventions. Adult names, family names, and child names, each with pronunciation and meaning, reviewed by a human.",
+    "canonical_url": null,
+    "structured_data": null,
+    "editor_notes": "Hand-built entity #1 (Step 2 validation gate). Name pool written to PHB\nphonetic conventions without reproducing canonical names (copyright\nhygiene rule 3). Component counts are validation-scale (~40 per required\ntype); agent runs will produce larger pools. epithet_traditions_md left\nempty deliberately: elves don't have a strong epithet tradition and\nempty beats padded.\n",
+    "last_reviewed_by": "chris",
+    "last_reviewed_at": "2026-06-11T00:00:00+00:00",
+    "keyword_target": "dnd elf name generator",
+    "keyword_difficulty": null,
+    "search_volume": null,
+    "created_at": "2026-06-11T19:03:58.617802+00:00",
+    "updated_at": "2026-06-11T21:59:04.511814+00:00",
+    "published_at": "2026-06-11T21:59:04.511814+00:00"
+  },
+  {
+    "id": "bceba2bc-08ae-458c-8f80-b317dd52a3d9",
+    "slug": "dragon",
+    "category_id": "94ec6e04-336c-47b7-ac65-96cb76e95b1e",
+    "name": "Dragon",
+    "display_name": null,
+    "display_order": 0,
+    "publish_status": "review",
+    "generation_mode": "invented",
+    "naming_pattern": "{given} {epithet?}",
+    "supports_gender": false,
+    "gender_options": [],
+    "supports_lineage": false,
+    "lineage_label": null,
+    "supports_epithet": true,
+    "epithet_label": "Byname / Earned Title",
+    "length_options": [
+      "short",
+      "medium",
+      "long"
+    ],
+    "default_filters": {
+      "length": "long"
+    },
+    "prompt_template": null,
+    "generation_rules": "Build a dragon name in two parts: a long sonorous personal (true) name, plus an optional descriptive byname or earned title.\n\nPERSONAL NAME (given): The core component. Favor hard consonants (k, g, d, th), sibilants (s, z, x), and rolling multi-syllable structures that feel ancient and untranslatable. Default to the LONG bucket; ancient wyrms carry the grandest names. Common endings: -or, -ax, -is, -anth, -yt, -ix, and sibilant clusters. Short personal names (1-2 syllables) suit Tolkien-Western or Valyrian registers and should read as etymologically tight rather than ornate (compact and blunt, like a word that means 'to crush'). At most one apostrophe, used mid-name to break a consonant run, never decoratively. Each generated name must carry an invented pronunciation (e.g. 'klaw-RAS-ti-mor') and an evocative meaning phrase. Representative canonical feel only, do not reuse: Klauth, Iymrith, Thauglorimorgorus, Arauthator, Smaug, Glaurung, Balerion, Caraxes.\n\nBYNAME / TITLE (epithet): Optional and central to the D&D register, which follows the Anglo-Saxon kenning tradition. Two flavors: a 'the X' title (the Black Wyrm, the Skull Mountain) or a compound nickname (Gnawbone, Doombringer). Color, hoard, terrain, or a single feared deed should drive it. Keep titles to one to three words. Representative canonical feel only: Old Gnawbone, the Black Dread, Doom of the Desert, Doombringer, Sheepstealer, Grey Ghost, the Cannibal, the Black Wyrm.\n\nNo surname or clan component exists for true dragons (that belongs to Dragonborn). Do not gender the personal names. Pair a long ornate given with a punchy short epithet for the strongest results.",
+    "intro_md": "A dragon's name is a weapon, and everyone at the table knows it. The oldest wyrms guard their true names the way they guard gold, because to speak a dragon's real name is to hold a sliver of power over it. That single idea shapes how dragons are named across almost every fantasy tradition.\n\nMost dragon names come in two parts. There's the long, rolling personal name that sounds like it predates human speech, and there's the byname or title the dragon earned through one terrible deed. Here's how the two pieces work, and how to build a name that sounds like it has been feared for a thousand years.",
+    "lore_md": "Modern fantasy dragons begin with one book. J.R.R. Tolkien gave the archetype its shape in *The Hobbit* with Smaug, then deepened it in *The Silmarillion* with older wyrms like Glaurung and Ancalagon the Black. Tolkien's names are short and etymologically loaded. As [Wikipedia's overview of his dragons](https://en.wikipedia.org/wiki/Dragons_in_Middle-earth) notes, Smaug's name traces to a Germanic root meaning \"to squeeze,\" which is exactly what a dragon does to a hoard and to the towns around it.\n\nDungeons & Dragons took the archetype somewhere stranger. Faerunian dragons carry names that run four, five, even six syllables, full of hard stops and hissing clusters that resist translation. The [Forgotten Realms list of dragons](https://forgottenrealms.fandom.com/wiki/List_of_dragons) catalogs hundreds, from the ancient red Klauth, who fixes wands to his wings and fires them mid-dive, to the blue wyrm Iymrith, who wormed her way into a storm giant's court before the events of Storm King's Thunder. Above them all sit Tiamat, the five-headed queen of evil dragons whose name comes from Babylonian myth, and Bahamut, lord of good dragons, whose name comes from Arabic legend.\n\nGeorge R.R. Martin pulled the tradition toward aristocracy. His Valyrian dragons carry names like Balerion that sound noble and dangerous at once, often honoring an ancestor or a fallen lord. Each register sounds different on purpose. A Tolkien name and a D&D name and a Valyrian name would never be mistaken for one another, and that difference is the most useful tool you have when naming your own.",
+    "naming_conventions_md": "Dragon names tend to follow a simple two-part shape: a personal (true) name, plus an optional earned title. Build the personal name first.\n\n**Lean on hard sounds.** Draconic-style names favor k, g, d, and th, plus sibilants like s, z, and x. Those consonants give a name teeth. Compare the soft music of an elf name to the granite of Klauth.\n\n**Match length to age.** Short, blunt names (one or two syllables) suit the Tolkien register and read as ancient words rather than ornaments. The longest, most ornate names belong to the oldest wyrms. A six-syllable Draconic name signals a creature that was already old when the kingdoms were young.\n\n**Pick your register and commit.** The three Western traditions don't blend well:\n- **Tolkien-Western**: short, meaningful, rooted in Old English or Norse. Think compact and grim.\n- **D&D Draconic**: long, rolling, untranslatable, often ending in -or, -ax, -anth, or a sibilant cluster.\n- **Valyrian**: clusters of vh, rh, and ks, with endings like -ax, -ion, or -gar. Aristocratic and foreign.\n\n**Keep Eastern dragons separate.** If your world draws on Chinese, Japanese, or Korean myth, follow that phonology instead. A lung dragon's name should never carry a Tolkien sound.\n\n**Use the apostrophe almost never.** It belongs to a few specific Draconic names and reads as orc or demon flavor when overused. One mid-name break at most.",
+    "gender_notes_md": "Dragon true names are not reliably gendered. Klauth reads male and Iymrith reads female, but the names themselves don't follow a male-or-female pattern the way human names often do. Build the sound you want and assign the dragon's sex separately. Where gender does surface, it usually shows up in the earned title rather than the personal name, in a word like Queen, Mother, King, or Sovereign.",
+    "lineage_structure_md": null,
+    "epithet_traditions_md": "The byname is where a dragon's reputation lives, and in D&D it does heavy lifting. The tradition borrows from Anglo-Saxon kennings, those compressed two-word descriptions that pack a whole story into a label.\n\nTwo shapes dominate. The first is a \"the X\" title built from color, terrain, or a single feared deed: the Black Dread, the Doom of the Desert. The second is a blunt compound nickname, the kind frightened villagers coin: a name like Gnawbone or Sheepstealer that tells you what the dragon does without dressing it up.\n\nColor usually drives the title rather than the personal name. A red dragon might never carry \"red\" in its true name, then collect a dozen titles soaked in fire and blood. The best bynames are earned, not given. Pick the one deed your dragon is infamous for, the drowned fleet or the burned harvest, and name it for that.",
+    "subfaction_notes_md": "Dragons split into sound-worlds, and choosing one tells the reader where your story sits.\n\n**Chromatic dragons** (D&D's reds, blues, blacks, greens, whites) lean cruel and proud. Their names run long and harsh, paired with menacing titles. Iymrith the blue is the model: a manipulator with a personal name you could never pronounce in anger.\n\n**Metallic dragons** (golds, silvers, bronzes) carry the same Draconic length but often wear nobler titles, the Protector rather than the Devourer. The phonetics match the chromatics; the bynames carry the moral weight.\n\n**Gem dragons** (amethyst, sapphire, topaz) tilt toward the crystalline and psionic. Sharper, cleaner sounds suit them, with a colder edge than the fire-breathers.\n\n**Tolkien-Western dragons** are the outliers. Short, grim, etymological. Glaurung does more with two syllables than a chromatic does with six.\n\n**Valyrian dragons** sound like fallen nobility. Balerion and its kin honor lineage and end in those signature -ax and -ion clusters.\n\n**Eastern lung dragons** stand fully apart, named in the phonology of their source culture. Don't reach for them with a Western palette.",
+    "dos_and_donts_md": "**Do match the title to one deed.** A dragon that drowned a fishing fleet becomes the Briny Doom. A specific crime makes a specific name.\n\n**Don't blend registers.** A name like \"Balerioth the Sheepstealer\" mashes Valyrian sound, Draconic ending, and English kenning into mud. Pick one tradition and stay in it.\n\n**Do scale length to age.** Save your six-syllable monster names for ancient wyrms. A young drake earns a shorter, rougher name and grows into its titles.\n\n**Don't overuse the apostrophe.** It reads as demon or orc flavor. The vast majority of dragon names need none.\n\n**Do let the personal name resist translation.** Half the menace of a Draconic name is that no one knows what it means. Smaug means \"to squeeze,\" but a player hears only the threat.\n\n**Don't put the color in the true name.** Red dragons aren't named \"Red-something.\" The color belongs in the earned title, the Black, the Crimson, the Gold.\n\n**Do keep the true name secret in play.** A dragon that hides its real name and goes by a title gives your table a genuine prize to chase. Learning the name should feel like finding a key.\n\n**Don't make it cute.** A dragon named Sparkle undercuts the oldest rule of the tradition: these names are meant to be feared.",
+    "fun_facts_md": "Smaug's name comes from a Germanic verb meaning \"to squeeze\" or \"compress,\" which fits a creature defined by hoarding. Tolkien, a philologist by trade, almost never picked a sound without a meaning behind it.\n\nThe dragon at the end of *Beowulf* is never named at all. Old English literature gave us the wyrm, the draca, and the fyrwyrm, the fire-worm, but left its most famous dragon a nameless force of nature.\n\nThe idea that knowing a dragon's true name grants power over it runs from Ursula K. Le Guin's Earthsea to Christopher Paolini's Inheritance Cycle. It's why so many dragons in fiction introduce themselves by title only.\n\nD&D's two greatest dragons borrowed their names from real mythology on opposite sides of the world. Tiamat comes from Babylonian creation myth; Bahamut comes from Arabic legend. Their rivalry is a collision of two ancient pantheons.",
+    "cultural_context_md": "Dragon naming sits on top of two older traditions that pull in different directions.\n\nThe first is the Anglo-Saxon kenning, the compressed compound that names a thing by what it does. \"Whale-road\" for the sea, \"bone-house\" for the body. D&D's bynames are kennings in everything but name: a dragon called Gnawbone or the Skull Mountain is being described, not labeled. The [comparison of dragon traditions at LoreNamer](https://lorenamer.com/blog/dragon-names-fantasy-traditions/) traces this kenning instinct straight through to modern tabletop play.\n\nThe second is Tolkien's philology. As a scholar of Old and Middle English, he built names from real linguistic roots, so Glaurung carries a Sindarin element for \"gold\" and Smaug hides a Germanic verb. That habit set the expectation that a serious dragon name should mean something, even if the meaning stays buried.\n\nMartin's Valyrian dragons add a third layer, naming as aristocratic memory. Many of his dragons, including Balerion, are named to honor a lineage or a fallen lord, which turns each name into a small act of remembrance. Three instincts, then: describe the deed, hide a meaning, honor the line. Most strong dragon names do at least one.",
+    "famous_examples_md": "**Smaug** (*The Hobbit*) is the template for the talking, hoarding, riddle-loving Western dragon, and the reason Bilbo never gives his own name in the lair.\n\n**Glaurung** (*The Silmarillion*) is the first of Morgoth's dragons, a cunning manipulator whose two-syllable name carries a Sindarin root for gold.\n\n**Tiamat** is the five-headed queen of D&D's evil dragons, her name lifted from the Babylonian goddess of primordial chaos.\n\n**Bahamut**, the platinum lord of good dragons, takes his name from a colossal fish in Arabic cosmology.\n\n**Klauth** is the Forgotten Realms' most paranoid ancient red, famous for affixing wands to his wings and firing them mid-dive.\n\n**Iymrith** is the ancient blue who disguised herself as a storm giant to engineer a kingdom's collapse in Storm King's Thunder.\n\n**Balerion the Black Dread** carried Aegon the Conqueror, the largest of Westeros's dragons, said to cast a shadow that swallowed towns.\n\n**Caraxes**, the Blood Wyrm, shows the Valyrian sound at its sharpest, all hard clusters and aristocratic menace.",
+    "inspiration_sources_md": "**The Hobbit** and **The Silmarillion** by J.R.R. Tolkien. Start here for the Western dragon and the philological naming habit behind it. Smaug's conversation in the lair is the masterclass.\n\n**A Song of Ice and Fire** by George R.R. Martin, plus the *Fire & Blood* history. The deepest single well of dragon names in modern fantasy, and the clearest model for the Valyrian register.\n\n**The [Forgotten Realms list of dragons](https://forgottenrealms.fandom.com/wiki/List_of_dragons)** for the full sound-world of Draconic naming, and the [Draconic language entry](https://forgottenrealms.fandom.com/wiki/Draconic_language) for the phonology underneath it.\n\n**A Wizard of Earthsea** by Ursula K. Le Guin, for the true-name magic that explains why dragons hide their names at all.\n\n**Beowulf**, in any good translation, for the nameless wyrm and the kenning tradition that shapes every D&D byname.",
+    "sources": [
+      {
+        "id": "src_001",
+        "url": "https://forgottenrealms.fandom.com/wiki/List_of_dragons",
+        "title": "List of dragons | Forgotten Realms Wiki",
+        "snippet": "Catalogs true dragons of Faerun with multi-syllable Draconic personal names sourced to TSR and Wizards of the Coast products.",
+        "source_type": "wiki_fandom",
+        "used_inline": true
+      },
+      {
+        "id": "src_002",
+        "url": "https://forgottenrealms.fandom.com/wiki/Draconic_language",
+        "title": "Draconic language | Forgotten Realms Wiki",
+        "snippet": "Describes Draconic phonology, its hard consonants and sibilants, and how dragon names derive from the in-world tongue.",
+        "source_type": "wiki_fandom",
+        "used_inline": true
+      },
+      {
+        "id": "src_003",
+        "url": "https://en.wikipedia.org/wiki/Dragons_in_Middle-earth",
+        "title": "Dragons in Middle-earth | Wikipedia",
+        "snippet": "Covers Tolkien's named dragons and the Old English and invented-language roots behind their names.",
+        "source_type": "wikipedia",
+        "used_inline": true
+      },
+      {
+        "id": "src_004",
+        "url": "https://lorenamer.com/blog/dragon-names-fantasy-traditions/",
+        "title": "Dragon Naming Traditions Across Fantasy Literature | LoreNamer",
+        "snippet": "Compares Tolkien, Martin, D&D and Eastern dragon naming registers, including etymological versus kenning byname approaches.",
+        "source_type": "other",
+        "used_inline": true
+      },
+      {
+        "id": "src_005",
+        "url": "https://travelogue.fandom.com/wiki/Dragons_of_Faerun",
+        "title": "Dragons of Faerun | The Travelogue Wiki",
+        "snippet": "Profiles individual Faerunian dragons such as the red wyrm Klauth and the blue Iymrith, including their earned titles.",
+        "source_type": "wiki_fandom",
+        "used_inline": false
+      },
+      {
+        "id": "src_006",
+        "url": "https://en.wikipedia.org/wiki/Dragons_in_Middle-earth",
+        "title": "Tolkien Gateway: Dragons",
+        "snippet": "Notes Smaug's name derives from a Germanic root meaning to squeeze, fitting his hoarding nature.",
+        "source_type": "wiki_fandom",
+        "used_inline": false
+      },
+      {
+        "id": "src_007",
+        "url": "https://fictionhorizon.com/game-of-thrones-dragon-names/",
+        "title": "All 34 Game of Thrones Dragon Names (History & Meaning)",
+        "snippet": "Lists Valyrian dragon names and notes many honor a Targaryen ancestor, contrasting with rough Common Tongue names of wild dragons.",
+        "source_type": "other",
+        "used_inline": true
+      },
+      {
+        "id": "src_008",
+        "url": "https://www.nerdsandscoundrels.com/dragon-names/",
+        "title": "Dragon Names Guide | Nerds & Scoundrels",
+        "snippet": "Practical 5E guide to building dragon names from Draconic-sounding syllables plus descriptive titles.",
+        "source_type": "other",
+        "used_inline": false
+      }
+    ],
+    "citations_render_mode": "inline_only",
+    "meta_title": "Dragon Name Generator: True Names & Earned Titles",
+    "meta_description": "Generate dragon names that sound a thousand years old. Build a true name plus an earned byname across D&D, Tolkien, and Valyrian traditions, with pronunciations and meanings.",
+    "canonical_url": null,
+    "structured_data": {
+      "@type": "Article",
+      "headline": "Dragon Names: A Guide to True Names and Earned Titles",
+      "description": "How dragons are named across fantasy traditions, from long Draconic true names to Anglo-Saxon kenning bynames, with a generator for building your own."
+    },
+    "editor_notes": null,
+    "last_reviewed_by": "agent",
+    "last_reviewed_at": "2026-06-11T23:51:22.651+00:00",
+    "keyword_target": "dragon name generator",
+    "keyword_difficulty": null,
+    "search_volume": null,
+    "created_at": "2026-06-11T23:36:34.66994+00:00",
+    "updated_at": "2026-06-11T23:36:34.66994+00:00",
+    "published_at": null
+  },
+  {
+    "id": "f384eb58-1923-406a-a1bf-8f85c6f108f0",
+    "slug": "drow",
+    "category_id": "339291c7-38c3-4c9b-808d-a3b927340a9c",
+    "name": "Drow",
+    "display_name": null,
+    "display_order": 0,
+    "publish_status": "review",
+    "generation_mode": "invented",
+    "naming_pattern": "{given} {family}",
+    "supports_gender": true,
+    "gender_options": [
+      "male",
+      "female"
+    ],
+    "supports_lineage": true,
+    "lineage_label": "House",
+    "supports_epithet": true,
+    "epithet_label": "Title",
+    "length_options": [
+      "short",
+      "medium",
+      "long"
+    ],
+    "default_filters": {
+      "gender": "female",
+      "length": "medium"
+    },
+    "prompt_template": null,
+    "generation_rules": "Build a full drow name as {given} {family}, optionally prefixed by a Title for high-station characters. GIVEN names blend melodic elven vowels with harsh sibilants and hard consonants; favor liquid l/r, hissing s/z/zz, and clipped k/t/d. Female given names run longer and more ornate (3-4 syllables, weighty endings) reflecting their rule of the matriarchal theocracy; aim for invented forms in the spirit of Quenthel, Vierna, or Yvonnel. Male given names run shorter with harder consonants (1-3 syllables), in the spirit of Drizzt, Ryld, or Nalfein. Construct most given names from meaning-bearing prefix plus suffix elements so each encodes a compact gloss. FAMILY/House names are noble lineage surnames, often two syllables or a contracted compound, frequently broken by a single apostrophe and sometimes built as two words; invent in the spirit of Do'Urden, Baenre, Faen Tlabbar, or Oblodra. A character belongs to one House; exiles keep a shamed House name. TITLE is drawn from rank within the Lolthite hierarchy (Matron Mother, High Priestess, Archmage, Weapon Master), not earned descriptive nicknames. Use at most one apostrophe per name. Never reuse a canonical name verbatim; generate fresh forms to the same phonetic rules. Short = punchy 1-2 syllable given names; medium = 6-9 letters; long = elaborate 4+ syllable female names or compound surnames.",
+    "intro_md": "A drow name is a weapon and a warning. Say it aloud and you hear two things at once: the liquid music of elven speech and the hiss of something venomous underneath. That tension is the whole point. The dark elves of the [Underdark](https://forgottenrealms.fandom.com/wiki/Drow) carry names that sound beautiful and dangerous in the same breath, and every one of them announces a House before it announces a person.\n\nYour drow needs a given name, a House name, and (if they hold rank) a title earned in the service of the Spider Queen. Here is how those pieces fit together, and how to build a name that sounds like it belongs in Menzoberranzan.",
+    "lore_md": "The drow did not start underground. According to [Forgotten Realms lore](https://forgottenrealms.fandom.com/wiki/Drow), the dark elves were driven below after a long schism among the elves, and the surface they lost still echoes in the shape of their names. The vowels stayed. The sweetness curdled.\n\nWhat grew in the dark was a society organized around a single goddess and a single obsession. [Lolth, the Spider Queen](https://forgottenrealms.fandom.com/wiki/Drow), sits at the center of drow faith, and her clergy of female priestesses sit at the center of drow power. Cities like [Menzoberranzan](https://www.dndbeyond.com/posts/1028-welcome-to-menzoberranzan-the-drow-city-of) run on a brutal logic of station. Noble Houses claw their way up a ranked ladder, assassinate the House above them when they can manage it cleanly, and erase the losers from record entirely. A drow's name sits inside that machine. It tells other drow where you stand and whose protection you carry.\n\nThe academies sharpen the point further. Young males train for war at Melee-Magthere or for sorcery at [Sorcere](https://www.dndbeyond.com/posts/1028-welcome-to-menzoberranzan-the-drow-city-of), while females enter Arach-Tinilith to serve Lolth directly. The name you wear when you arrive predicts the corridor you walk for the next two centuries. Defy the goddess and the city does not merely kill you. It strikes your name from the chronicles, the way the city tried to forget the renegades who walked out into the wider world and refused to crawl back.",
+    "naming_conventions_md": "A standard drow name has two parts: a personal given name and a noble House surname, written as **{given} {family}**. Drizzt Do'Urden follows the pattern. So does Gromph Baenre.\n\nThe sound is the craft. Drow names blend three things, as [Mythopedia notes](https://mythopedia.com/name-generator/dnd-drow-names/) about their prefix-and-suffix construction:\n\n- **Liquid consonants** (l, r) carry the elven inheritance.\n- **Sibilants** (s, z, and the doubled zz) carry the menace.\n- **Hard stops** (k, t, d) snap the syllables shut.\n\nMost given names are built from meaning-bearing pieces, a prefix glued to a suffix, so a single name encodes a compact idea. Think of a prefix that means \"beloved\" or \"lightning\" fused to a suffix that means \"illusionist\" or \"lover.\" The result reads as one word but carries a small sentence inside it.\n\nA few practical rules for building your own:\n\n- **Keep one apostrophe at most.** House names like Do'Urden earn their break with a single mark, not three.\n- **Let females run long.** Three or four syllables with a weighty ending suits a priestess.\n- **Let males stay short and sharp.** One to three syllables, harder consonants.\n- **End on a vowel or a soft liquid** when you want elegance, on a hard stop when you want threat.\n\nDon't copy a famous drow outright. Build a fresh name to the same rules. \"Velkith\" and \"Maelindra\" sound right without borrowing anyone's identity.",
+    "gender_notes_md": "Drow naming splits hard along gender, and the split mirrors who holds power. In a society ruled by priestesses of Lolth, female names take the weight. They run longer and more ornate, three or four syllables with a heavy, ceremonial finish, the kind of name a high priestess wears like a crown.\n\nMale names sit lower and sound it. They tend to be short and consonant-heavy, one to three syllables built for a warrior or a wizard who answers to the women above him. [Tavern Crowd](https://taverncrowd.com/drow-name-generator) draws the same contrast. If your character is female and you want her to sound like she commands a temple, give her syllables. If he is male and meant to sound like a blade, take them away.",
+    "lineage_structure_md": "The House name is the load-bearing part of a drow identity. Drop the given name and another drow still knows roughly who you are, because the House tells them your rank, your allies, and your enemies. The [list of drow Houses](https://forgottenrealms.fandom.com/wiki/List_of_drow_houses) reads like a leaderboard, because that is exactly what it is.\n\nHouse names come in a few shapes:\n\n- **Contracted compounds** broken by a single apostrophe, like Do'Urden.\n- **Single weighty words**, like Baenre or Oblodra.\n- **Two-word names** with a noble particle, in the spirit of Faen Tlabbar or Barrison Del'Armgo.\n\nWhen you invent one, aim for a unit that feels heavier than the given name beside it. \"Sszindril,\" \"Khaz'roleth,\" and \"Vraszuldar\" all sound like things you inherit, not things you are called by friends.\n\nOne point about belonging matters more than the rest: a House name is membership, not decoration. Commoners may have no recognized House at all. Exiles keep theirs and wear it as a brand. When Drizzt Do'Urden walks the surface, the name Do'Urden does not protect him. It marks him as the runaway son of a fallen House, a reminder he cannot set down. If your character is an outcast, the House name is where their shame lives.",
+    "epithet_traditions_md": "Drow titles are not nicknames. They are ranks, and you do not pick them. The hierarchy of Lolth hands them out, and they sit in front of the name like a banner.\n\nA few you will meet in the city:\n\n- **Matron Mother**, the ruler of a noble House.\n- **High Priestess of Lolth**, senior clergy.\n- **Archmage of Menzoberranzan**, the most powerful male wizard in the city, a station Gromph Baenre held for centuries.\n- **Weapon Master**, the House's deadliest blade.\n\nUse a title only when your character has the standing to back it. A Matron Mother outranks almost everyone she meets, and the title does the talking before she opens her mouth. Renegades are the exception. Cut loose from the hierarchy, they pick up descriptive bynames out in the world, the kind earned by deed rather than granted by rank.",
+    "subfaction_notes_md": "Not every drow bows to the Spider Queen, and the dissenters sound different.\n\n**Lolthite city drow** carry the full menace. Names from Menzoberranzan and rival cities lean into the sibilants and the apostrophe-broken Houses, because the culture that made them prizes cruelty as a virtue. This is the default flavor most players want.\n\n**Followers of Eilistraee**, the goddess of the drow who returned to the surface, soften the edges. These are the dark elves trying to live in moonlight rather than spider-shadow, and their names often keep the elven music while dropping some of the hiss. If you are building a good-aligned drow, ease back on the doubled z and the hard stops.\n\n**Followers of Vhaeraun**, the masked god of drow who want the surface but not the surrender, sit between the two. Their names keep an edge but trade temple weight for something leaner and more conspiratorial.\n\nCity tradition matters too. The Houses of [Menzoberranzan](https://en.wikipedia.org/wiki/Menzoberranzan) and the now-fallen Ched Nasad developed their own House-name habits, so two drow of equal rank can sound subtly off from each other depending on which cavern raised them. If your table runs a specific city, match its roster of Houses rather than mixing freely.",
+    "dos_and_donts_md": "**Do build the name from two parts.** A given name plus a House name is the baseline. \"Maelindra Sszindril\" reads as drow at a glance.\n\n**Don't copy a canonical name.** Drizzt, Pharaun, and Jarlaxle are taken. Borrow the sound, not the spelling. \"Velkith\" gives you the same texture without the baggage.\n\n**Do match length to gender.** Long and ornate for a priestess, short and hard for a warrior son. \"Zylvaeris\" feels female. \"Vex\" feels male. The contrast is the system working.\n\n**Don't drown the name in apostrophes.** One mark is plenty. \"Khaz'roleth\" works. A name with three apostrophes looks like a typo, not a House.\n\n**Do let the meaning show through.** Drow names are built from meaning-bearing pieces, so a name glossed as \"beloved illusionist\" or \"lightning lover\" rewards a player who knows the translation. Pick a gloss and build toward it.\n\n**Don't reach for soft, flowing surface-elf sounds unless your drow follows Eilistraee.** A Lolthite drow named like a woodland elf sounds wrong, and your table will feel it even if they cannot say why.\n\n**Do use a title only when it is earned.** Matron Mother and Archmage carry real weight in the fiction. Slap one on a commoner and you have told a lie the setting will not support.\n\n**Don't forget the House is identity.** If your drow is an exile, the House name is the wound they carry, not a detail to skip.",
+    "fun_facts_md": "**The doubled letters are doing real work.** The double-z in a name like Drizzt is not decoration. It pushes the hiss to the front of the sound, which is why so many menacing drow names lean on zz and ss.\n\n**Male names are short on purpose.** In a culture where males serve, their names carry less ceremonial weight than female names by design. The grammar of the language encodes the social hierarchy.\n\n**A House name can outlive a House.** When a noble House is destroyed in Menzoberranzan, its name is meant to be erased from record. Survivors who keep using it are making a dangerous political statement.\n\n**Exile does not strip the surname.** A renegade keeps the House name and wears it as a scar. The most famous drow in fantasy is known by the very name that marks him a traitor at home.\n\n**Good drow sound softer for a reason.** Worshippers of Eilistraee drop some of the harsh sibilants, so a name's gentleness can quietly signal which god a dark elf serves.",
+    "cultural_context_md": "The drow are the invention of the [Dungeons & Dragons](https://forgottenrealms.fandom.com/wiki/Drow) team, drawn from a scrap of European folklore about \"dark elves\" and then built out into something far larger by decades of campaign material and fiction. The word itself comes from a Scots and Northern English term for a kind of underground fey.\n\nWhat made the drow a phenomenon was the writing of R.A. Salvatore, whose Dark Elf novels turned Menzoberranzan from a dungeon entry into a fully realized city of intrigue. Most of what a modern player pictures when they hear \"drow\", the spider goddess, the matriarchal Houses, the academies of war and sorcery, comes through that body of work and the WotC products around it, as the [D&D Beyond city guide](https://www.dndbeyond.com/posts/1028-welcome-to-menzoberranzan-the-drow-city-of) lays out.\n\nThe naming style reflects the design goal exactly. Drow share linguistic roots with the surface elves, so their names had to sound related, [recognizably elven](https://www.fantasynamegenerators.com/dnd-drow-names.php) in their vowels and liquids. But they also had to sound corrupted, which is where the sibilants and hard stops and apostrophes come in. The names are elf music played in a minor key. Once you hear that, you can build a drow name by ear.",
+    "famous_examples_md": "**Drizzt Do'Urden** is the renegade ranger who walked out of Menzoberranzan and became the most recognizable drow in fantasy, the model for the noble outcast.\n\n**Quenthel Baenre** serves as a high priestess of Lolth and a power in the city's ruling House, a study in how far female ambition reaches in drow society.\n\n**Pharaun Mizzrym** is the silver-tongued wizard of the War of the Spider Queen novels, proof that a male drow survives on cleverness rather than rank.\n\n**Jarlaxle** is the freebooting mercenary who built power outside the House system entirely, which is why he often goes by a single name.\n\n**Zaknafein** is Drizzt's father and weapon master, a warrior whose conscience put him at odds with everything his House stood for.\n\n**Gromph Baenre** held the title of Archmage of Menzoberranzan for centuries, the most powerful male wizard in a city that keeps males on a short leash.",
+    "inspiration_sources_md": "**R.A. Salvatore's Dark Elf trilogy** (*Homeland*, *Exile*, *Sojourn*) is the place to start. It builds Menzoberranzan from the inside and gives you the best ear for how drow names sound in use.\n\n**The [Forgotten Realms Wiki entry on the drow](https://forgottenrealms.fandom.com/wiki/Drow)** covers biology, faith, and the structure of Lolthite society in one place.\n\n**The [list of drow Houses](https://forgottenrealms.fandom.com/wiki/List_of_drow_houses)** is the single best reference for House-name construction, with rankings sourced to the original campaign products.\n\n**The [D&D Beyond guide to Menzoberranzan](https://www.dndbeyond.com/posts/1028-welcome-to-menzoberranzan-the-drow-city-of)** is a clean official overview of the city, its academies, and its major figures.\n\n**[Mythopedia's drow names page](https://mythopedia.com/name-generator/dnd-drow-names/)** is useful for understanding the prefix-and-suffix meaning behind the sounds.",
+    "sources": [
+      {
+        "id": "src_001",
+        "url": "https://forgottenrealms.fandom.com/wiki/Drow",
+        "title": "Drow | Forgotten Realms Wiki | Fandom",
+        "snippet": "Comprehensive lore on drow biology, the Lolthite matriarchal theocracy, station-obsessed culture, and the schism that drove dark elves into the Underdark.",
+        "source_type": "wiki_fandom",
+        "used_inline": true
+      },
+      {
+        "id": "src_002",
+        "url": "https://forgottenrealms.fandom.com/wiki/List_of_drow_houses",
+        "title": "List of drow houses | Forgotten Realms Wiki | Fandom",
+        "snippet": "Ranked roster of noble houses across Menzoberranzan and Ched Nasad, sourced to TSR/WotC campaign products, showing house-name construction patterns.",
+        "source_type": "wiki_fandom",
+        "used_inline": true
+      },
+      {
+        "id": "src_003",
+        "url": "https://www.dndbeyond.com/posts/1028-welcome-to-menzoberranzan-the-drow-city-of",
+        "title": "Welcome to Menzoberranzan, the Drow City of Intrigue | D&D Beyond",
+        "snippet": "Official WotC overview of Menzoberranzan's academies (Sorcere, Arach-Tinilith), gendered station, and figures like Zaknafein, Gromph, and Jarlaxle.",
+        "source_type": "official_lore",
+        "used_inline": true
+      },
+      {
+        "id": "src_004",
+        "url": "https://mythopedia.com/name-generator/dnd-drow-names/",
+        "title": "Drow Names – Dungeons & Dragons | Mythopedia",
+        "snippet": "Notes prefix/suffix morphology of drow names with meaning-bearing elements and harsh sibilant phonetics.",
+        "source_type": "other",
+        "used_inline": true
+      },
+      {
+        "id": "src_005",
+        "url": "https://www.fantasynamegenerators.com/dnd-drow-names.php",
+        "title": "Drow names - Dungeons & Dragons | Fantasy Name Generators",
+        "snippet": "Describes drow names as melodic elven roots roughened by harsher elements, with separate first-name and surname categories that both carry meaning.",
+        "source_type": "other",
+        "used_inline": false
+      },
+      {
+        "id": "src_006",
+        "url": "https://taverncrowd.com/drow-name-generator",
+        "title": "Drow Name Generator | Tavern Crowd",
+        "snippet": "Contrasts longer, elaborate female names with harder-consonant, shorter male names tied to the matriarchal power structure.",
+        "source_type": "other",
+        "used_inline": false
+      },
+      {
+        "id": "src_007",
+        "url": "https://en.wikipedia.org/wiki/Menzoberranzan",
+        "title": "Menzoberranzan - Wikipedia",
+        "snippet": "Encyclopedic background on the drow city of Menzoberranzan as setting for Salvatore's Dark Elf novels and the ruling council of matron mothers.",
+        "source_type": "wikipedia",
+        "used_inline": false
+      }
+    ],
+    "citations_render_mode": "inline_only",
+    "meta_title": "D&D Drow Name Generator & Naming Guide",
+    "meta_description": "Generate authentic D&D drow names with House surnames and titles. Learn the elegant-but-dangerous sound, gender rules, and Lolthite naming conventions of the dark elves.",
+    "canonical_url": null,
+    "structured_data": {
+      "@type": "Article",
+      "headline": "D&D Drow Names: Generator and Complete Naming Guide",
+      "description": "How drow names work in Dungeons & Dragons: the blend of elven music and venomous sibilants, two-part {given} {family} structure, noble House surnames, gendered length rules, and titles drawn from the hierarchy of Lolth."
+    },
+    "editor_notes": "FLOOR NOT MET for given: 25 after 2 batches",
+    "last_reviewed_by": "agent",
+    "last_reviewed_at": "2026-06-11T22:51:06.378+00:00",
+    "keyword_target": "drow name generator",
+    "keyword_difficulty": null,
+    "search_volume": null,
+    "created_at": "2026-06-11T22:26:14.57627+00:00",
+    "updated_at": "2026-06-11T22:26:14.57627+00:00",
+    "published_at": null
+  },
+  {
+    "id": "f9fa5adb-d6b9-4858-b72e-9546f6e8bc6f",
+    "slug": "dwarf",
+    "category_id": "12e4f54e-fae4-43a0-a82d-40fe34d10547",
+    "name": "Dwarf",
+    "display_name": null,
+    "display_order": 0,
+    "publish_status": "review",
+    "generation_mode": "invented",
+    "naming_pattern": "{given} {epithet?}",
+    "supports_gender": true,
+    "gender_options": [
+      "male",
+      "female"
+    ],
+    "supports_lineage": true,
+    "lineage_label": "Patronymic (son/daughter of)",
+    "supports_epithet": true,
+    "epithet_label": "Epithet / descriptive name",
+    "length_options": [
+      "short",
+      "medium",
+      "long"
+    ],
+    "default_filters": {
+      "length": "short"
+    },
+    "prompt_template": null,
+    "generation_rules": "Generate the PUBLIC OUTER NAME, the layer humans and elves would hear. These read as hard-consonant Old Norse: alliterative, blunt, one or two syllables, ending in -in, -ur, -or, -ain, -li, -ór, -ar, or a bare consonant cluster. Favor heavy onsets (Thr-, Dr-, Gr-, Bj-, Kr-) and a single long accented vowel marked with an acute (á, ó, í, ú) on roughly a third of names. Examples in the canon include forms like Durin, Thorin, Dwalin, Glóin, Bombur, Nori, Dáin, Náin. Never reproduce a canonical name verbatim; shift consonants or vowels to make a fresh form (e.g. invent something like 'Brunin' or 'Thrávi', not a copied entry). Male and female outer names share the same phonetic shape; female forms tend slightly shorter and may end in -is, -a, or -ún (the lone canonical female name is Dís). EPITHETS are public descriptive bynames, earned in battle, craft, or fate. Render them two ways: (1) Common-tongue compounds translated for outsiders, like Oakenshield, Ironfoot, Stonehelm, built from a material/element + body-part or object; (2) rare guttural Khuzdul-style forms with circumflex vowels (â, ê, î, û) and roots of three consonants. PATRONYMIC: when lineage is requested, prepend 'son of' or 'daughter of' plus a generated outer name; multiple generations may chain ('X son of Y son of Z'). The true INNER NAME in Khuzdul is secret and must never be generated as a public label. Keep apostrophes essentially absent (Khuzdul uses circumflexes, not glottal marks). Pronunciation should sound stone-blunt; meanings should evoke stone, forge, deep places, stubbornness, gold, and ancestry.",
+    "intro_md": "A dwarf in Tolkien's world walks around with a secret. The name you hear, the one carved on the tomb and shouted across the battlefield, is not the real one. It is a stand-in, an outer name lent to outsiders while the true name stays locked away in Khuzdul, the dwarves' own tongue. Thorin, Balin, Durin: all public masks.\n\nThat single fact shapes everything about how you build a dwarf name. You are naming the face your character shows the world, not the heart they keep hidden. Here is how the layers fit together, where the sounds come from, and how to make a name that rings like hammered iron.",
+    "lore_md": "Tolkien made his dwarves deliberately archaic. The medievalist Charles Moseley described them as \"Old Norse\" in their names, their feuds, and their long memory for wrongs, and the resemblance is no accident. Most of the famous outer names come straight from a single medieval source, the [Dvergatal or \"roll of the dwarves\" in the Old Norse Völuspá](https://en.wikipedia.org/wiki/Dwarves_in_Middle-earth). When you read Durin, Thráin, and Thrór, you are reading names a 13th-century Icelandic poet wrote down centuries before Middle-earth existed.\n\nIn the legendarium itself, the dwarves were made by the Vala Aulë, who also gave them their language. According to [Tolkien Gateway](https://tolkiengateway.net/wiki/Dwarves), Khuzdul was strange and hard to other peoples, and the dwarves guarded it so closely that they taught it to their children as a formal, learned tongue rather than a cradle-speech. Because of that, it barely changed across thousands of years.\n\nThe oldest and most storied line is Durin's Folk, the Longbeards, who trace their kings back to Durin the Deathless. Their history runs through the great mansion of Khazad-dûm, later called Moria, where the smith Narvi made the West-gate and where, ages later, Balin's failed colony ended with his body in a stone tomb. The runes on that tomb name him Balin son of Fundin, both outer names. As [Appendix F records](https://valarguild.org/tolkien/encyc/articles/d/dwarves/dwarfnames.htm), even in death a dwarf does not give the world his true name.",
+    "naming_conventions_md": "Dwarf identity comes in layers. Get the layers right and the name almost builds itself.\n\n- **Outer name (what you generate).** Public, Old Norse in sound, usually one or two blunt syllables. Hard onsets like Thr-, Dr-, and Gr-, endings like -in, -ur, -or, -ain, and -li. Think Thorin, Dáin, Balin.\n- **Inner name (never spoken).** The true name in Khuzdul, given at birth and revealed to no one of another race. You will never write this on a character sheet, and that is the point. The [Dwarrow Scholar](https://thedwarrowscholar.com/2012/04/27/namingconventions/) notes dwarves kept it off their own tombstones.\n- **Epithet.** A public byname earned by deed, craft, or appearance, like Oakenshield or Ironfoot.\n- **Patronymic.** The formal recitation: \"son of\" or \"daughter of,\" often chained across generations.\n\nPractical rules for the outer name:\n\n- Keep it short and consonant-heavy. A dwarf name should sound like it could be barked across a forge.\n- Use a single accented vowel for weight (á, ó, í) on roughly a third of names, as in Glóin or Dáin.\n- Skip apostrophes. Khuzdul uses circumflex vowels (â, ê), not glottal marks, and the outer names use none.\n- Avoid soft, flowing shapes. If it sounds like it belongs to an elf, start over.\n\nA full formal introduction stacks the pieces: outer name, then epithet, then patronymic. \"Thorin Oakenshield, son of Thráin\" is the model to copy.",
+    "gender_notes_md": "Tolkien left dwarf-women almost entirely off the page. Only one is named anywhere in his published work: Dís, sister of Thorin, and [Tolkien Gateway notes](https://tolkiengateway.net/wiki/Dwarf-women) she is recorded only because her sons Fíli and Kíli died young and gallantly.\n\nFor naming, that scarcity is freeing rather than limiting. Female outer names use the same hard Norse phonology as male ones, often running slightly shorter and ending in forms like -ís, -dís, -rún, or -unn. The generator follows that pattern. A dwarf-woman traveling abroad often passed as male anyway, dressed and voiced alike, so do not feel boxed in by soft sounds. Pick the name that rings like stone.",
+    "lineage_structure_md": "Lineage is where a dwarf's pride lives, and it shows up in how they introduce themselves. The formal form is a chain of patronymics: \"Thorin son of Thráin son of Thrór.\" Each link is another claim to the line of kings, and a dwarf of royal blood will recite the whole ladder without embarrassment.\n\nA few things to keep straight when you build a lineage name:\n\n- The chain uses outer names only. The true Khuzdul names never enter a public genealogy.\n- The genuine Khuzdul mark of \"son of\" is the suffix **-ul**, the one real patronymic ending the dwarves used in their own tongue. The familiar -in ending on names like Durin is not a patronymic; it is simply part of the borrowed Norse name and roughly means \"the ... one\" (Durin reads as something like \"the sleepy one\").\n- Women joined their husband's family rather than keeping their own line, which is part of why they appear so rarely in the recorded genealogies. [Tolkien Gateway](https://tolkiengateway.net/wiki/Dwarf-women) points out a telling detail: when a son shows up in the family tree a full 110 years younger than his father, that gap usually marks an unnamed elder daughter in between.\n\nThere is no inherited surname in the human sense. A dwarf belongs to a house and a king's line, and the patronymic carries that weight instead. When you want depth, stack two or three generations and let the recitation do the work.",
+    "epithet_traditions_md": "An epithet is the one public byname a dwarf actually earns. It is descriptive, never secret, and it sticks because of something the dwarf did or something everyone can see.\n\nThe canonical models point two directions. Some are translated into the Common Speech for outsiders, like Thorin Oakenshield (named for the oak branch he used as a shield) or Dáin Ironfoot. Others stay in harsh Khuzdul or hint at it, like the First Age warrior Azaghâl.\n\nWhen you invent one, keep it grounded in dwarf life: stone, the forge, mining, battle, and beards. Good invented examples in the same spirit are Stonebeard, Grudgebearer, Goldhand, and Ironheart. Stay away from grand doom-laden titles and away from weapons dwarves do not favor. A dwarf is far more likely to be Mattockstroke or Anvilborn than anything that sounds like an elf-lord's war-title.",
+    "subfaction_notes_md": "Dwarves split into seven houses, founded by the Seven Fathers Aulë made. Most names you generate suit any of them, but the flavor shifts house to house, and a little care makes a character feel placed.\n\n**Longbeards (Durin's Folk).** The line you know best, kings of Khazad-dûm and later Erebor. Their roster is the most Dvergatal-heavy: Durin, Thráin, Thorin, Balin. If you want a name that reads as obviously \"Tolkien dwarf,\" lean here.\n\n**Firebeards and Broadbeams.** Founded in the Blue Mountains at Nogrod and Belegost, these were the great First Age smiths and stoneworkers. Telchar of Nogrod, who forged Narsil, came from this side. Names with a forge or metal feel sit naturally with them.\n\n**Ironfists, Stiffbeards, Blacklocks, and Stonefoots.** The eastern houses Tolkien barely described. Because the canon is nearly silent, they are the most open ground for a homebrew character. You can give them slightly different sound textures without contradicting anything.\n\nA separate case worth knowing: the **Petty-dwarves**, an exiled, dwindling people whose last members were Mím and his sons. Their names feel older and stranger than the mainstream houses, a useful note if you want an outsider dwarf.",
+    "dos_and_donts_md": "**Do keep it short and hard.** One or two syllables, heavy consonants. Thorin and Dáin land; a four-syllable flowing name does not.\n\n**Don't use apostrophes.** Dwarf outer names have none. Save the circumflex-vowel, hyphen-free Khuzdul look (Azaghâl) for a rare epithet, not a given name.\n\n**Do treat the true name as unwritten.** Your character has a secret Khuzdul inner name. Reference that it exists, never reveal it. That restraint is more authentically dwarven than any name you could pick.\n\n**Don't reach for elf sounds.** If the name glides, lilts, or ends in something airy, it has wandered into the wrong tradition. Dwarves sound blunt.\n\n**Do earn the epithet.** Oakenshield came from a real moment with an oak branch. Tie Stonebeard or Grudgebearer to something your character actually did or visibly is.\n\n**Don't pile up grand titles.** \"Doom\"-this and \"Dread\"-that read as villain branding. Dwarf epithets honor craft, stone, and deeds.\n\n**Do recite the line.** For formal weight, chain the patronymic: \"Nori son of Gróin.\" It costs nothing and sounds exactly right.\n\n**Don't give a dwarf a spear-name or a horse-name.** Their pride is the axe, the hammer, the pick, and the worked stone. Name from the deep, not the open field.",
+    "fun_facts_md": "Here are a few details that tend to surprise people.\n\n- **Gandalf is a dwarf name.** It sits right there in the same Old Norse Dvergatal list Tolkien mined for his dwarves, meaning roughly \"staff-elf.\" He borrowed it for the wizard instead.\n\n- **Nobody knows a single true dwarf name.** Because the inner names were never written down, even on tombs, Tolkien left us with essentially zero genuine Khuzdul personal names. The secrecy is real, not just in-story flavor.\n\n- **The whole battle-cry survives, though.** \"Baruk Khazâd! Khazâd ai-mênu!\" (\"Axes of the Dwarves! The Dwarves are upon you!\") is one of the few full Khuzdul phrases [Tolkien Gateway preserves](https://tolkiengateway.net/wiki/Dwarves).\n\n- **\"Dwarrowdam\" is fan-made.** That charming old-sounding word for a dwarf-woman is not Tolkien's. Wiktionary traces it to fans coining it from Old English bits in the 2010s.\n\n- **The name means \"secret.\"** Scholars suspect the shared T-H-R consonants in Thorin, Thráin, and Thrór hide a Khuzdul word, possibly tied to hiddenness, which is a very dwarvish joke to bury inside a name.",
+    "cultural_context_md": "If dwarf names feel Norse, that is because they essentially are. Tolkien was a philologist before he was a novelist, and when he needed a stock of dwarf names for The Hobbit he turned to the [Dvergatal in the Völuspá](https://en.wikipedia.org/wiki/Dwarves_in_Middle-earth), a medieval Icelandic catalogue of dwarf-names. Thorin, Fíli, Kíli, Óin, Glóin, and a dozen more come almost unchanged from that poem.\n\nKhuzdul is the deeper invention and the more original one. Tolkien built it to feel Semitic rather than Germanic, using triconsonantal roots in the manner of Hebrew or Arabic, where a fixed frame of consonants carries the meaning and the vowels shift around it. The root KH-Z-D gives Khazâd (the dwarves' own name for themselves) and Khuzdul (their language). That contrast was deliberate: the public Norse-sounding names sit on top of a hidden tongue that sounds nothing like the speech of their neighbors, mirroring the dwarves' own guardedness.\n\nThe cultural logic ties it together. Tolkien's dwarves are secretive, proud, slow to forgive, and devoted to craft and lineage. A two-name system, one for the world and one kept forever private, is exactly what such a people would build.",
+    "famous_examples_md": "A few canonical dwarves worth knowing, each a clean model for a different kind of name:\n\n- **Durin the Deathless** is the eldest of the Seven Fathers and the founder of Khazad-dûm, his name reborn down the ages through a line of kings all called Durin.\n- **Thorin Oakenshield** leads the company in The Hobbit and shows the full stack: outer name, earned epithet, royal line.\n- **Balin son of Fundin** is the friendly old dwarf of The Hobbit who later dies trying to retake Moria; his tomb gives us that famous lesson about outer names.\n- **Dáin Ironfoot** of the Iron Hills is the warrior-king whose epithet is pure dwarvish, naming a body and a quality.\n- **Dís** is the only named dwarf-woman in Tolkien's writings, sister of Thorin and mother of Fíli and Kíli.\n- **Telchar** of Nogrod is the legendary First Age smith who forged Narsil and the knife Angrist.\n- **Narvi** made the West-gate of Moria and is remembered in its inscription beside the elf Celebrimbor.",
+    "inspiration_sources_md": "If you want to go deeper, start here.\n\n- **The Hobbit and The Lord of the Rings, especially Appendix A (\"Durin's Folk\") and Appendix F.** This is where Tolkien lays out the outer-name rule and the secrecy of the true names. Primary source, and short.\n- **The [Völuspá and its Dvergatal](https://en.wikipedia.org/wiki/Dwarves_in_Middle-earth).** The Old Norse poem Tolkien borrowed from. Read the dwarf-roll and you will recognize half the company from The Hobbit.\n- **[Tolkien Gateway's articles on the Dwarves, Khuzdul, and Dwarf-women](https://tolkiengateway.net/wiki/Khuzdul).** Well-sourced and good for chasing specific details to their canonical citations.\n- **The Dwarrow Scholar's [naming-conventions write-up](https://thedwarrowscholar.com/2012/04/27/namingconventions/).** A fan resource, but careful and useful on the four-name model and the -ul suffix. Treat its neo-Khuzdul reconstructions as enthusiast work rather than canon.",
+    "sources": [
+      {
+        "id": "src_001",
+        "url": "https://en.wikipedia.org/wiki/Dwarves_in_Middle-earth",
+        "title": "Dwarves in Middle-earth - Wikipedia",
+        "snippet": "Medievalist Charles Moseley calls Tolkien's dwarves 'Old Norse' in their names, feuds, and revenges; outer names derive from the Dvergatal in the Völuspá.",
+        "source_type": "wikipedia",
+        "used_inline": true
+      },
+      {
+        "id": "src_002",
+        "url": "https://tolkiengateway.net/wiki/Dwarves",
+        "title": "Dwarves - Tolkien Gateway",
+        "snippet": "Khuzdul was created by Aulë and kept secret; the only widely known phrase outside Dwarves was the battle cry 'Baruk Khazâd! Khazâd ai-mênu!'",
+        "source_type": "wiki_fandom",
+        "used_inline": true
+      },
+      {
+        "id": "src_003",
+        "url": "https://tolkiengateway.net/wiki/Khuzdul",
+        "title": "Khuzdul - Tolkien Gateway",
+        "snippet": "Khuzdul is built on triconsonantal roots with vowels shifting around fixed consonants, e.g. the root KH-Z-D in Khazâd and Khuzdul.",
+        "source_type": "wiki_fandom",
+        "used_inline": true
+      },
+      {
+        "id": "src_004",
+        "url": "https://tolkiengateway.net/wiki/Dwarf-women",
+        "title": "Dwarf-women - Tolkien Gateway",
+        "snippet": "Women joined their husbands' families and were seldom named in genealogies; Dís is the only dwarf-woman named in Tolkien's works.",
+        "source_type": "wiki_fandom",
+        "used_inline": true
+      },
+      {
+        "id": "src_005",
+        "url": "https://valarguild.org/tolkien/encyc/articles/d/dwarves/dwarfnames.htm",
+        "title": "On Dwarvish Names - Valar Guild",
+        "snippet": "Appendix F: Dwarves never reveal their secret inner true names to other races, not even on tombs; outer names are public substitutes.",
+        "source_type": "other",
+        "used_inline": true
+      },
+      {
+        "id": "src_006",
+        "url": "https://thedwarrowscholar.com/2012/04/27/namingconventions/",
+        "title": "Naming Conventions - The Dwarrow Scholar",
+        "snippet": "Discusses the four-name model (outer, inner, epithet, patronymic) and notes the Khuzdul patronymic suffix -ul versus Old Norse outer-name endings.",
+        "source_type": "other",
+        "used_inline": true
+      },
+      {
+        "id": "src_007",
+        "url": "https://en.wikipedia.org/wiki/Khuzdul",
+        "title": "Khuzdul - Wikipedia",
+        "snippet": "Khuzdul was a learned language taught to children formally, so it changed little over the ages unlike the tongues of other races.",
+        "source_type": "wikipedia",
+        "used_inline": false
+      },
+      {
+        "id": "src_008",
+        "url": "https://www.cbr.com/lord-of-rings-female-dwarves-explained/",
+        "title": "Lord of the Rings: Yes, There Are Dwarf-Women",
+        "snippet": "Only one dwarf-woman is named in Middle-earth's history, the royal Dís, sister of Thorin and mother of Fíli and Kíli.",
+        "source_type": "other",
+        "used_inline": false
+      }
+    ],
+    "citations_render_mode": "inline_only",
+    "meta_title": "Tolkien Dwarf Name Generator & Naming Guide",
+    "meta_description": "Generate authentic Tolkien dwarf names with hard Old Norse sounds, earned epithets, and patronymics. Learn the secret inner-name rule behind Durin's Folk.",
+    "canonical_url": null,
+    "structured_data": {
+      "@type": "Article",
+      "headline": "Tolkien Dwarf Names: Generator and Naming Guide",
+      "description": "A guide to naming dwarves in Tolkien's Middle-earth: public Old Norse outer names, secret Khuzdul true names, earned epithets, and patronymic lineage, with a generator for given names and epithets."
+    },
+    "editor_notes": "FLOOR NOT MET for given: 25 after 3 batches",
+    "last_reviewed_by": "agent",
+    "last_reviewed_at": "2026-06-11T23:36:31.6+00:00",
+    "keyword_target": "tolkien dwarf name generator",
+    "keyword_difficulty": null,
+    "search_volume": null,
+    "created_at": "2026-06-11T22:54:44.30035+00:00",
+    "updated_at": "2026-06-11T22:54:44.30035+00:00",
+    "published_at": null
+  }
+]
