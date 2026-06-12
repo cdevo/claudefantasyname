@@ -355,6 +355,18 @@ export function GeneratorWidget({
           ))}
       </div>
 
+      {/* Discoverability hint for the Spotlight (operator request 2026-06-12):
+          most visitors won't guess that cards open. One quiet line, no manual. */}
+      {visible.length > 0 && (
+        <p
+          className="mt-3 text-center font-body text-xs italic"
+          style={{ color: "var(--text-muted)" }}
+        >
+          Click any name to hear it spoken, see what each part means, and lock
+          the pieces you want to keep.
+        </p>
+      )}
+
       {/* Empty / error states (§2.7) */}
       {problem.kind === "empty" && batch.length === 0 && (
         <div className="py-10 text-center">
