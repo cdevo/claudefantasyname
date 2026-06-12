@@ -15,8 +15,8 @@ import { speak, speechAvailable } from "@/lib/pronunciation";
 // hydration fit-pass that measures and shrinks/grows between the floor and
 // ceiling. Wraps to at most two lines, breaking between parts only.
 
-const FIT_MIN = 15;
-const FIT_MAX = 26; // denser grid wants restrained name sizing
+const FIT_MIN = 16;
+const FIT_MAX = 28; // serif reads smaller than the old pixel face at equal px
 
 function baselineSize(text: string): number {
   // SSR baseline: looks right before hydration, refined by the fit-pass.
@@ -146,7 +146,7 @@ export function NameCard({
 
       <span
         ref={textRef}
-        className="font-display block"
+        className="name-text block"
         style={{
           fontSize: `${baselineSize(name.text)}px`,
           lineHeight: "var(--leading-tight)",

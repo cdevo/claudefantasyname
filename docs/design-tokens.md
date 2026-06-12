@@ -105,6 +105,8 @@ Glows are essential to this aesthetic. They're how you make a button feel "magic
 
 ---
 
+> **Operator override (2026-06-12):** Generated/saved NAME text renders in `--font-body` via the shared `.name-text` class in `globals.css` (the single source of truth for name styling). The pixel display font blurs letterforms (i/l, rn/m) on unfamiliar invented names. `--font-display` remains for headings, the wordmark, and UI chrome. The "Name display" and "Generator name output" rows in §3.3 are superseded accordingly.
+
 ## 3. Typography
 
 Pixel art aesthetic + readable long-form content = two-font system. Pixel display font for headlines and ornamental moments; clean serif for body. This pairing channels the "leather-bound bestiary" feel without sacrificing readability.

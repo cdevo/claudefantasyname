@@ -72,7 +72,7 @@ export default async function ListPage({
                   <circle cx="6" cy="6" r="2.5" fill="var(--highlight-cyan)" />
                 </svg>
                 <span
-                  className="font-display text-2xl"
+                  className="name-text text-2xl"
                   style={{
                     color: "var(--highlight-cyan)",
                     textShadow: "var(--glow-cyan-soft)",

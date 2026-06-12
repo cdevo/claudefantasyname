@@ -120,7 +120,7 @@ export function NameSpotlight({
         >
           {/* The name, full glow */}
           <h2
-            className="font-display text-center text-4xl"
+            className="name-text text-center text-4xl"
             style={{
               color: "var(--highlight-cyan)",
               textShadow: "var(--glow-cyan)",
@@ -209,7 +209,7 @@ export function NameSpotlight({
                   }}
                 >
                   <span>
-                    <span className="font-display text-lg block">
+                    <span className="name-text text-lg block">
                       {part.value}
                     </span>
                     <span

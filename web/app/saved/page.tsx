@@ -119,7 +119,7 @@ export default function SavedPage() {
               >
                 <span>
                   <span
-                    className="font-display block text-xl"
+                    className="name-text block text-xl"
                     style={{ color: "var(--highlight-cyan)" }}
                   >
                     {n.text}

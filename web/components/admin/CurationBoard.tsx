@@ -657,10 +657,8 @@ export function CurationBoard({
               }}
             >
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                {/* Readable serif, not the pixel display font: curation is
-                    letter-by-letter review of unfamiliar invented names. */}
                 <span
-                  className="font-body text-2xl"
+                  className="name-text text-2xl"
                   style={{
                     color: "var(--highlight-cyan)",
                     textShadow: isCurrent ? "var(--glow-cyan-soft)" : undefined,
