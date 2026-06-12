@@ -362,8 +362,8 @@ export function GeneratorWidget({
           className="mt-3 text-center font-body text-xs italic"
           style={{ color: "var(--text-muted)" }}
         >
-          Click any name to hear it spoken, see what each part means, and lock
-          the pieces you want to keep.
+          Click any name to see what each part means and lock the pieces you
+          want to keep.
         </p>
       )}
 

@@ -2,6 +2,12 @@
 export const SITE_NAME = "The Night Atlas";
 export const SITE_TAGLINE = "Fantasy name generators, researched and human-curated";
 
+// Audio pronunciation mode (operator decision 2026-06-12): browser speech
+// reads English spelling, not our phonetic respellings, so it can contradict
+// the authoritative text. "off" until pre-generated TTS files land.
+// "browser" re-enables speechSynthesis everywhere in one line.
+export const AUDIO_MODE: "off" | "browser" = "off";
+
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 

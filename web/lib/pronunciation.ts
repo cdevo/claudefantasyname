@@ -3,8 +3,14 @@
 // Browser speech synthesis for pronunciation respellings (PRD §5.2) and
 // the syllable timing used by the Spotlight constellation (experience §4.2).
 
+import { AUDIO_MODE } from "./site";
+
 export function speechAvailable(): boolean {
-  return typeof window !== "undefined" && "speechSynthesis" in window;
+  return (
+    AUDIO_MODE === "browser" &&
+    typeof window !== "undefined" &&
+    "speechSynthesis" in window
+  );
 }
 
 export interface Syllable {
