@@ -51,13 +51,14 @@ Pronunciation and meaning are generated **with** the name by the same Opus turn 
 
 ## 5. Phase 4 — Guide drafting
 
-Writes each `*_md` section with material from Phase 1, voice per `writing-style.md` (load it into cached context verbatim). Empty beats padded: thin sections stay null; three or more empty sections → flag the entity in `editor_notes`. Inline citations per writing-style §7.
+Writes the guide as an ordered `sections` array (`{heading, body_md}` in render order; the first element may be a headingless lede), with material from Phase 1 and voice per `writing-style.md` (load it into cached context verbatim). Headings are free-form `## Human Heading`; sub-structure within a body uses `###`+. Include only the sections that fit the entity — omit thin material rather than padding it. Light inline citations on grounded claims (lore, etymology); don't over-cite.
 
 ## 6. Copyright hygiene (hard rules)
 
-- The **full canonical name list is a transient artifact**: it lives in the conversation and in `/agent/runs/<run_id>/canonical.json` (gitignored) for the validators and any later top-up run. It is **never** written to `generation_rules`, any `*_md` field, `sources.snippet`, or the draft file.
-- `generation_rules` and the judge prompt's `{canonical_examples}` variable may carry **at most 8 representative examples per component type** — enough to ground style, not enough to reproduce the compilation. (This supersedes judge-prompt §5's longer example lists.)
-- The deterministic exact-match check (§4.1) is the output-side guarantee.
+- The **full canonical name list is a transient artifact**: it lives in the conversation and in `/agent/runs/<run_id>/canonical.json` (gitignored) for the validators and any later top-up run. The **complete compiled roster** is **never** reproduced wholesale in `generation_rules`, the guide `sections`, `sources.snippet`, or the draft file — that anti-compilation rule is the real copyright safeguard.
+- **Within guide prose, canonical names may be used freely where they teach the reader** (operator decision, 2026-06-15: match the drow exemplar's register), always with a short identity handle on first mention. The point is to teach, not to republish a list.
+- `generation_rules` and the judge prompt's `{canonical_examples}` variable carry only a handful of representative style examples per component type — enough to ground the judge, not a dumped list.
+- The deterministic exact-match check (§4.1) remains the output-side guarantee that generated names never copy a canonical one verbatim.
 
 ## 7. Phase 5 — Finalize
 

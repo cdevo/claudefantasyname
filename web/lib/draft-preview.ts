@@ -1,5 +1,5 @@
 import "server-only";
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import type { EntityRow } from "./queries";
@@ -10,20 +10,42 @@ import type { EntityRow } from "./queries";
 
 const DRAFTS_DIR = path.resolve(process.cwd(), "..", "content", "drafts");
 
-const SECTION_KEYS = [
-  "intro_md",
-  "lore_md",
-  "naming_conventions_md",
-  "gender_notes_md",
-  "lineage_structure_md",
-  "epithet_traditions_md",
-  "subfaction_notes_md",
-  "dos_and_donts_md",
-  "fun_facts_md",
-  "cultural_context_md",
-  "famous_examples_md",
-  "inspiration_sources_md",
-] as const;
+type Section = { heading: string | null; body_md: string };
+
+// Mirror of agent/src/draft.ts parseSections: split on H2 only, drop a leading
+// H1, capture content before the first H2 as the headingless lede.
+function parseSections(body: string): Section[] {
+  const lines = body.split(/\r?\n/);
+  let start = 0;
+  while (start < lines.length && lines[start].trim() === "") start++;
+  if (start < lines.length && /^#\s+\S/.test(lines[start])) {
+    lines.splice(0, start + 1);
+  }
+
+  const sections: Section[] = [];
+  let heading: string | null = null;
+  let buffer: string[] = [];
+  const flush = () => {
+    const content = buffer.join("\n").trim();
+    if (heading === null) {
+      if (content.length > 0) sections.push({ heading: null, body_md: content });
+    } else if (content.length > 0) {
+      sections.push({ heading, body_md: content });
+    }
+  };
+  for (const line of lines) {
+    const m = line.match(/^##\s+(.+?)\s*$/);
+    if (m) {
+      flush();
+      heading = m[1].trim();
+      buffer = [];
+    } else {
+      buffer.push(line);
+    }
+  }
+  flush();
+  return sections;
+}
 
 export interface DraftPreview {
   categorySlug: string;
@@ -35,55 +57,29 @@ export interface DraftPreview {
   };
 }
 
-export async function loadDraftBySlug(slug: string): Promise<DraftPreview | null> {
-  if (!/^[a-z0-9-]+$/.test(slug)) return null;
-
-  let categories: string[];
-  try {
-    categories = (await readdir(DRAFTS_DIR, { withFileTypes: true }))
-      .filter((d) => d.isDirectory())
-      .map((d) => d.name);
-  } catch {
-    return null; // drafts folder absent
+export async function loadDraft(
+  categorySlug: string,
+  slug: string,
+): Promise<DraftPreview | null> {
+  if (!/^[a-z0-9-]+$/.test(slug) || !/^[a-z0-9-]+$/.test(categorySlug)) {
+    return null;
   }
 
-  for (const categorySlug of categories) {
-    const filePath = path.join(DRAFTS_DIR, categorySlug, `${slug}.md`);
-    let raw: string;
-    try {
-      raw = await readFile(filePath, "utf8");
-    } catch {
-      continue;
-    }
+  const filePath = path.join(DRAFTS_DIR, categorySlug, `${slug}.md`);
+  let raw: string;
+  try {
+    raw = await readFile(filePath, "utf8");
+  } catch {
+    return null; // no draft for this category/slug
+  }
 
-    const { data: fm, content } = matter(raw);
+  const { data: fm, content } = matter(raw);
+  const sections = parseSections(content);
 
-    // Body sections: "## section_md" headers
-    const sections: Record<string, string | null> = {};
-    let current: string | null = null;
-    let buffer: string[] = [];
-    const flush = () => {
-      if (current && (SECTION_KEYS as readonly string[]).includes(current)) {
-        const text = buffer.join("\n").trim();
-        if (text) sections[current] = text;
-      }
-    };
-    for (const line of content.split(/\r?\n/)) {
-      const m = line.match(/^##\s+([a-z_]+)\s*$/);
-      if (m) {
-        flush();
-        current = m[1];
-        buffer = [];
-      } else if (current) {
-        buffer.push(line);
-      }
-    }
-    flush();
-
-    return {
-      categorySlug,
-      filePath,
-      entity: {
+  return {
+    categorySlug,
+    filePath,
+    entity: {
         slug,
         name: (fm.name as string) ?? slug,
         display_name: (fm.display_name as string) ?? null,
@@ -97,9 +93,7 @@ export async function loadDraftBySlug(slug: string): Promise<DraftPreview | null
           "inline_only",
         meta_title: (fm.meta_title as string) ?? null,
         last_reviewed_at: (fm.last_reviewed_at as string) ?? null,
-        ...Object.fromEntries(SECTION_KEYS.map((k) => [k, sections[k] ?? null])),
-      },
-    };
-  }
-  return null;
+        sections,
+    },
+  };
 }

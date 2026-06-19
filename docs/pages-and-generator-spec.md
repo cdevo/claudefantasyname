@@ -126,8 +126,8 @@ The category generator's primary job is immediate value plus discovery (via the 
 
 ## 5. The guide and table of contents
 
-- Renders the populated `*_md` sections in canonical order, skipping null ones: intro, lore, naming conventions, gender notes, lineage structure, epithet traditions, subfaction notes, dos and don'ts, fun facts, cultural context, famous examples, inspiration sources.
-- **Human-readable headings** ("Naming Conventions", not "naming_conventions_md").
+- Renders `entities.sections` (an ordered jsonb array of `{heading, body_md}`) in order, skipping empty bodies. The first element may be a headingless **lede** rendered above the first heading (and feeding the hero subtitle); every other section renders its `## heading` as an H2.
+- **Human-readable, free-form headings** written by the author ("How to Create a Drow House Name") — no longer a fixed snake_case list. Anchor ids are slugified from headings and de-duped so deep links stay unique.
 - Reading column constrained to ~`70ch` (`.guide-content`), `--font-body`, `--leading-relaxed`.
 - Rendered via `react-markdown` with auto-linking for internal entity references.
 - **Table of contents (desktop):** a sticky sidebar listing only the populated sections. Clicking scrolls smoothly to the section (respecting reduced-motion); a scroll-spy highlights the current section. The ToC sits beside the guide column, not overlapping the generator.

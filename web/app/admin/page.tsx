@@ -68,7 +68,7 @@ export default async function AdminDashboardPage() {
   const [{ data: entities, error }, counts] = await Promise.all([
     supabase
       .from("entities")
-      .select("id, slug, name, display_name, naming_pattern, publish_status")
+      .select("id, slug, name, display_name, naming_pattern, publish_status, categories(slug)")
       .order("name"),
     loadCounts(),
   ]);
@@ -91,11 +91,12 @@ export default async function AdminDashboardPage() {
           const types = TYPE_ORDER.filter(
             (t) => patternTypes.has(t) || entityCounts[t],
           );
+          const cat = entity.categories as unknown as { slug: string } | null;
 
           return (
             <li key={entity.id}>
               <Link
-                href={`/admin/curate/${entity.slug}`}
+                href={`/admin/curate/${cat?.slug}/${entity.slug}`}
                 className="block px-5 py-4"
                 style={{
                   background: "var(--bg-surface)",

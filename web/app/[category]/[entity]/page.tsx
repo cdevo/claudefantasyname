@@ -75,6 +75,14 @@ export default async function EntityPage({
   const title = entity.display_name ?? entity.name;
   const sections = guideSections(entity);
 
+  // Hero subtitle: first prose line of the lede (skip list items, rules, headings).
+  const leadBody = entity.sections?.[0]?.body_md ?? "";
+  const heroLede =
+    leadBody
+      .split(/\n+/)
+      .map((l) => l.trim())
+      .find((l) => l && !/^[-*#>|]/.test(l) && !/^\d+\./.test(l)) ?? "";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -132,12 +140,12 @@ export default async function EntityPage({
         >
           {title} Name Generator
         </h1>
-        {entity.intro_md && (
+        {heroLede && (
           <p
             className="mt-3 max-w-2xl font-body text-lg"
             style={{ color: "var(--text-secondary)" }}
           >
-            {entity.intro_md.split(/\n+/)[0].replace(/[#*_>]/g, "").trim()}
+            {heroLede.replace(/[#*_>`]/g, "").trim()}
           </p>
         )}
       </header>

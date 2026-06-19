@@ -28,18 +28,7 @@ export interface EntityRow {
   lineage_label: string | null;
   supports_epithet: boolean;
   epithet_label: string | null;
-  intro_md: string | null;
-  lore_md: string | null;
-  naming_conventions_md: string | null;
-  gender_notes_md: string | null;
-  lineage_structure_md: string | null;
-  epithet_traditions_md: string | null;
-  subfaction_notes_md: string | null;
-  dos_and_donts_md: string | null;
-  fun_facts_md: string | null;
-  cultural_context_md: string | null;
-  famous_examples_md: string | null;
-  inspiration_sources_md: string | null;
+  sections: { heading: string | null; body_md: string }[];
   sources: { title?: string; url?: string; note?: string }[];
   citations_render_mode: "inline_only" | "inline_and_appendix" | "appendix_only";
   meta_title: string | null;
@@ -51,7 +40,7 @@ export interface EntityRow {
 }
 
 const ENTITY_COLUMNS =
-  "id, slug, category_id, name, display_name, naming_pattern, supports_gender, gender_options, length_options, supports_lineage, lineage_label, supports_epithet, epithet_label, intro_md, lore_md, naming_conventions_md, gender_notes_md, lineage_structure_md, epithet_traditions_md, subfaction_notes_md, dos_and_donts_md, fun_facts_md, cultural_context_md, famous_examples_md, inspiration_sources_md, sources, citations_render_mode, meta_title, meta_description, canonical_url, structured_data, last_reviewed_at, published_at";
+  "id, slug, category_id, name, display_name, naming_pattern, supports_gender, gender_options, length_options, supports_lineage, lineage_label, supports_epithet, epithet_label, sections, sources, citations_render_mode, meta_title, meta_description, canonical_url, structured_data, last_reviewed_at, published_at";
 
 export async function getCategory(
   supabase: SupabaseClient,

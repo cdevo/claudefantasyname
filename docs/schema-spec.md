@@ -54,11 +54,11 @@ create table entities (
   prompt_template   text,
   generation_rules  text,   -- NEVER contains verbatim canonical lists; max 8 examples (PRD §8)
 
-  -- Guide content (nullable; template renders only populated sections)
-  intro_md text, lore_md text, naming_conventions_md text, gender_notes_md text,
-  lineage_structure_md text, epithet_traditions_md text, subfaction_notes_md text,
-  dos_and_donts_md text, fun_facts_md text, cultural_context_md text,
-  famous_examples_md text, inspiration_sources_md text,
+  -- Guide content: a flexible, ordered list of sections. Replaced the 12 fixed
+  -- *_md columns as of migration 20260615 (add+backfill, then drop). Each
+  -- element is {heading: text|null, body_md: text} in render order; the first
+  -- element may be a headingless lede. See migrations 20260615000001/000002.
+  sections jsonb not null default '[]'::jsonb,
 
   -- Research & SEO
   sources               jsonb default '[]'::jsonb,

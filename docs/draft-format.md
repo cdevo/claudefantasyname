@@ -214,45 +214,42 @@ These are stored in the file (and in Supabase) so future iterations of the agent
 
 ## 4. Body sections
 
-Each section is a Markdown level-2 heading (`##`) using the section field name as the heading. The body contains the markdown prose for that section.
+The guide is a **flexible, ordered list of sections** — not a fixed set of
+fields. Each section is a Markdown level-2 heading (`##`) with a natural,
+human-readable title, followed by the prose for that section. Stored as
+`entities.sections` (a jsonb array of `{ heading, body_md }`) in render order.
 
 ```markdown
-## intro_md
+A short lede — the prose before the first `##`. It opens the article above
+the first heading, and its first line becomes the page subtitle. No heading.
 
-In Dungeons & Dragons, an elf's name is never just a label. Elves can live
-over 700 years, and their naming traditions reflect that depth: a single
-elf may carry a [child name given by their parents](https://www.dndbeyond.com/species/3-elf),
-an [adult name they choose for themselves around age 100](https://forgottenrealms.fandom.com/wiki/Elf),
-and a family name passed down through their lineage.
+## The Three Names of an Elf
 
-## lore_md
+Most people get one name and keep it. An elf gets three...
 
-Elves in D&D are known in their own tongue as **Tel'Quessir**, meaning
-"The People." According to elven myth, the first Tel'Quessir [arose from
-the divine blood of Corellon Larethian shed in his battles against the
-orc god Gruumsh](https://forgottenrealms.fandom.com/wiki/Elf).
+## What Elf Names Should Sound Like
 
-[etc.]
+An elf name should sound like it has been spoken for a thousand years...
+
+### Liquid consonants
+
+Sub-structure inside a section uses `###` or deeper.
 ```
 
-### 4.1 Section field names (all 12)
+### 4.1 The heading contract
 
-Use these exact field names as section headers:
-
-1. `intro_md`
-2. `lore_md`
-3. `naming_conventions_md`
-4. `gender_notes_md`
-5. `lineage_structure_md`
-6. `epithet_traditions_md`
-7. `subfaction_notes_md`
-8. `dos_and_donts_md`
-9. `fun_facts_md`
-10. `cultural_context_md`
-11. `famous_examples_md`
-12. `inspiration_sources_md`
-
-Sections with no content are omitted from the file. Don't include empty headers.
+- **The first block, before any `##`, is the lede** (a headingless intro). It is
+  optional but recommended; it feeds the hero subtitle and renders above the
+  first heading.
+- **Every other section starts with a single `## Human Heading`** in Title Case,
+  no trailing punctuation. Headings are free-form — write what fits the entity
+  (`## The Lore Behind Drow Names`, `## How to Create a Drow House Name`).
+- **Use `###` or deeper for any sub-structure inside a section.** Never use `##`
+  inside a body — a `## ` line always starts a new top-level section.
+- **A leading `# H1` title is ignored** (the page renders its own H1 from the
+  entity name), so you may keep or drop the article title line.
+- **Include only the sections that fit the entity.** Omit anything thin rather
+  than padding it. There is no required section list.
 
 ### 4.2 Inline markdown links
 
@@ -289,9 +286,9 @@ The publish script validates the draft file before any DB write. Failures at thi
 
 ### 5.2 Body validation
 
-- All section headers use the canonical field names from section 4.1
-- No duplicate section headers
-- No empty sections (header present but body empty)
+- At least one section is present (lede or `##` heading)
+- No `## ` section has an empty body
+- (Duplicate headings are allowed; the renderer de-dupes their anchor ids)
 
 ### 5.3 Coherence with Supabase
 

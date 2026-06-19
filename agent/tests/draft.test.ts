@@ -5,6 +5,7 @@ import {
   buildEntityData,
   buildRelationships,
   parseDraft,
+  parseSections,
   requiredTypes,
 } from "../src/draft.js";
 import { DRAFTS_DIR } from "../src/env.js";
@@ -26,21 +27,48 @@ relationships:
     relationship: related_to
 ---
 
-## intro_md
+# Test Entity Name Guide
 
-Some intro prose.
+A short lede that opens the article.
 
-## lore_md
+## The Lore
 
 Some lore.
+
+### A subsection
+
+More lore detail.
 `;
+
+describe("parseSections", () => {
+  it("captures a headingless lede, strips the leading H1, splits on H2 only", () => {
+    const sections = parseSections(
+      "# Title\n\nLede prose.\n\n## First\n\nbody\n\n### Sub\n\nmore\n",
+    );
+    expect(sections[0]).toEqual({ heading: null, body_md: "Lede prose." });
+    expect(sections[1].heading).toBe("First");
+    // "### Sub" stays inside the section body — not a new section.
+    expect(sections[1].body_md).toContain("### Sub");
+    expect(sections).toHaveLength(2);
+  });
+
+  it("reports an empty H2 section", () => {
+    const errors: string[] = [];
+    parseSections("Lede.\n\n## Empty\n\n## Real\n\nbody\n", errors);
+    expect(errors.join()).toMatch(/Section "## Empty" is present but empty/);
+  });
+});
 
 describe("parseDraft", () => {
   it("accepts a valid draft", () => {
     const { draft, errors } = parseDraft(VALID, path.join("dnd", "test-entity.md"));
     expect(errors).toEqual([]);
-    expect(draft?.sections.intro_md).toBe("Some intro prose.");
-    expect(draft?.sections.lore_md).toBe("Some lore.");
+    expect(draft?.sections[0]).toEqual({
+      heading: null,
+      body_md: "A short lede that opens the article.",
+    });
+    expect(draft?.sections[1].heading).toBe("The Lore");
+    expect(draft?.sections[1].body_md).toContain("### A subsection");
   });
 
   it("fails on malformed YAML with a parse error", () => {
@@ -50,7 +78,7 @@ describe("parseDraft", () => {
   });
 
   it("names missing required fields", () => {
-    const { errors } = parseDraft(`---\nslug: x\n---\n## intro_md\n\nhi\n`);
+    const { errors } = parseDraft(`---\nslug: x\n---\n## Intro\n\nhi\n`);
     expect(errors.join()).toMatch(/category_slug/);
     expect(errors.join()).toMatch(/"name"/);
     expect(errors.join()).toMatch(/naming_pattern/);
@@ -62,7 +90,7 @@ describe("parseDraft", () => {
     expect(errors.join()).toMatch(/does not match folder/);
   });
 
-  it("rejects unknown, duplicate, and empty sections", () => {
+  it("flags an empty section and a body with no sections", () => {
     const body = `---
 slug: x
 category_slug: c
@@ -70,24 +98,19 @@ name: X
 naming_pattern: "{given}"
 ---
 
-## intro_md
+## Intro
 
 hi
 
-## intro_md
-
-again
-
-## not_a_section
-
-text
-
-## lore_md
+## Empty
 `;
     const { errors } = parseDraft(body);
-    expect(errors.join()).toMatch(/Duplicate section/);
-    expect(errors.join()).toMatch(/Unknown section/);
-    expect(errors.join()).toMatch(/empty/);
+    expect(errors.join()).toMatch(/Section "## Empty" is present but empty/);
+
+    const noSections = parseDraft(
+      `---\nslug: x\ncategory_slug: c\nname: X\nnaming_pattern: "{given}"\n---\n`,
+    );
+    expect(noSections.errors.join()).toMatch(/no sections/);
   });
 
   it("rejects gender/config incoherence and bad pattern types", () => {
@@ -101,7 +124,7 @@ gender_options: []
 supports_lineage: true
 ---
 
-## intro_md
+## Intro
 
 hi
 `;
@@ -124,7 +147,7 @@ relationships:
     relationship: married_to
 ---
 
-## intro_md
+## Intro
 
 hi
 `;
@@ -147,8 +170,8 @@ describe("buildEntityData / buildRelationships", () => {
     expect(data.slug).toBe("test-entity");
     expect(data.category_id).toBe("cat-id");
     expect(data.generation_mode).toBe("invented"); // default
-    expect(data.intro_md).toBe("Some intro prose.");
-    expect(data.gender_notes_md).toBeNull(); // absent section → null
+    expect(data.sections).toEqual(draft!.sections);
+    expect((data.sections as { heading: string | null }[])[0].heading).toBeNull();
     const rels = buildRelationships(draft!);
     expect(rels).toEqual([
       {
@@ -168,6 +191,6 @@ describe("the real elf draft", () => {
     const raw = await readFile(file, "utf8");
     const { draft, errors } = parseDraft(raw, file);
     expect(errors).toEqual([]);
-    expect(Object.keys(draft!.sections).length).toBeGreaterThanOrEqual(10);
+    expect(draft!.sections.length).toBeGreaterThanOrEqual(8);
   });
 });

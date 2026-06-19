@@ -87,7 +87,7 @@ async function main() {
     }
     ok(`Parsed draft: content/drafts/${categorySlug}/${entitySlug}.md`);
     warnings.forEach((w) => warn(w));
-    const sectionCount = Object.keys(draft.sections).length;
+    const sectionCount = draft.sections.length;
     const sources = Array.isArray(draft.frontmatter.sources)
       ? draft.frontmatter.sources.length
       : 0;

@@ -6,8 +6,9 @@ import {
   type AdminComponent,
 } from "@/components/admin/CurationBoard";
 
-// /admin/curate/[entity] — the throughput tool (operations §2). Server
-// component loads the entity + ALL its components via the service role;
+// /admin/curate/[category]/[entity] — the throughput tool (operations §2).
+// Category-scoped so the same slug can exist in more than one tradition.
+// Server component loads the entity + ALL its components via the service role;
 // the board (client) does the keyboard-speed review.
 
 export const dynamic = "force-dynamic";
@@ -22,15 +23,23 @@ const PAGE = 1000;
 export default async function CuratePage({
   params,
 }: {
-  params: Promise<{ entity: string }>;
+  params: Promise<{ category: string; entity: string }>;
 }) {
-  const { entity: slug } = await params;
+  const { category: categorySlug, entity: slug } = await params;
   const supabase = createAdminClient();
+
+  const { data: category } = await supabase
+    .from("categories")
+    .select("id")
+    .eq("slug", categorySlug)
+    .maybeSingle();
+  if (!category) notFound();
 
   const { data: entity } = await supabase
     .from("entities")
     .select("id, slug, name, display_name, naming_pattern, publish_status")
     .eq("slug", slug)
+    .eq("category_id", category.id)
     .single();
   if (!entity) notFound();
 

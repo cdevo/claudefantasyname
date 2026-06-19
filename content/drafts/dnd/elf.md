@@ -91,11 +91,14 @@ relationships:
 publish_status: review
 editor_notes: |
   Hand-built entity #1 (Step 2 validation gate). Name pool written to PHB
-  phonetic conventions without reproducing canonical names (copyright
-  hygiene rule 3). Component counts are validation-scale (~40 per required
-  type); agent runs will produce larger pools. epithet_traditions_md left
-  empty deliberately: elves don't have a strong epithet tradition and
-  empty beats padded.
+  phonetic conventions without reproducing canonical names. PROSE rewritten
+  2026-06-15 to the DM-voice flexible-section format (matches
+  content/exemplars/drow.md): three-name lifecycle led from the front, name
+  banks, generator formula, child-name section kept prominent. No epithet
+  section (elves have no strong epithet tradition; supports_epithet false).
+  Component counts are validation-scale (~40 per required type); agent runs
+  will produce larger pools. NOTE: elf is the live/published entity — the DB
+  row still serves the prior prose until this draft is re-published.
 last_reviewed_by: chris
 last_reviewed_at: 2026-06-11T00:00:00Z
 
@@ -110,96 +113,348 @@ generation_rules: |
   FAMILY NAMES: read as compound Elvish words; meaning field carries the
   Common translation (e.g. "green-hall crown").
   APOSTROPHES: avoid entirely for surface elves; they belong to drow houses.
-  CANONICAL EXAMPLES (max 8, representative): Amakiir, Galanodel, Siannodel,
+  CANONICAL EXAMPLES (representative): Amakiir, Galanodel, Siannodel,
   Caelynn, Quarion, Soveliss, Mialee, Erevan.
 ---
 
-## intro_md
+An elven name can be beautiful. That does not mean it should be soft.
 
-An elf in Dungeons & Dragons can live past 700 years, and elven names are built to carry that span. A single elf might answer to three names before their second century: a child name their parents chose, an [adult name they select for themselves around their hundredth birthday](https://www.dndbeyond.com/species/16563-elf), and a family name their lineage has used since before most human kingdoms had walls.
+The sounds flow, yes. Liquid consonants, open vowels, a name that drifts off the tongue like the last note of a song. But underneath that music sits something most fantasy names never carry: time. An elf can live past seven hundred years, and the name has to hold all of it.
 
-This generator composes adult given names and family names that follow the Player's Handbook conventions, with a separate mode for child names. Every name in the pool was written to the documented sound of Elvish and approved by a human before it reached this page.
+That is the real trick of naming an elf.
 
-## lore_md
+You are not naming a person who will grow old and die in a human lifetime. You are naming someone who will still be answering to this name long after your campaign ends, your character's grandchildren are dust, and the kingdom in your backstory has changed its borders twice.
 
-In the Forgotten Realms, elves call themselves the [Tel'Quessir, "the People"](https://forgottenrealms.fandom.com/wiki/Elf). Their own myths say the first of them rose from drops of divine blood that Corellon Larethian shed in his long war against the orc god Gruumsh. A people who believe they began as something a god bled tend to take names seriously.
+Here is how to build a name that can carry seven centuries without losing its shape.
 
-The structure of an elven life shapes the structure of an elven name. Elves mature at the same pace as humans but spend decades longer being treated as young, and they are not considered adults until around their hundredth year. At that point an elf declares adulthood and chooses an adult name, usually in a quiet ceremony in front of their family. Everyone who knew them before that day also knows their child name, and whether someone still uses it is a small social signal. From a parent it lands as tenderness. From a rival it lands as a blade.
+## The Three Names of an Elf
 
-Family names work differently. They are compound Elvish words passed down a lineage, and when elves live among humans they often translate them into Common so their neighbors can actually say them. An elf introducing herself at a human trade post might offer "Silverfrond" rather than the Elvish original, because the original takes longer to say than the conversation will last. The drow of the Underdark broke from all of this; their matriarchal houses treat names as declarations of rank, which is why they get [their own page](/dnd/drow).
+Most people get one name and keep it. An elf gets three, and the difference between them is the whole story.
 
-## naming_conventions_md
+A young elf is given a **child name** by their parents, a small, quick thing meant to be shouted across a meadow. Then, [around their hundredth birthday, the elf chooses their own adult name](https://www.dndbeyond.com/species/16563-elf) in a quiet ceremony in front of their family. On top of both sits the **family name**, an ancient compound word the lineage has carried for thousands of years.
 
-Elvish is a melodic language, and the [phonetic texture](https://forgottenrealms.fandom.com/wiki/Elven_language) does most of the work of making a name read as elven. The rules below are what the generator's pool was written against.
+So a single elf might be **Nym** to a childhood friend, **Theralion** to the world, and **Galathorn** to anyone tracing the bloodline.
 
-**Sound.** Favor liquid consonants (l, r, v, n) and soft fricatives (th, s). Theralion flows. Grukk does not. Hard consonant clusters belong to dwarves and orcs.
+This is a gift when you build a character. The names tell a story by themselves. The adult name is the self every elf chose to become. The child name is the self they were handed. And whether someone still uses the old one says everything about the relationship: from a parent it lands as tenderness, from a rival it lands as a blade.
 
-**Length.** Adult given names run two to four syllables: Vaelis, Aelenwe, Maethirion. One-syllable adult names are rare enough to be a statement.
+## The Lore Behind Elf Names
 
-**Stress.** Elven names usually stress an early or middle syllable: ay-LEN-way, theh-RAH-lee-on. The pronunciation under every generated name marks the stressed syllable in capitals.
+Elves take names seriously because of how they think they began.
 
-**Family names are words, not sounds.** A family name like Galathorn carries a meaning ("green-hall crown") the way human surnames once did. Hover any generated name to see what each part evokes.
+In the Forgotten Realms, elves call themselves the [Tel'Quessir, "the People"](https://forgottenrealms.fandom.com/wiki/Elf). Their own myths say the first of them rose from drops of divine blood that the god Corellon shed in his long war against the orc god Gruumsh. A people who believe they started as something a god bled do not name their children carelessly.
 
-**Apostrophes are a trap.** Canonical surface-elf names almost never use them. They cluster in drow house names (Do'Urden) and in fan names trying too hard. If your table will tease you about it, they're right to.
+The shape of an elven life then shapes the name. Elves mature at roughly a human pace but spend decades longer being treated as young, and they are not considered adults until around their hundredth year. That delay is why the self-chosen adult name exists. An elf has had a full human lifetime to decide who they are before they pick the name they will wear for centuries.
 
-**Child names are small.** Nym, Sia, Tev. Two syllables at most, easy for a human-paced childhood friend to shout across a meadow.
+Family names work on an even longer clock. They are compound Elvish words passed down a lineage, often describing a founding event so old that even the elves have forgotten it. When elves live among humans, they often translate the name into the Common tongue so their neighbors can actually say it. The drow of the Underdark broke from all of this, turning the family name into a declaration of rank, which is why they get [their own page](/dnd/drow).
 
-## gender_notes_md
+## The Basic Elf Naming Formula
 
-The Player's Handbook is explicit that elves see little difference between male and female names, and plenty of canonical names are used by both. In practice, names ending in open vowels (Aelenwe, Naerilla) read female to most modern players, and closed endings (Eryndor, Naelthor) read male. The generator's gender filter follows those leanings, but a meaningful share of the pool is deliberately neutral and appears under any filter. If a name sounds right for your character, the lore is on your side.
+A full adult elf name follows a simple shape:
 
-## lineage_structure_md
+**Given Name + Family Name**
 
-A family name is the part of an elven name that is not chosen, which makes it the part with history in it. Lineages keep their names for thousands of years, long enough that the founding event the name describes (a hall built in a green valley, a vow kept through a winter siege) has usually passed out of living memory even for elves.
+Like **Theralion Galathorn**.
 
-Two practical notes for character building. First, the translation custom: elves among humans often go by the Common rendering of their family name, so "Theralion Galathorn" and "Theralion of the Green-Hall Crown" are the same person in different company. Pick whichever fits your campaign's tone, or use both. Second, avoid doubling meanings. If your given name evokes the moon, a moon-themed family name makes the whole thing read like a parody. The generator's meaning hovers exist partly so you can check.
+"Theralion" is the adult name the elf chose for themselves. "Galathorn" is the lineage, a word that means something like "green-hall crown."
 
-## subfaction_notes_md
+Build the given name first, since it is the one your character actually picked. Then hang the family name off it. The given name is who the elf decided to be. The family name is the long line of history they decided to be it within.
 
-The subraces share the naming system but not the accent. High elves (sun and moon elves in the Forgotten Realms) hold closest to formal High Elvish: longer names, older forms, family names that have never needed translating because nobody dares shorten them. Wood elves trim everything; their names sit closer to the land (shorter vowel runs, meanings about rivers and seasons rather than halls and crowns). The drow kept the melody and inverted the politics. A drow's surname is a house name, the house is a political faction, and the matriarchs who run it treat the name as a claim of rank rather than an inheritance. Wood elf, high elf, and [drow](/dnd/drow) naming each get their own dedicated pages as those generators come online.
+## What Elf Names Should Sound Like
 
-## dos_and_donts_md
+An elf name should sound like it has been spoken for a thousand years without losing its shape.
 
-**Do say it aloud three times.** Elven names live in the mouth. If you stumble on Maethirion at the table, take Vaelis instead.
+The melody does most of the work. Reach for two kinds of sound and avoid a third.
 
-**Do choose the meaning second.** Pick a name your ear likes, then check the hover. "Quiet blade" on a barbarian elf is a better story than a name you chose off a spreadsheet of meanings.
+### Liquid consonants
 
-**Do use the child name.** A flashback, a parent NPC, an old friend who refuses to update: "Nym" landing on a 300-year-old wizard is free characterization.
+These are the soft, flowing sounds that never stop the name dead:
 
-**Don't borrow the famous ones.** Naming your elf Legolas or Drizzt tells the table you ran out of patience, and every joke for the next six sessions writes itself.
+**l, r, v, n**
 
-**Don't stack apostrophes.** T'hael'andra is not more elven than Thaelandra. It is the same name wearing costume jewelry.
+They let the name pour rather than march. Theralion flows. Vaelis flows. A name built on these reads as elven before you even reach the meaning.
 
-**Don't make every name long.** A party of Quessanthe Sylvaranthalas and Maethirion Ravalineth needs a Nys or a Sael for contrast. Short elven names exist and they hit hard.
+### Soft fricatives and open vowels
 
-## fun_facts_md
+Thread in airy fricatives and let the name open out:
 
-The suffix "-iir" in canonical family names like Amakiir is associated with gemstone imagery in Common translations. A jeweler character with an "-iir" family name is a deeper cut than it looks.
+**th, s, sh** with endings like **-a, -ae, -we, -ion, -il**
 
-An elf who reaches adulthood picks their own adult name, which means every adult elf name you generate here is, in lore terms, a name somebody chose for themselves at a ceremony. Self-reinvention is built into the species.
+These give the name its drift, that sense of trailing off into a held note. Aelenwe. Maethirion.
 
-Elves drop into a trance for four hours instead of sleeping eight. The custom of choosing an adult name reportedly grew from trance visions, which is why some elves treat their name as something they met rather than made.
+### No hard clusters
 
-Using an adult elf's child name without invitation is roughly the social equivalent of using a retired stage name. Some elves smile. Some duel.
+Here is the one to avoid. **Grukk** is not an elf. Hard plosive clusters (k, g, t jammed together) belong to dwarves and orcs. If your elf name sounds like it could be barked across a forge, it has wandered into the wrong tradition. Sand off the hard edges and let it flow again.
 
-## cultural_context_md
+One more rule, quiet but firm: **no apostrophes.** Canonical surface-elf names almost never use them. They belong to drow houses like Do'Urden, not to a wood elf. An apostrophe on an elf name is costume jewelry.
 
-D&D's elves are downstream of Tolkien, and so is their sound. The liquid consonants and open vowels that read as "elven" to modern players come from Quenya and Sindarin, the two Elvish languages Tolkien built from Finnish and Welsh bones. Early D&D borrowed the texture, and four editions of Player's Handbooks taught it to everyone else.
+## How to Build an Elf Given Name
 
-What 5e added is structure: the child name, the self-chosen adult name around the hundredth year, and the translatable family name are specific, citable Player's Handbook lore rather than vibes. That structure is what this generator is built around. The pool follows the documented phonetics, the three-name lifecycle drives the child-name mode, and the meanings attached to family names honor the translation custom. None of the names here copy the canonical lists; they are new names written to the same rules, the way an elf naming a child would actually do it.
+The fastest way is to fuse a flowing front piece to a soft ending.
 
-## famous_examples_md
+Start with a front piece:
 
-**Drizzt Do'Urden.** The most famous elf in D&D is a drow; his apostrophed house name marks the Underdark system, not the surface one.
+* Thera
+* Vael
+* Aelen
+* Sylv
+* Naer
+* Ither
+* Caelw
+* Eryn
+* Mael
+* Quar
 
-**Corellon Larethian.** The creator deity of elvenkind; the myth of Corellon's spilled blood is where elves say their whole species began.
+Then add an ending:
 
-**Erevan Ilesere.** The elven trickster god, proof that even divine elven names follow the given-plus-family pattern.
+* ion
+* is
+* we
+* iel
+* ae
+* or
+* andil
+* ynn
+* eth
+* as
 
-**Mialee.** The iconic 3rd-edition wizard, and a good example of a short, sayable elven given name.
+Now let them flow together.
 
-**Tanis Half-Elven.** From Dragonlance; his epithet-as-surname shows what happens to naming when an elf lives between two worlds.
+Examples:
 
-## inspiration_sources_md
+* **Theralion** → Thera + (l)ion
+* **Vaelis** → Vael + is
+* **Aelenwe** → Aelen + we
+* **Sylvariel** → Sylv + (a)riel
+* **Naerinor** → Naer + (i)nor
+* **Caelwynn** → Caelw + ynn
+* **Eryneth** → Eryn + eth
+* **Quarandil** → Quar + andil
 
-The [5e elf species page on D&D Beyond](https://www.dndbeyond.com/species/16563-elf) is the canonical starting point and the source for the naming lifecycle. The [Forgotten Realms wiki's elf article](https://forgottenrealms.fandom.com/wiki/Elf) goes deeper on the Tel'Quessir and the Corellon myth, and its [Elven language page](https://forgottenrealms.fandom.com/wiki/Elven_language) is the best free reference for the sound of Elvish. For the roots of the whole aesthetic, the appendices of The Lord of the Rings on Quenya and Sindarin pronunciation remain unmatched.
+Say each one aloud. If it pours off the tongue, you have it. If you stumble, pick a softer ending. And remember the lore is on your side here: every adult elf name is, by custom, a name somebody chose for themselves. You are doing exactly what an elf would do at the ceremony.
+
+## Male, Female, and Neutral Elf Names
+
+The Player's Handbook is clear that elves see little difference between male and female names, and plenty of canonical names are worn by both. So this is the gentlest gender split in fantasy.
+
+In practice, the ending does the leaning.
+
+### Female-leaning names
+
+Open vowel endings, trailing soft:
+
+* Aelenwe
+* Sylvirae
+* Naerilla
+* Ithreniel
+* Caelwynna
+
+### Male-leaning names
+
+Closed consonant endings, landing a little firmer:
+
+* Theralion
+* Vaelis
+* Eryndor
+* Corandhil
+* Sylmarin
+
+### Neutral names
+
+A meaningful share of elf names belong to anyone, and these appear under any filter:
+
+* Aelith
+* Morwyn
+* Sael
+* Yvanthe
+* Velantra
+
+Do not overthink it. If a name sounds right for your character, the lore is genuinely on your side.
+
+## Family Names: Words With History In Them
+
+The given name is chosen. The family name is inherited. That makes it the part of an elf's name with actual history packed inside.
+
+A family name is a compound Elvish word, and it usually means something concrete: **Galathorn** reads as "green-hall crown," a hall built in a green valley by some ancestor whose face no one alive remembers. Lineages keep these names for thousands of years.
+
+Two practical notes for building one.
+
+First, the translation custom. Elves living among humans often go by the Common rendering, so "Theralion Galathorn" and "Theralion of the Green-Hall Crown" are the same person in different company. Use whichever fits your table's tone, or both.
+
+Second, **don't double the meaning.** If your given name evokes the moon, a moon-themed family name makes the whole thing read like a parody. Pair a name about a person with a family name about a place or a deed, and let the two halves do different jobs.
+
+## Child Names
+
+This is the section most name guides skip, and it is the most fun one for an elf.
+
+A child name is small. One or two syllables, easy for a human-paced childhood friend to shout across a field while the centuries-long elf was still, briefly, a kid.
+
+Examples:
+
+* Nym
+* Sia
+* Tev
+* Pell
+* Fenn
+
+The reason to bother: a child name is free characterization. Drop it into a flashback, give it to a parent NPC, or hand it to an old friend who refuses to update. "Nym" landing on a 300-year-old archmage tells your table something the adult name never could. Just know the etiquette. Using an adult elf's child name without invitation is roughly the social weight of using someone's retired stage name. Some elves smile. Some duel.
+
+## Elf Names by Subrace
+
+The subraces share the naming system but not the accent. A little care here places your character on the map.
+
+### High elves
+
+The sun and moon elves hold closest to formal High Elvish. Longer names, older forms, and family names that have never needed translating because nobody dares shorten them. If you want a name that feels ancient and a little aloof, lean here.
+
+### Wood elves
+
+Wood elves trim everything. Their names sit closer to the land, with shorter vowel runs and meanings drawn from rivers and seasons rather than halls and crowns. A wood elf name should sound like it grew outdoors.
+
+### Drow
+
+The drow kept the melody and inverted the politics. Their surname is a House name, the House is a political faction, and the matriarchs treat the name as a claim of rank rather than an inheritance. They sound elven until the consonants turn to venom, which is a whole separate craft covered on the [drow page](/dnd/drow).
+
+## Elf Name Examples
+
+Ready-to-use names, grouped by the kind of elf you need.
+
+### Female adult names
+
+* Aelenwe Sylvaranthalas
+* Naerilla Caemerel
+* Ithreniel Vandriel
+* Caelwynna Galathorn
+* Sylvirae Thalionel
+
+### Male adult names
+
+* Theralion Galathorn
+* Eryndor Vandriel
+* Corandhil Caemerel
+* Sylmarin Thalionel
+* Vaelis Sylvaranthalas
+
+### Neutral adult names
+
+* Aelith Morwyn
+* Sael Velantra
+* Yvanthe Caemerel
+* Morwyn Vandriel
+
+### Child names
+
+* Nym
+* Sia
+* Tev
+* Pell
+* Fenn
+
+### High-elf formal names
+
+* Maethirion Quessanthe
+* Quessanthe Sylvaranthalas
+* Ravalineth Thalionel
+
+## Elf Naming Dos and Don'ts
+
+### Do say it aloud three times
+
+Elven names live in the mouth. If you stumble on Maethirion at the table, take Vaelis instead. A name you can't say is a name you won't use.
+
+### Do choose the meaning second
+
+Pick a name your ear likes, then check what it means. "Quiet blade" landing on a barbarian elf is a better story than a name chosen off a spreadsheet of meanings.
+
+### Do use the child name
+
+A flashback, a parent NPC, an old friend who never updated. The child name is the cheapest, richest piece of characterization an elf has.
+
+### Don't borrow the famous ones
+
+Naming your elf Legolas or Drizzt tells the table you ran out of patience, and every joke for the next six sessions writes itself. Borrow the sound, not the name.
+
+### Don't stack apostrophes
+
+T'hael'andra is not more elven than Thaelandra. It is the same name wearing costume jewelry. Surface elves use none.
+
+### Don't make every name long
+
+A party of Quessanthe Sylvaranthalas and Maethirion Ravalineth needs a Nys or a Sael for contrast. Short elven names exist, and they hit hard precisely because they are rare.
+
+## Famous Elf Names and What They Teach
+
+### Corellon
+
+The creator deity of elvenkind, whose spilled blood is where elves say their whole species began. The name proof that even a god of the elves follows the flowing-sound rule.
+
+### Erevan Ilesere
+
+The elven trickster god. Proof that even divine names follow the given-plus-family pattern: a personal name and a lineage, same as any mortal elf.
+
+### Mialee
+
+The iconic 3rd-edition wizard, and a perfect example of a short, sayable elven given name. Two syllables, all flow, instantly memorable.
+
+### Drizzt Do'Urden
+
+The most famous elf in D&D is a drow, and his apostrophed House name marks the Underdark system, not the surface one. A useful reminder of where apostrophes actually belong.
+
+### Tanis Half-Elven
+
+From Dragonlance. His epithet-as-surname shows what happens to elven naming when a character lives caught between two worlds, claimed fully by neither.
+
+## A Simple Elf Name Generator Formula
+
+When you need an elf name fast, run these four steps.
+
+### Step 1: Choose the subrace
+
+* High elf (long, formal, ancient)
+* Wood elf (short, earthy, close to the land)
+* Generic surface elf
+
+### Step 2: Build the given name
+
+Fuse a flowing front piece to a soft ending:
+
+* Thera / Vael / Aelen / Sylv / Naer + ion / is / we / iel / eth
+
+Lean the ending female (open vowel) or male (closed consonant), or keep it neutral.
+
+### Step 3: Add a family name
+
+A compound word with a meaning behind it (a place, a deed). Don't echo the meaning of the given name:
+
+* Galathorn, Vandriel, Caemerel, Thalionel, Sylvaranthalas
+
+### Step 4: Pick a child name (optional)
+
+One or two syllables for flashbacks and old friends:
+
+* Nym, Sia, Tev, Pell, Fenn
+
+If the finished name pours off the tongue and means something you like, you're done.
+
+## Where to Read More
+
+- **The [D&D Beyond elf species page](https://www.dndbeyond.com/species/16563-elf).** The official source for the three-name lifecycle this whole guide is built around. Start here.
+- **The [Forgotten Realms Wiki entry on elves](https://forgottenrealms.fandom.com/wiki/Elf)**, a deep fan reference, for the Tel'Quessir and the Corellon origin myth — plus its [Elven language page](https://forgottenrealms.fandom.com/wiki/Elven_language) for the documented sound of Elvish.
+- **The appendices to *The Lord of the Rings*, on Quenya and Sindarin.** Tolkien's own pronunciation notes are the root of the whole "elven" sound, and still the best ear for it.
+
+## Final Thoughts: What Makes an Elf Name Work?
+
+A great elf name should sound older than the person wearing it.
+
+Beautiful, but not fragile.
+
+Flowing, but never weightless.
+
+A name that could be sung, and has been, for longer than your whole setting has existed.
+
+The best elven names sound like a held note in an ancient hall, chosen by someone who had a hundred years to decide exactly who they wanted to be.
+
+When in doubt, remember the rule:
+
+**The child name is who they were given. The adult name is who they chose. The family name is the long line they chose it within.**
+
+Build those layers well, and your elf will sound like they were already old when your story began, and will still be answering to the name long after it ends.

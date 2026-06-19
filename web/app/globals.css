@@ -239,9 +239,15 @@ a:hover {
 }
 
 .prose-night a {
+  color: var(--accent-magenta);
   text-decoration: underline;
-  text-decoration-color: rgba(92, 209, 255, 0.4);
+  text-decoration-color: rgba(229, 75, 155, 0.4);
   text-underline-offset: 0.2em;
+}
+
+.prose-night a:hover {
+  color: var(--accent-magenta-hi);
+  text-decoration-color: var(--accent-magenta-hi);
 }
 
 .prose-night blockquote {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { loadDraftBySlug } from "@/lib/draft-preview";
+import { loadDraft } from "@/lib/draft-preview";
 import { getNamesForEntity } from "@/lib/name-composition";
 import { ADMIN_COOKIE, verifySessionToken } from "@/lib/admin-session";
 import { GeneratorWidget } from "@/components/generator/GeneratorWidget";
@@ -11,7 +11,8 @@ import type { EntityRow } from "@/lib/queries";
 
 // Preview (operations §1.4): prose from the local draft file, components live
 // from Supabase (approved + pending), service role server-side. Admin-cookie
-// guarded — it renders unpublished content.
+// guarded — it renders unpublished content. Category-scoped so the same slug
+// can exist in more than one tradition (e.g. tolkien/dwarf vs dnd/dwarf).
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -22,23 +23,32 @@ export const metadata: Metadata = {
 export default async function PreviewPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ category: string; slug: string }>;
 }) {
   const cookieStore = await cookies();
   if (!verifySessionToken(cookieStore.get(ADMIN_COOKIE)?.value)) {
     redirect("/admin/login");
   }
 
-  const { slug } = await params;
-  const preview = await loadDraftBySlug(slug);
+  const { category: categorySlug, slug } = await params;
+  const preview = await loadDraft(categorySlug, slug);
   if (!preview) notFound();
 
   const supabase = createAdminClient();
-  const { data: dbEntity } = await supabase
-    .from("entities")
-    .select("id, naming_pattern, publish_status")
-    .eq("slug", slug)
+  const { data: category } = await supabase
+    .from("categories")
+    .select("id")
+    .eq("slug", categorySlug)
     .maybeSingle();
+
+  const { data: dbEntity } = category
+    ? await supabase
+        .from("entities")
+        .select("id, naming_pattern, publish_status")
+        .eq("slug", slug)
+        .eq("category_id", category.id)
+        .maybeSingle()
+    : { data: null };
 
   const initial = dbEntity
     ? await getNamesForEntity(

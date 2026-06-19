@@ -4,21 +4,14 @@ import path from "node:path";
 // Draft parsing + validation gates (draft-format.md §3-5). Pure: no I/O,
 // no DB. Failures here mean no writes ever happen (publish-script.md §3).
 
-export const SECTION_NAMES = [
-  "intro_md",
-  "lore_md",
-  "naming_conventions_md",
-  "gender_notes_md",
-  "lineage_structure_md",
-  "epithet_traditions_md",
-  "subfaction_notes_md",
-  "dos_and_donts_md",
-  "fun_facts_md",
-  "cultural_context_md",
-  "famous_examples_md",
-  "inspiration_sources_md",
-] as const;
-export type SectionName = (typeof SECTION_NAMES)[number];
+// Guides are a flexible, ordered list of sections (draft-format §5). Each is a
+// human "## Heading" + body markdown; sub-structure inside a body uses ### or
+// deeper. The first element may be a headingless lede (content before the first
+// "## "), rendered above the first heading and feeding the hero subtitle.
+export interface Section {
+  heading: string | null; // null = lede
+  body_md: string;
+}
 
 export const COMPONENT_TYPES = [
   "given",
@@ -59,7 +52,49 @@ export interface DraftRelationship {
 
 export interface Draft {
   frontmatter: Record<string, unknown>;
-  sections: Partial<Record<SectionName, string>>;
+  sections: Section[];
+}
+
+// Split a draft body into ordered sections. Splits on H2 ("## ") only; a
+// leading H1 title is dropped (the page renders its own H1 from the entity
+// name); content before the first H2 becomes the headingless lede.
+export function parseSections(body: string, errors: string[] = []): Section[] {
+  const lines = body.split(/\r?\n/);
+
+  // Drop a single leading H1 title if present.
+  let start = 0;
+  while (start < lines.length && lines[start].trim() === "") start++;
+  if (start < lines.length && /^#\s+\S/.test(lines[start])) {
+    lines.splice(0, start + 1);
+  }
+
+  const sections: Section[] = [];
+  let heading: string | null = null;
+  let buffer: string[] = [];
+
+  const flush = () => {
+    const content = buffer.join("\n").trim();
+    if (heading === null) {
+      if (content.length > 0) sections.push({ heading: null, body_md: content });
+    } else if (content.length === 0) {
+      errors.push(`Section "## ${heading}" is present but empty`);
+    } else {
+      sections.push({ heading, body_md: content });
+    }
+  };
+
+  for (const line of lines) {
+    const m = line.match(/^##\s+(.+?)\s*$/); // H2 only — "### " won't match
+    if (m) {
+      flush();
+      heading = m[1].trim();
+      buffer = [];
+    } else {
+      buffer.push(line);
+    }
+  }
+  flush();
+  return sections;
 }
 
 export interface ParsedDraft {
@@ -89,39 +124,11 @@ export function parseDraft(
     };
   }
 
-  // ---- body sections (§5.2) ----
-  const sections: Partial<Record<SectionName, string>> = {};
-  const lines = body.split(/\r?\n/);
-  let current: string | null = null;
-  let buffer: string[] = [];
-
-  const flush = () => {
-    if (current === null) return;
-    const content = buffer.join("\n").trim();
-    if (!SECTION_NAMES.includes(current as SectionName)) {
-      errors.push(`Unknown section header "## ${current}"`);
-    } else if (current in sections) {
-      errors.push(`Duplicate section header "## ${current}"`);
-    } else if (content.length === 0) {
-      errors.push(`Section "## ${current}" is present but empty`);
-    } else {
-      sections[current as SectionName] = content;
-    }
-  };
-
-  for (const line of lines) {
-    const m = line.match(/^##\s+([a-z_]+)\s*$/);
-    if (m) {
-      flush();
-      current = m[1];
-      buffer = [];
-    } else if (current !== null) {
-      buffer.push(line);
-    } else if (line.trim().length > 0) {
-      warnings.push(`Content before the first section header is ignored: "${line.trim().slice(0, 50)}"`);
-    }
+  // ---- body sections (§5.2): flexible "## Heading" blocks + optional lede ----
+  const sections = parseSections(body, errors);
+  if (sections.length === 0) {
+    errors.push("Draft body has no sections");
   }
-  flush();
 
   // ---- frontmatter (§5.1) ----
   for (const field of ["slug", "category_slug", "name"]) {
@@ -226,9 +233,7 @@ export function buildEntityData(
     default_filters: fm.default_filters ?? {},
     prompt_template: fm.prompt_template ?? null,
     generation_rules: fm.generation_rules ?? null,
-    ...Object.fromEntries(
-      SECTION_NAMES.map((s) => [s, draft.sections[s] ?? null]),
-    ),
+    sections: draft.sections,
     sources: fm.sources ?? [],
     citations_render_mode: fm.citations_render_mode ?? "inline_only",
     meta_title: fm.meta_title ?? null,

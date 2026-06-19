@@ -1,4 +1,4 @@
-﻿---
+---
 slug: dragon
 category_slug: named-creatures
 name: Dragon
@@ -15,7 +15,7 @@ supports_epithet: true
 epithet_label: Byname / Earned Title
 length_options: ["short","medium","long"]
 
-meta_title: Dragon Name Generator: True Names & Earned Titles
+meta_title: "Dragon Name Generator: True Names & Earned Titles"
 meta_description: Generate dragon names that sound a thousand years old. Build a true name plus an earned byname across D&D, Tolkien, and Valyrian traditions, with pronunciations and meanings.
 keyword_target: dragon name generator
 
@@ -121,7 +121,7 @@ relationships:
 
 publish_status: review
 editor_notes: |
-  Confidence: high. Strong canonical coverage across D&D/Forgotten Realms, Tolkien, and Valyrian sources plus the Anglo-Saxon kenning grounding. All sections filled except lineage_structure_md (omitted: true dragons have no surname/clan system, which belongs to the separate Dragonborn entity), so only one empty section, well under the flag threshold. gender_notes_md kept short and legitimate (dragon true names are not reliably gendered). Component pools healthy at 75 given / 75 epithet. Suggested follow-up entities: the six variant_of dragon types above are the highest-value builds, especially Valyrian Dragon and Chromatic Dragon, which have the deepest distinct sound-worlds. Dragonborn is a strong separate entity (clan + personal + childhood nickname system, gendered). Tiamat and Bahamut could become named-character pages rather than generators.
+  Confidence: high. Strong canonical coverage across D&D/Forgotten Realms, Tolkien, and Valyrian sources plus the Anglo-Saxon kenning grounding. PROSE rewritten 2026-06-15 to the DM-voice flexible-section format (matches content/exemplars/drow.md): name banks, generator formula, registers-as-sound-worlds; canon used freely for teaching per operator decision; light inline citations retained. No gender or lineage sections (true dragons have no surname/clan system — that belongs to the separate Dragonborn entity — and true names are not reliably gendered). Component pools healthy at 75 given / 75 epithet. Suggested follow-up entities: the six variant_of dragon types above are the highest-value builds, especially Valyrian Dragon and Chromatic Dragon, which have the deepest distinct sound-worlds. Dragonborn is a strong separate entity. Tiamat and Bahamut could become named-character pages rather than generators.
 last_reviewed_by: agent
 last_reviewed_at: 2026-06-11T23:51:23.544Z
 
@@ -135,129 +135,335 @@ generation_rules: |
   No surname or clan component exists for true dragons (that belongs to Dragonborn). Do not gender the personal names. Pair a long ornate given with a punchy short epithet for the strongest results.
 ---
 
-## intro_md
+A dragon's name is a weapon, and everyone at the table knows it.
 
-A dragon's name is a weapon, and everyone at the table knows it. The oldest wyrms guard their true names the way they guard gold, because to speak a dragon's real name is to hold a sliver of power over it. That single idea shapes how dragons are named across almost every fantasy tradition.
+Say it aloud and it should land like something that predates human speech. Long. Rolling. Full of hard stops and hissing clusters that resist translation. A name no frightened villager could pronounce, let alone command.
 
-Most dragon names come in two parts. There's the long, rolling personal name that sounds like it predates human speech, and there's the byname or title the dragon earned through one terrible deed. Here's how the two pieces work, and how to build a name that sounds like it has been feared for a thousand years.
+Then comes the second name, the one the villagers do invent. The byname. The title earned through one terrible deed, soaked in fire and blood and a hoard the size of a kingdom.
 
-## lore_md
+A dragon needs both.
 
-Modern fantasy dragons begin with one book. J.R.R. Tolkien gave the archetype its shape in *The Hobbit* with Smaug, then deepened it in *The Silmarillion* with older wyrms like Glaurung and Ancalagon the Black. Tolkien's names are short and etymologically loaded. As [Wikipedia's overview of his dragons](https://en.wikipedia.org/wiki/Dragons_in_Middle-earth) notes, Smaug's name traces to a Germanic root meaning "to squeeze," which is exactly what a dragon does to a hoard and to the towns around it.
+The trick is not making something that sounds "fantasy." The trick is making a name that sounds like it has been feared for a thousand years, and a title that tells you exactly why.
 
-Dungeons & Dragons took the archetype somewhere stranger. Faerunian dragons carry names that run four, five, even six syllables, full of hard stops and hissing clusters that resist translation. The [Forgotten Realms list of dragons](https://forgottenrealms.fandom.com/wiki/List_of_dragons) catalogs hundreds, from the ancient red Klauth, who fixes wands to his wings and fires them mid-dive, to the blue wyrm Iymrith, who wormed her way into a storm giant's court before the events of Storm King's Thunder. Above them all sit Tiamat, the five-headed queen of evil dragons whose name comes from Babylonian myth, and Bahamut, lord of good dragons, whose name comes from Arabic legend.
+Let's open the hoard.
 
-George R.R. Martin pulled the tradition toward aristocracy. His Valyrian dragons carry names like Balerion that sound noble and dangerous at once, often honoring an ancestor or a fallen lord. Each register sounds different on purpose. A Tolkien name and a D&D name and a Valyrian name would never be mistaken for one another, and that difference is the most useful tool you have when naming your own.
+## Why a Dragon Guards Its Name
 
-## naming_conventions_md
+In most great dragon stories, the true name is power.
 
-Dragon names tend to follow a simple two-part shape: a personal (true) name, plus an optional earned title. Build the personal name first.
+To speak a dragon's real name is to hold a sliver of mastery over it, which is why so many wyrms in fiction introduce themselves by title only. The idea runs from Ursula K. Le Guin's Earthsea straight through to the modern tabletop, and it is the single most useful instinct you have when naming one.
 
-**Lean on hard sounds.** Draconic-style names favor k, g, d, and th, plus sibilants like s, z, and x. Those consonants give a name teeth. Compare the soft music of an elf name to the granite of Klauth.
+It means your dragon should have two names that do two different jobs.
 
-**Match length to age.** Short, blunt names (one or two syllables) suit the Tolkien register and read as ancient words rather than ornaments. The longest, most ornate names belong to the oldest wyrms. A six-syllable Draconic name signals a creature that was already old when the kingdoms were young.
+The **true name** is the long, untranslatable personal name. The dragon hoards it like gold and rarely says it aloud. The **title** is public, fearsome, and earned, the name terrified kingdoms gave the creature after it burned their harvest.
 
-**Pick your register and commit.** The three Western traditions don't blend well:
-- **Tolkien-Western**: short, meaningful, rooted in Old English or Norse. Think compact and grim.
-- **D&D Draconic**: long, rolling, untranslatable, often ending in -or, -ax, -anth, or a sibilant cluster.
-- **Valyrian**: clusters of vh, rh, and ks, with endings like -ax, -ion, or -gar. Aristocratic and foreign.
+Keep the true name secret in play, and learning it becomes a genuine prize for your table, a key worth a whole quest.
 
-**Keep Eastern dragons separate.** If your world draws on Chinese, Japanese, or Korean myth, follow that phonology instead. A lung dragon's name should never carry a Tolkien sound.
+## The Lore Behind Dragon Names
 
-**Use the apostrophe almost never.** It belongs to a few specific Draconic names and reads as orc or demon flavor when overused. One mid-name break at most.
+Modern fantasy dragons begin with one author.
 
-## gender_notes_md
+J.R.R. Tolkien gave the archetype its shape with Smaug in *The Hobbit*, then deepened it with older wyrms like Glaurung and Ancalagon the Black. His names are short and loaded with meaning. As [Wikipedia's overview of his dragons](https://en.wikipedia.org/wiki/Dragons_in_Middle-earth) notes, Smaug's name traces to a Germanic root meaning "to squeeze," which is precisely what a dragon does to a hoard and to the towns around it.
 
-Dragon true names are not reliably gendered. Klauth reads male and Iymrith reads female, but the names themselves don't follow a male-or-female pattern the way human names often do. Build the sound you want and assign the dragon's sex separately. Where gender does surface, it usually shows up in the earned title rather than the personal name, in a word like Queen, Mother, King, or Sovereign.
+Dungeons & Dragons took the archetype somewhere stranger. Faerunian dragons carry names that run four, five, even six syllables, thick with hard stops. The [Forgotten Realms list of dragons](https://forgottenrealms.fandom.com/wiki/List_of_dragons) catalogs hundreds, from the paranoid ancient red Klauth, who fixes wands to his wings and fires them mid-dive, to the blue Iymrith, who disguised herself as a storm giant to topple a kingdom. Above them all sit Tiamat, the five-headed queen of evil dragons, and Bahamut, lord of the good.
 
-## epithet_traditions_md
+George R.R. Martin pulled the tradition toward aristocracy. His Valyrian dragons carry names like Balerion that sound noble and dangerous at once, [often honoring a fallen ancestor or lord](https://fictionhorizon.com/game-of-thrones-dragon-names/).
 
-The byname is where a dragon's reputation lives, and in D&D it does heavy lifting. The tradition borrows from Anglo-Saxon kennings, those compressed two-word descriptions that pack a whole story into a label.
+Each register sounds different on purpose. A Tolkien name, a D&D name, and a Valyrian name would never be mistaken for one another. That difference is the most powerful tool in this whole guide.
 
-Two shapes dominate. The first is a "the X" title built from color, terrain, or a single feared deed: the Black Dread, the Doom of the Desert. The second is a blunt compound nickname, the kind frightened villagers coin: a name like Gnawbone or Sheepstealer that tells you what the dragon does without dressing it up.
+## The Basic Dragon Naming Formula
 
-Color usually drives the title rather than the personal name. A red dragon might never carry "red" in its true name, then collect a dozen titles soaked in fire and blood. The best bynames are earned, not given. Pick the one deed your dragon is infamous for, the drowned fleet or the burned harvest, and name it for that.
+Most dragon names follow a simple two-part shape:
 
-## subfaction_notes_md
+**True Name + Earned Title**
 
-Dragons split into sound-worlds, and choosing one tells the reader where your story sits.
+Two famous examples show the range:
 
-**Chromatic dragons** (D&D's reds, blues, blacks, greens, whites) lean cruel and proud. Their names run long and harsh, paired with menacing titles. Iymrith the blue is the model: a manipulator with a personal name you could never pronounce in anger.
+* **Balerion the Black Dread** — aristocratic Valyrian true name, then a title of pure terror.
+* **Old Gnawbone** — barely a true name at all, just a blunt kenning the locals coined.
 
-**Metallic dragons** (golds, silvers, bronzes) carry the same Draconic length but often wear nobler titles, the Protector rather than the Devourer. The phonetics match the chromatics; the bynames carry the moral weight.
+Build the true name first. It carries the age and the menace. Then add a title only if your dragon has done something worth a reputation. A young drake might go by a true name alone. An ancient wyrm has collected a dozen titles over the centuries.
 
-**Gem dragons** (amethyst, sapphire, topaz) tilt toward the crystalline and psionic. Sharper, cleaner sounds suit them, with a colder edge than the fire-breathers.
+The true name is what the dragon is. The title is what the world learned to call it after the burning stopped.
 
-**Tolkien-Western dragons** are the outliers. Short, grim, etymological. Glaurung does more with two syllables than a chromatic does with six.
+## What Dragon Names Should Sound Like
 
-**Valyrian dragons** sound like fallen nobility. Balerion and its kin honor lineage and end in those signature -ax and -ion clusters.
+A dragon's true name should sound like a language no human mouth was built for.
 
-**Eastern lung dragons** stand fully apart, named in the phonology of their source culture. Don't reach for them with a Western palette.
+Reach for three things.
 
-## dos_and_donts_md
+### Hard consonants
 
-**Do match the title to one deed.** A dragon that drowned a fishing fleet becomes the Briny Doom. A specific crime makes a specific name.
+Draconic-style names favor stone and teeth:
 
-**Don't blend registers.** A name like "Balerioth the Sheepstealer" mashes Valyrian sound, Draconic ending, and English kenning into mud. Pick one tradition and stay in it.
+**k, g, d, th**
 
-**Do scale length to age.** Save your six-syllable monster names for ancient wyrms. A young drake earns a shorter, rougher name and grows into its titles.
+These give a name granite. Compare the soft music of an elf name to the blunt threat of Klauth.
 
-**Don't overuse the apostrophe.** It reads as demon or orc flavor. The vast majority of dragon names need none.
+### Sibilants
 
-**Do let the personal name resist translation.** Half the menace of a Draconic name is that no one knows what it means. Smaug means "to squeeze," but a player hears only the threat.
+Thread in the hiss of something scaled:
 
-**Don't put the color in the true name.** Red dragons aren't named "Red-something." The color belongs in the earned title, the Black, the Crimson, the Gold.
+**s, z, x**
 
-**Do keep the true name secret in play.** A dragon that hides its real name and goes by a title gives your table a genuine prize to chase. Learning the name should feel like finding a key.
+Selpharix and Iymrith carry that serpentine edge, the sound of a creature exhaling smoke before it speaks.
 
-**Don't make it cute.** A dragon named Sparkle undercuts the oldest rule of the tradition: these names are meant to be feared.
+### Length that scales with age
 
-## fun_facts_md
+This is the dial that matters most. **Match length to age.** A short, blunt name suits a young drake or the tight Tolkien register. The longest, most rolling six-syllable names belong to the oldest wyrms. A name like Tharguzandimar signals a creature that was already ancient when the kingdoms were young.
 
-Smaug's name comes from a Germanic verb meaning "to squeeze" or "compress," which fits a creature defined by hoarding. Tolkien, a philologist by trade, almost never picked a sound without a meaning behind it.
+Use the apostrophe almost never. It belongs to a few specific Draconic names and reads as orc or demon flavor when overused. One mid-name break at most, and only to break up a hard consonant run.
 
-The dragon at the end of *Beowulf* is never named at all. Old English literature gave us the wyrm, the draca, and the fyrwyrm, the fire-worm, but left its most famous dragon a nameless force of nature.
+A note on gender: dragon true names are not reliably male or female. Build the sound you want and assign the dragon's sex separately. Where gender shows up at all, it lives in the title, in a word like Queen or Sovereign, not the true name.
 
-The idea that knowing a dragon's true name grants power over it runs from Ursula K. Le Guin's Earthsea to Christopher Paolini's Inheritance Cycle. It's why so many dragons in fiction introduce themselves by title only.
+## How to Build a Dragon's True Name
 
-D&D's two greatest dragons borrowed their names from real mythology on opposite sides of the world. Tiamat comes from Babylonian creation myth; Bahamut comes from Arabic legend. Their rivalry is a collision of two ancient pantheons.
+For the long Draconic style, fuse three rolling pieces and let them resist translation.
 
-## cultural_context_md
+Start with a heavy opening:
 
-Dragon naming sits on top of two older traditions that pull in different directions.
+* Vos
+* Khad
+* Thar
+* Sel
+* Drau
+* Aza
+* Mor
+* Klau
 
-The first is the Anglo-Saxon kenning, the compressed compound that names a thing by what it does. "Whale-road" for the sea, "bone-house" for the body. D&D's bynames are kennings in everything but name: a dragon called Gnawbone or the Skull Mountain is being described, not labeled. The [comparison of dragon traditions at LoreNamer](https://lorenamer.com/blog/dragon-names-fantasy-traditions/) traces this kenning instinct straight through to modern tabletop play.
+Add a rolling middle:
 
-The second is Tolkien's philology. As a scholar of Old and Middle English, he built names from real linguistic roots, so Glaurung carries a Sindarin element for "gold" and Smaug hides a Germanic verb. That habit set the expectation that a serious dragon name should mean something, even if the meaning stays buried.
+* sagri
+* ryle
+* guzan
+* phari
+* rasti
+* gloro
+* thandi
 
-Martin's Valyrian dragons add a third layer, naming as aristocratic memory. Many of his dragons, including Balerion, are named to honor a lineage or a fallen lord, which turns each name into a small act of remembrance. Three instincts, then: describe the deed, hide a meaning, honor the line. Most strong dragon names do at least one.
+Close on a hard or hissing ending:
 
-## famous_examples_md
+* moth
+* ax
+* dimar
+* ix
+* anth
+* or
+* yth
 
-**Smaug** (*The Hobbit*) is the template for the talking, hoarding, riddle-loving Western dragon, and the reason Bilbo never gives his own name in the lair.
+Now chain them.
 
-**Glaurung** (*The Silmarillion*) is the first of Morgoth's dragons, a cunning manipulator whose two-syllable name carries a Sindarin root for gold.
+Examples:
 
-**Tiamat** is the five-headed queen of D&D's evil dragons, her name lifted from the Babylonian goddess of primordial chaos.
+* **Vossagrimoth** → Vos + sagri + moth
+* **Kharylex** → Khad + ryle + (a)x
+* **Tharguzandimar** → Thar + guzan + dimar
+* **Selpharix** → Sel + phari + (i)x
+* **Mordoranth** → Mor + dora + nth
 
-**Bahamut**, the platinum lord of good dragons, takes his name from a colossal fish in Arabic cosmology.
+For a short Tolkien-style name, drop the middle and keep it tight and meaningful, like a word that means "to crush": **Draum. Khorth. Glaur.**
 
-**Klauth** is the Forgotten Realms' most paranoid ancient red, famous for affixing wands to his wings and firing them mid-dive.
+Half the menace is that no one knows what the name means. Smaug means "to squeeze," but a player hears only the threat.
 
-**Iymrith** is the ancient blue who disguised herself as a storm giant to engineer a kingdom's collapse in Storm King's Thunder.
+## The Earned Title
 
-**Balerion the Black Dread** carried Aegon the Conqueror, the largest of Westeros's dragons, said to cast a shadow that swallowed towns.
+The byname is where a dragon's reputation lives, and in D&D it does the heavy lifting.
 
-**Caraxes**, the Blood Wyrm, shows the Valyrian sound at its sharpest, all hard clusters and aristocratic menace.
+The tradition borrows from the Anglo-Saxon kenning, the compressed two-word description that packs a whole story into a label. "Whale-road" for the sea. "Bone-house" for the body. A dragon called **Gnawbone** is being described, not labeled.
 
-## inspiration_sources_md
+Two shapes dominate.
 
-**The Hobbit** and **The Silmarillion** by J.R.R. Tolkien. Start here for the Western dragon and the philological naming habit behind it. Smaug's conversation in the lair is the masterclass.
+The **"the X" title** is built from color, terrain, or a single feared deed: *the Black Dread, the Doom of the Desert, the Ashen Wyrm.*
 
-**A Song of Ice and Fire** by George R.R. Martin, plus the *Fire & Blood* history. The deepest single well of dragon names in modern fantasy, and the clearest model for the Valyrian register.
+The **blunt compound nickname** is the kind frightened villagers coin: *Gnawbone, Sheepstealer, Bonegrinder, Hollowmaw.*
 
-**The [Forgotten Realms list of dragons](https://forgottenrealms.fandom.com/wiki/List_of_dragons)** for the full sound-world of Draconic naming, and the [Draconic language entry](https://forgottenrealms.fandom.com/wiki/Draconic_language) for the phonology underneath it.
+Two rules make titles land. First, **color drives the title, never the true name** — a red dragon is the Crimson or the Black, but its true name carries no "red" in it. Second, **the best titles are earned for one specific deed.** Pick the drowned fleet or the burned harvest and name the dragon for that. A specific crime makes a specific, frightening name.
 
-**A Wizard of Earthsea** by Ursula K. Le Guin, for the true-name magic that explains why dragons hide their names at all.
+## Dragon Names by Tradition
 
-**Beowulf**, in any good translation, for the nameless wyrm and the kenning tradition that shapes every D&D byname.
+Dragons split into sound-worlds. Choosing one tells the reader exactly where your story sits, so pick a register and stay inside it.
+
+### D&D Draconic (Chromatic and Metallic)
+
+Long, rolling, untranslatable, ending in -or, -ax, -anth, or a sibilant cluster. **Chromatic dragons** (reds, blues, blacks) wear cruel, menacing titles; **metallic dragons** (golds, silvers, bronzes) share the exact same phonetics but carry nobler ones, the Protector rather than the Devourer. The sound is identical; the title holds the moral weight.
+
+### Gem dragons
+
+Amethyst, sapphire, topaz. Tilt toward the crystalline and psionic: sharper, cleaner sounds with a colder edge than the fire-breathers.
+
+### Tolkien-Western
+
+Short, grim, etymological. Glaurung does more with two syllables than a chromatic does with six. Build from a real-feeling root and keep it tight.
+
+### Valyrian
+
+Clusters of vh, rh, and ks, with endings like -ax and -ion. Aristocratic and foreign, often named to honor a lineage. Balerion and Caraxes are the model.
+
+### Eastern lung dragons
+
+A world apart, named in the phonology of their source culture. If your world draws on Chinese, Japanese, or Korean myth, follow that sound and never reach for a Western palette.
+
+## Dragon Name Examples
+
+Ready-to-use names, grouped by tradition. Pair a long true name with a punchy title for the strongest effect.
+
+### Chromatic (cruel, ancient)
+
+* Vossagrimoth the Ashen Wyrm
+* Kharylex the Black Dread
+* Selpharix Bonegrinder
+* Tharguzandimar, Doom of the Glittering Vault
+* Mordoranth Hollowmaw
+
+### Metallic (noble, old)
+
+* Aurixandor the Protector
+* Thelgoranth the Dawnward
+* Sylvarexis the Unburnt Watch
+* Caelphirax the Goldsworn
+
+### Gem (cold, crystalline)
+
+* Zessarith the Pale Mind
+* Zylvanyx the Sapphire Silence
+* Threllaxis the Amethyst Veil
+
+### Tolkien-Western (short, grim)
+
+* Draum the Worm of the Deep
+* Khorth Hoardbreaker
+* Glaureth Smokebound
+
+### Valyrian (aristocratic)
+
+* Aelyrax
+* Vhagorion
+* Caraxeth the Blood Wyrm
+* Balerith the Long Shadow
+
+### Wild dragons (named by terrified locals)
+
+* Old Gnawbone
+* the Cinderqueen
+* Sheepstealer
+* the Briny Doom
+* Grey Ghost
+
+## Dragon Naming Dos and Don'ts
+
+### Do match the title to one deed
+
+A dragon that drowned a fishing fleet becomes the Briny Doom. A specific crime makes a specific name.
+
+### Don't blend registers
+
+A name like "Balerioth the Sheepstealer" mashes a Valyrian sound, a Draconic ending, and an English kenning into mud. Pick one tradition and stay in it.
+
+### Do scale length to age
+
+Save your six-syllable monster names for ancient wyrms. A young drake earns a shorter, rougher name and grows into its titles.
+
+### Don't put the color in the true name
+
+Red dragons are not named "Red-something." The color belongs in the earned title: the Black, the Crimson, the Gold.
+
+### Do let the true name resist translation
+
+Half the menace of a Draconic name is that no one knows what it means. Keep it untranslatable and let the players feel only the weight.
+
+### Don't overuse the apostrophe
+
+It reads as demon or orc flavor. The vast majority of dragon names need none.
+
+### Do keep the true name secret in play
+
+A dragon that hides its real name and goes by a title gives your table a real prize to chase. Learning the name should feel like finding a key.
+
+### Don't make it cute
+
+A dragon named Sparkle undercuts the oldest rule of the tradition. These names are meant to be feared.
+
+## Famous Dragon Names and What They Teach
+
+### Smaug
+
+The template for the talking, hoarding, riddle-loving Western dragon, and the reason Bilbo never gives his own name in the lair. Short, Germanic, and secretly meaning "to squeeze."
+
+### Glaurung
+
+The first of Morgoth's dragons, a cunning manipulator. Two syllables carry a Sindarin root for gold and more menace than most six-syllable names manage.
+
+### Tiamat
+
+The five-headed queen of D&D's evil dragons, her name lifted whole from the Babylonian goddess of primordial chaos. Proof that real mythology is the deepest well.
+
+### Klauth
+
+The Forgotten Realms' most paranoid ancient red, famous for affixing wands to his wings and firing them mid-dive. A hard, clipped Draconic name for a creature with no patience.
+
+### Iymrith
+
+The ancient blue who disguised herself as a storm giant to engineer a kingdom's collapse. A sibilant, sliding name that suits a schemer.
+
+### Balerion the Black Dread
+
+The largest of Westeros's dragons, who carried Aegon the Conqueror and cast a shadow said to swallow towns. The cleanest model for the aristocratic Valyrian register.
+
+## A Simple Dragon Name Generator Formula
+
+When you need a dragon name fast, run these four steps.
+
+### Step 1: Choose the tradition
+
+* D&D Chromatic or Metallic
+* Gem dragon
+* Tolkien-Western
+* Valyrian
+* Wild / locally named
+
+### Step 2: Build the true name
+
+For the long Draconic style, fuse three pieces:
+
+* Vos / Khad / Thar / Sel + sagri / guzan / phari + moth / dimar / ix
+
+For Tolkien-Western, keep it short and blunt: Draum, Khorth, Glaur.
+
+### Step 3: Earn a title (optional)
+
+Pick a shape:
+
+* "the X": color, terrain, or deed (the Ashen Wyrm, the Doom of the Desert)
+* Compound kenning: Gnawbone, Bonegrinder, Hollowmaw
+
+### Step 4: Match length to age
+
+Long name for an ancient wyrm. Short and rough for a young drake. Then pair a long true name with a short, punchy title.
+
+If the finished name sounds like something a kingdom would whisper rather than shout, you have it.
+
+## Where to Read More
+
+- **J.R.R. Tolkien's *The Hobbit* and *The Silmarillion*.** Start here for the Western dragon and the philologist's habit of hiding a meaning in every name. Smaug's conversation in the lair is the masterclass.
+- **George R.R. Martin's *A Song of Ice and Fire*** and the companion history *Fire & Blood*. The deepest single well of dragon names in modern fantasy, and the clearest model for the aristocratic Valyrian register.
+- **The [Forgotten Realms list of dragons](https://forgottenrealms.fandom.com/wiki/List_of_dragons)**, a fan-maintained catalog of Faerûn's wyrms, for the full sound-world of long Draconic names.
+- **Ursula K. Le Guin's *A Wizard of Earthsea*.** The novel that fixed the idea of the true name as power, which is why dragons hide their real names at all.
+- **The Old English poem *Beowulf*** (any good translation), for the nameless wyrm and the kenning tradition behind every D&D byname.
+
+## Final Thoughts: What Makes a Dragon Name Work?
+
+A great dragon name should feel older than the people afraid of it.
+
+It should be grand, but never silly.
+
+Untranslatable, but not random.
+
+Beautiful in the way a wildfire is beautiful, which is to say from a safe distance.
+
+The best dragon names sound like a word spoken in a tongue that died before the first kingdom rose, paired with a title scorched into the memory of everyone who survived the creature that earned it.
+
+When in doubt, remember the rule:
+
+**The true name should sound ancient. The title should sound earned. Neither should ever sound safe.**
+
+Build both well, and your dragon will arrive already a legend.

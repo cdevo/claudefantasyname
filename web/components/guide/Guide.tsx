@@ -3,49 +3,49 @@ import remarkGfm from "remark-gfm";
 import type { EntityRow } from "@/lib/queries";
 import { TableOfContents } from "./TableOfContents";
 
-// The guide (pages-and-generator-spec §5): populated *_md sections in
-// canonical order, human-readable headings, anchored for deep links,
-// ~70ch reading column with the ToC sidebar beside it on desktop.
+// The guide (pages-and-generator-spec §5): a flexible, ordered list of sections
+// (entity.sections), each a human heading + markdown body. The first element may
+// be a headingless lede (rendered above the first heading, excluded from the
+// ToC). Anchors are slugified headings, de-duped so deep links stay unique.
 
-const SECTIONS: { key: keyof EntityRow; label: string }[] = [
-  { key: "intro_md", label: "Introduction" },
-  { key: "lore_md", label: "Lore" },
-  { key: "naming_conventions_md", label: "Naming Conventions" },
-  { key: "gender_notes_md", label: "Gender Notes" },
-  { key: "lineage_structure_md", label: "Lineage Structure" },
-  { key: "epithet_traditions_md", label: "Epithet Traditions" },
-  { key: "subfaction_notes_md", label: "Sub-Traditions" },
-  { key: "dos_and_donts_md", label: "Dos and Don'ts" },
-  { key: "fun_facts_md", label: "Fun Facts" },
-  { key: "cultural_context_md", label: "Cultural Context" },
-  { key: "famous_examples_md", label: "Famous Examples" },
-  { key: "inspiration_sources_md", label: "Inspiration Sources" },
-];
-
-function anchorId(label: string): string {
-  return label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+export interface GuideSection {
+  id: string; // anchor; empty for the lede
+  heading: string | null;
+  markdown: string;
 }
 
-export function guideSections(entity: EntityRow) {
-  return SECTIONS.filter((s) => {
-    const v = entity[s.key];
-    return typeof v === "string" && v.trim().length > 0;
-  }).map((s) => ({
-    id: anchorId(s.label),
-    label: s.label,
-    markdown: entity[s.key] as string,
-  }));
+function anchorId(label: string): string {
+  return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export function guideSections(entity: EntityRow): GuideSection[] {
+  const raw = Array.isArray(entity.sections) ? entity.sections : [];
+  const used = new Set<string>();
+  return raw
+    .filter((s) => typeof s?.body_md === "string" && s.body_md.trim().length > 0)
+    .map((s) => {
+      let id = "";
+      if (s.heading) {
+        const base = anchorId(s.heading) || "section";
+        id = base;
+        for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+        used.add(id);
+      }
+      return { id, heading: s.heading ?? null, markdown: s.body_md };
+    });
 }
 
 export function Guide({ entity }: { entity: EntityRow }) {
   const sections = guideSections(entity);
   if (sections.length === 0) return null;
 
+  const toc = sections
+    .filter((s) => s.heading)
+    .map((s) => ({ id: s.id, label: s.heading as string }));
+
   return (
     <div className="mx-auto flex max-w-5xl gap-10 px-6">
-      <TableOfContents
-        sections={sections.map(({ id, label }) => ({ id, label }))}
-      />
+      <TableOfContents sections={toc} />
 
       <article
         className="guide-content min-w-0 flex-1"
@@ -55,14 +55,16 @@ export function Guide({ entity }: { entity: EntityRow }) {
           maxWidth: "70ch",
         }}
       >
-        {sections.map((section) => (
-          <section key={section.id} className="mb-12">
-            <h2
-              id={section.id}
-              className="mb-4 scroll-mt-24 font-display text-3xl"
-            >
-              {section.label}
-            </h2>
+        {sections.map((section, i) => (
+          <section key={section.id || `lede-${i}`} className="mb-12">
+            {section.heading && (
+              <h2
+                id={section.id}
+                className="mb-4 scroll-mt-24 font-display text-3xl"
+              >
+                {section.heading}
+              </h2>
+            )}
             <div className="prose-night space-y-4">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {section.markdown}

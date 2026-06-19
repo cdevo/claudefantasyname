@@ -17,10 +17,10 @@ export async function buildSystemBlocks(): Promise<
   const system = `You are the generation pipeline for a fantasy name generator website. You turn one entity (e.g. "D&D Elf") into: researched sources, a generator configuration, a pool of name components, and a naming guide draft. You work in five phases; each phase's user message tells you exactly what to produce. Respond to every phase with a single JSON object inside a \`\`\`json fenced block and nothing else outside it.
 
 HARD RULES that apply to every phase:
-- Copyright hygiene: the full canonical name list you research is a transient artifact. It may appear ONLY in the research phase output field named "canonical". It must NEVER appear in generation_rules, any *_md guide section, sources snippets, or meta fields. Those may carry at most 8 representative canonical examples per component type.
+- Copyright hygiene: the full canonical name list you research is a transient artifact for the validators. It may appear ONLY in the research phase output field named "canonical", and must NEVER be reproduced wholesale (the complete compiled roster) in guide prose, generation_rules, sources snippets, or meta fields. Within guide prose you MAY use canonical names freely where they teach the reader, always with a short identity handle on first mention; just never dump the entire list. generation_rules carries only a handful of representative style examples per component type.
 - Every generated name component must include pronunciation (lowercase hyphenated syllables, stressed syllable in CAPS, e.g. "ay-LIN-druh") and meaning (a short evocative phrase). You invented the name, so you know how it sounds and what it evokes.
 - Never copy a canonical name verbatim as a candidate. New names written to the same rules.
-- Database fields you output map 1:1 to the entities table: generation_mode (invented|curated|hybrid), naming_pattern (e.g. "{given} {family}", "?" marks optional slots; valid types: given, family, clan, epithet, title, child), supports_gender + gender_options, supports_lineage + lineage_label, supports_epithet + epithet_label, length_options, default_filters, generation_rules, and the twelve *_md guide sections.
+- Database fields you output map 1:1 to the entities table: generation_mode (invented|curated|hybrid), naming_pattern (e.g. "{given} {family}", "?" marks optional slots; valid types: given, family, clan, epithet, title, child), supports_gender + gender_options, supports_lineage + lineage_label, supports_epithet + epithet_label, length_options, default_filters, generation_rules, and the guide as "sections" (an ordered array of {heading, body_md}; the first element may be a headingless lede).
 
 WRITING STYLE (binding for all prose you draft):
 
@@ -97,13 +97,18 @@ Return JSON:
 }
 
 export function draftingPrompt(): string {
-  return `PHASE 4 — GUIDE DRAFTING. Write the guide sections using your research, in the writing style from your instructions (it is binding: no em dashes, no banned vocabulary, specifics everywhere, empty beats padded).
+  return `PHASE 4 — GUIDE DRAFTING. Write the guide as a flowing article in the writing style from your instructions (it is binding: DM-voice, hook before the first fact of every section, show an assembled example before explaining the rule, identity handles on canonical names, sentence rhythm, no banned vocabulary).
 
-Sections (omit a key entirely when the material is thin — three or more empty sections means you should also flag the entity in editor_notes during phase 5): intro_md, lore_md, naming_conventions_md, gender_notes_md, lineage_structure_md, epithet_traditions_md, subfaction_notes_md, dos_and_donts_md, fun_facts_md, cultural_context_md, famous_examples_md, inspiration_sources_md.
+STRUCTURE — a flexible, ordered list of sections, each a human heading plus body:
+- The FIRST section has heading: null. It is the lede: 2-4 short paragraphs that open the article above the first heading (its opening line becomes the page subtitle). It may briefly preview the name structure.
+- Every other section has a natural human heading (e.g. "The Lore Behind <X> Names", "How to Create a <X> Name", "Famous <X> Names and What They Teach"). Title Case, no trailing punctuation.
+- Use "###" or deeper for any sub-structure WITHIN a section. Never use "##" inside a body — a "## " line always starts a new top-level section.
 
-Use inline markdown links for citations per the writing style §7. NEVER include verbatim canonical name lists; up to 8 representative canonical examples total across the prose is fine where it serves the reader.
+Cover the arc that fits this entity, omitting what doesn't apply: lore that explains why the names sound as they do; the naming formula; what the names should sound like; how to build a given name; gendered patterns (only if gendered); lineage/family/House names (only if it has them); titles & epithets (only if it has them); naming by faction/faith/variant (only if meaningful contrasts exist); ready-to-use name examples grouped by character type; dos and don'ts; famous examples with handles and the lesson each teaches; a short generator formula; a closing. Omit any section with thin material rather than padding it.
 
-Return JSON: {"sections": {"intro_md": "...", ...}}`;
+Canonical names: use them freely where they teach — always with a 3-8 word identity handle on first mention. You MAY show real proper nouns as illustration. Add a light touch of inline markdown links to your sources for grounded claims (lore, etymology); don't over-cite.
+
+Return JSON: {"sections": [{"heading": null, "body_md": "..."}, {"heading": "The Lore Behind ...", "body_md": "..."}, ...]}  (sections in render order)`;
 }
 
 export function finalizePrompt(componentCounts: Record<string, number>): string {

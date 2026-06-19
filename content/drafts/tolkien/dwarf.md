@@ -2,7 +2,7 @@
 slug: dwarf
 category_slug: tolkien
 name: Dwarf
-display_name: Dwarf
+display_name: Tolkien Dwarf
 display_order: 0
 
 generation_mode: invented
@@ -127,7 +127,7 @@ relationships:
 
 publish_status: review
 editor_notes: |
-  Confidence: HIGH. Strong canonical grounding (Appendix A/F, Tolkien Gateway, Wikipedia Dvergatal coverage) plus a careful fan source (Dwarrow Scholar). All 12 guide sections filled with entity-specific material; no thinness flag. Note for reviewers: the central mechanic (public outer name vs secret Khuzdul inner name) means we deliberately generate ONLY outer names and epithets, never 'true' names. Component generation hit heavy near-duplicate friction in the female pool because the approved phonological space (-is/-dis/-run/-ny/-dra with hard Norse onsets) is narrow; the live pool is healthy (~75/75/75/25) so no further female batches needed. Suggested follow-up entities listed in relationships, priority on tolkien-longbeards-durins-folk and tolkien-petty-dwarves. Watch the judge's stance that dwarves are not spear-users; keep epithets to axe/hammer/pick/stone/forge themes.
+  Confidence: HIGH. Strong canonical grounding (Appendix A/F, Tolkien Gateway, Wikipedia Dvergatal coverage) plus a careful fan source (Dwarrow Scholar). The central mechanic (public outer name vs secret Khuzdul inner name) means we deliberately generate ONLY outer names and epithets, never 'true' names. PROSE rewritten 2026-06-15 to the DM-voice flexible-section format (matches content/exemplars/drow.md), with name banks and a generator formula; canon used freely for teaching per operator decision; light inline citations retained. Component generation hit heavy near-duplicate friction in the female pool because the approved phonological space (-is/-dis/-run with hard Norse onsets) is narrow; the live pool is healthy (~75/75/75/25). Suggested follow-up entities listed in relationships, priority on tolkien-longbeards-durins-folk and tolkien-petty-dwarves. Keep epithets to axe/hammer/pick/stone/forge themes (dwarves are not spear-users).
 last_reviewed_by: agent
 last_reviewed_at: 2026-06-11T23:36:32.876Z
 
@@ -135,133 +135,390 @@ generation_rules: |
   Generate the PUBLIC OUTER NAME, the layer humans and elves would hear. These read as hard-consonant Old Norse: alliterative, blunt, one or two syllables, ending in -in, -ur, -or, -ain, -li, -ór, -ar, or a bare consonant cluster. Favor heavy onsets (Thr-, Dr-, Gr-, Bj-, Kr-) and a single long accented vowel marked with an acute (á, ó, í, ú) on roughly a third of names. Examples in the canon include forms like Durin, Thorin, Dwalin, Glóin, Bombur, Nori, Dáin, Náin. Never reproduce a canonical name verbatim; shift consonants or vowels to make a fresh form (e.g. invent something like 'Brunin' or 'Thrávi', not a copied entry). Male and female outer names share the same phonetic shape; female forms tend slightly shorter and may end in -is, -a, or -ún (the lone canonical female name is Dís). EPITHETS are public descriptive bynames, earned in battle, craft, or fate. Render them two ways: (1) Common-tongue compounds translated for outsiders, like Oakenshield, Ironfoot, Stonehelm, built from a material/element + body-part or object; (2) rare guttural Khuzdul-style forms with circumflex vowels (â, ê, î, û) and roots of three consonants. PATRONYMIC: when lineage is requested, prepend 'son of' or 'daughter of' plus a generated outer name; multiple generations may chain ('X son of Y son of Z'). The true INNER NAME in Khuzdul is secret and must never be generated as a public label. Keep apostrophes essentially absent (Khuzdul uses circumflexes, not glottal marks). Pronunciation should sound stone-blunt; meanings should evoke stone, forge, deep places, stubbornness, gold, and ancestry.
 ---
 
-## intro_md
+A dwarf name should feel carved, not written.
 
-A dwarf in Tolkien's world walks around with a secret. The name you hear, the one carved on the tomb and shouted across the battlefield, is not the real one. It is a stand-in, an outer name lent to outsiders while the true name stays locked away in Khuzdul, the dwarves' own tongue. Thorin, Balin, Durin: all public masks.
+Say one aloud and it lands like a hammer on an anvil. Short. Hard. Two syllables of granite with no soft edges to grab. There is no music in it, and that is the point. A dwarf name is built to survive being shouted across a battlefield and chiseled into stone.
 
-That single fact shapes everything about how you build a dwarf name. You are naming the face your character shows the world, not the heart they keep hidden. Here is how the layers fit together, where the sounds come from, and how to make a name that rings like hammered iron.
+But here is the strange part.
 
-## lore_md
+The name you just said is not the dwarf's real name. It never is.
 
-Tolkien made his dwarves deliberately archaic. The medievalist Charles Moseley described them as "Old Norse" in their names, their feuds, and their long memory for wrongs, and the resemblance is no accident. Most of the famous outer names come straight from a single medieval source, the [Dvergatal or "roll of the dwarves" in the Old Norse Völuspá](https://en.wikipedia.org/wiki/Dwarves_in_Middle-earth). When you read Durin, Thráin, and Thrór, you are reading names a 13th-century Icelandic poet wrote down centuries before Middle-earth existed.
+Every dwarf in Tolkien's world carries two names. The one outsiders hear, carved on the tomb and roared in battle, is a public stand-in. The true name, given in the secret tongue of Khuzdul, stays locked away and is revealed to no one of another race. Thorin, Balin, Durin: all masks.
 
-In the legendarium itself, the dwarves were made by the Vala Aulë, who also gave them their language. According to [Tolkien Gateway](https://tolkiengateway.net/wiki/Dwarves), Khuzdul was strange and hard to other peoples, and the dwarves guarded it so closely that they taught it to their children as a formal, learned tongue rather than a cradle-speech. Because of that, it barely changed across thousands of years.
+That single fact is the best naming tool you will ever get. When you name a dwarf, you are not naming their soul. You are forging the iron face they show the world.
 
-The oldest and most storied line is Durin's Folk, the Longbeards, who trace their kings back to Durin the Deathless. Their history runs through the great mansion of Khazad-dûm, later called Moria, where the smith Narvi made the West-gate and where, ages later, Balin's failed colony ended with his body in a stone tomb. The runes on that tomb name him Balin son of Fundin, both outer names. As [Appendix F records](https://valarguild.org/tolkien/encyc/articles/d/dwarves/dwarfnames.htm), even in death a dwarf does not give the world his true name.
+Let's get to work.
 
-## naming_conventions_md
+## The Secret Every Dwarf Name Hides
 
-Dwarf identity comes in layers. Get the layers right and the name almost builds itself.
+Most fantasy peoples wear their names openly. Dwarves do not.
 
-- **Outer name (what you generate).** Public, Old Norse in sound, usually one or two blunt syllables. Hard onsets like Thr-, Dr-, and Gr-, endings like -in, -ur, -or, -ain, and -li. Think Thorin, Dáin, Balin.
-- **Inner name (never spoken).** The true name in Khuzdul, given at birth and revealed to no one of another race. You will never write this on a character sheet, and that is the point. The [Dwarrow Scholar](https://thedwarrowscholar.com/2012/04/27/namingconventions/) notes dwarves kept it off their own tombstones.
-- **Epithet.** A public byname earned by deed, craft, or appearance, like Oakenshield or Ironfoot.
-- **Patronymic.** The formal recitation: "son of" or "daughter of," often chained across generations.
+A dwarf is given a true name at birth in [Khuzdul, the dwarven tongue made by the god Aulë](https://tolkiengateway.net/wiki/Dwarves). That name is sacred and private. No elf, no man, no hobbit ever hears it. Dwarves guarded the secret so fiercely that, in the appendices to *The Lord of the Rings* where Tolkien set down the rules of his invented languages, [he notes they would not even carve it on their own tombstones](https://valarguild.org/tolkien/encyc/articles/d/dwarves/dwarfnames.htm).
 
-Practical rules for the outer name:
+So they keep a second name for everyone else.
 
-- Keep it short and consonant-heavy. A dwarf name should sound like it could be barked across a forge.
-- Use a single accented vowel for weight (á, ó, í) on roughly a third of names, as in Glóin or Dáin.
-- Skip apostrophes. Khuzdul uses circumflex vowels (â, ê), not glottal marks, and the outer names use none.
-- Avoid soft, flowing shapes. If it sounds like it belongs to an elf, start over.
+This outer name is the Old Norse-sounding one you recognize. It is real, it is public, and it is the only name you will ever generate. The true name stays where it belongs, which is nowhere you can reach.
 
-A full formal introduction stacks the pieces: outer name, then epithet, then patronymic. "Thorin Oakenshield, son of Thráin" is the model to copy.
+For naming a character, this is a gift. Your dwarf can have a blunt public name AND a hidden true one you never have to invent. Just mention that the real name exists and that nobody gets to hear it. That restraint is more authentically dwarven than any clever name you could pick.
 
-## gender_notes_md
+## The Lore Behind Dwarf Names
 
-Tolkien left dwarf-women almost entirely off the page. Only one is named anywhere in his published work: Dís, sister of Thorin, and [Tolkien Gateway notes](https://tolkiengateway.net/wiki/Dwarf-women) she is recorded only because her sons Fíli and Kíli died young and gallantly.
+Tolkien built his dwarves to feel ancient, and he did it by borrowing from people who really were.
 
-For naming, that scarcity is freeing rather than limiting. Female outer names use the same hard Norse phonology as male ones, often running slightly shorter and ending in forms like -ís, -dís, -rún, or -unn. The generator follows that pattern. A dwarf-woman traveling abroad often passed as male anyway, dressed and voiced alike, so do not feel boxed in by soft sounds. Pick the name that rings like stone.
+The medievalist Charles Moseley called them "Old Norse" in their names, their feuds, and their long memory for a wrong. That was no accident. Most of the famous dwarf names come straight from a single medieval poem, the [Dvergatal, the "roll of the dwarves" in the Norse Völuspá](https://en.wikipedia.org/wiki/Dwarves_in_Middle-earth). When you read Durin, Thráin, and Thrór, you are reading names an Icelandic poet wrote down centuries before Middle-earth existed.
 
-## lineage_structure_md
+The dwarves were made by Aulë, the smith among the gods, who gave them their hidden language along with their love of stone and craft. They guarded Khuzdul so closely that they taught it to their children as a formal, learned tongue, almost like a school subject. Because of that, it barely changed across thousands of years while other languages drifted.
 
-Lineage is where a dwarf's pride lives, and it shows up in how they introduce themselves. The formal form is a chain of patronymics: "Thorin son of Thráin son of Thrór." Each link is another claim to the line of kings, and a dwarf of royal blood will recite the whole ladder without embarrassment.
+The grandest line is Durin's Folk, the Longbeards, whose kings trace back to Durin the Deathless. Their story runs through Khazad-dûm, the great mansion later called Moria, where ages later Balin's doomed colony ended with his body in a stone tomb. The runes there name him Balin son of Fundin. Both outer names. Even in death, a dwarf keeps his true name to himself.
 
-A few things to keep straight when you build a lineage name:
+## The Basic Dwarf Naming Formula
 
-- The chain uses outer names only. The true Khuzdul names never enter a public genealogy.
-- The genuine Khuzdul mark of "son of" is the suffix **-ul**, the one real patronymic ending the dwarves used in their own tongue. The familiar -in ending on names like Durin is not a patronymic; it is simply part of the borrowed Norse name and roughly means "the ... one" (Durin reads as something like "the sleepy one").
-- Women joined their husband's family rather than keeping their own line, which is part of why they appear so rarely in the recorded genealogies. [Tolkien Gateway](https://tolkiengateway.net/wiki/Dwarf-women) points out a telling detail: when a son shows up in the family tree a full 110 years younger than his father, that gap usually marks an unnamed elder daughter in between.
+A full dwarf introduction stacks in a clear order:
 
-There is no inherited surname in the human sense. A dwarf belongs to a house and a king's line, and the patronymic carries that weight instead. When you want depth, stack two or three generations and let the recitation do the work.
+**Outer Name + Epithet + Patronymic**
 
-## epithet_traditions_md
+The model to copy is the most famous dwarf in fantasy:
 
-An epithet is the one public byname a dwarf actually earns. It is descriptive, never secret, and it sticks because of something the dwarf did or something everyone can see.
+**Thorin Oakenshield, son of Thráin**
 
-The canonical models point two directions. Some are translated into the Common Speech for outsiders, like Thorin Oakenshield (named for the oak branch he used as a shield) or Dáin Ironfoot. Others stay in harsh Khuzdul or hint at it, like the First Age warrior Azaghâl.
+"Thorin" is the public outer name. "Oakenshield" is the epithet he earned. "Son of Thráin" is the patronymic, his claim to the line of kings.
 
-When you invent one, keep it grounded in dwarf life: stone, the forge, mining, battle, and beards. Good invented examples in the same spirit are Stonebeard, Grudgebearer, Goldhand, and Ironheart. Stay away from grand doom-laden titles and away from weapons dwarves do not favor. A dwarf is far more likely to be Mattockstroke or Anvilborn than anything that sounds like an elf-lord's war-title.
+You will not always use all three. A common dwarf might just be Borin. A warrior might be Borin Ironbrow. A king reciting his pedigree might be Borin Ironbrow, son of Dráin, son of Thrór. Build the outer name first; everything else hangs off it.
 
-## subfaction_notes_md
+Think of the layers this way. The outer name is the dwarf. The epithet is what they did. The patronymic is who they answer to.
 
-Dwarves split into seven houses, founded by the Seven Fathers Aulë made. Most names you generate suit any of them, but the flavor shifts house to house, and a little care makes a character feel placed.
+## What Dwarf Names Should Sound Like
 
-**Longbeards (Durin's Folk).** The line you know best, kings of Khazad-dûm and later Erebor. Their roster is the most Dvergatal-heavy: Durin, Thráin, Thorin, Balin. If you want a name that reads as obviously "Tolkien dwarf," lean here.
+A dwarf name should sound like it was quarried.
 
-**Firebeards and Broadbeams.** Founded in the Blue Mountains at Nogrod and Belegost, these were the great First Age smiths and stoneworkers. Telchar of Nogrod, who forged Narsil, came from this side. Names with a forge or metal feel sit naturally with them.
+Hard consonants, short vowels, and weight. If the name glides or lilts, it has wandered into elf country and needs to start over. Reach for three kinds of sound.
 
-**Ironfists, Stiffbeards, Blacklocks, and Stonefoots.** The eastern houses Tolkien barely described. Because the canon is nearly silent, they are the most open ground for a homebrew character. You can give them slightly different sound textures without contradicting anything.
+### Heavy onsets
 
-A separate case worth knowing: the **Petty-dwarves**, an exiled, dwindling people whose last members were Mím and his sons. Their names feel older and stranger than the mainstream houses, a useful note if you want an outsider dwarf.
+Start the name with a consonant cluster that takes effort to say:
 
-## dos_and_donts_md
+**Thr-, Dr-, Gr-, Br-, Kr-, Bj-**
 
-**Do keep it short and hard.** One or two syllables, heavy consonants. Thorin and Dáin land; a four-syllable flowing name does not.
+These give the name a running start of pure stone. Think Thráin, Dwalin, Grór.
 
-**Don't use apostrophes.** Dwarf outer names have none. Save the circumflex-vowel, hyphen-free Khuzdul look (Azaghâl) for a rare epithet, not a given name.
+### Blunt endings
 
-**Do treat the true name as unwritten.** Your character has a secret Khuzdul inner name. Reference that it exists, never reveal it. That restraint is more authentically dwarven than any name you could pick.
+Close the name on something that stops hard:
 
-**Don't reach for elf sounds.** If the name glides, lilts, or ends in something airy, it has wandered into the wrong tradition. Dwarves sound blunt.
+**-in, -ur, -or, -ain, -li, -ar**
 
-**Do earn the epithet.** Oakenshield came from a real moment with an oak branch. Tie Stonebeard or Grudgebearer to something your character actually did or visibly is.
+No trailing vowels drifting off into air. The name should end like a door shutting. Bombur. Nori. Dáin.
 
-**Don't pile up grand titles.** "Doom"-this and "Dread"-that read as villain branding. Dwarf epithets honor craft, stone, and deeds.
+### One heavy vowel
 
-**Do recite the line.** For formal weight, chain the patronymic: "Nori son of Gróin." It costs nothing and sounds exactly right.
+On roughly a third of names, drop in a single long accented vowel to add weight:
 
-**Don't give a dwarf a spear-name or a horse-name.** Their pride is the axe, the hammer, the pick, and the worked stone. Name from the deep, not the open field.
+**á, ó, í, ú**
 
-## fun_facts_md
+Glóin and Dáin carry their whole gravity in that one stressed mark. Use it once, never twice.
 
-Here are a few details that tend to surprise people.
+Put those together and a fresh dwarf name almost builds itself. A surface elf name floats. A dwarf name lands.
 
-- **Gandalf is a dwarf name.** It sits right there in the same Old Norse Dvergatal list Tolkien mined for his dwarves, meaning roughly "staff-elf." He borrowed it for the wizard instead.
+## How to Build a Dwarf Outer Name
 
-- **Nobody knows a single true dwarf name.** Because the inner names were never written down, even on tombs, Tolkien left us with essentially zero genuine Khuzdul personal names. The secrecy is real, not just in-story flavor.
+The fastest method is to fuse a heavy front piece to a blunt ending.
 
-- **The whole battle-cry survives, though.** "Baruk Khazâd! Khazâd ai-mênu!" ("Axes of the Dwarves! The Dwarves are upon you!") is one of the few full Khuzdul phrases [Tolkien Gateway preserves](https://tolkiengateway.net/wiki/Dwarves).
+Start with a front piece:
 
-- **"Dwarrowdam" is fan-made.** That charming old-sounding word for a dwarf-woman is not Tolkien's. Wiktionary traces it to fans coining it from Old English bits in the 2010s.
+* Thr
+* Bal
+* Dur
+* Gró
+* Bj
+* Frar
+* Kaz
+* Dwa
+* Hjal
+* Vond
 
-- **The name means "secret."** Scholars suspect the shared T-H-R consonants in Thorin, Thráin, and Thrór hide a Khuzdul word, possibly tied to hiddenness, which is a very dwarvish joke to bury inside a name.
+Then add an ending:
 
-## cultural_context_md
+* in
+* ur
+* ain
+* li
+* dur
+* nik
+* gar
+* vi
+* rok
+* din
 
-If dwarf names feel Norse, that is because they essentially are. Tolkien was a philologist before he was a novelist, and when he needed a stock of dwarf names for The Hobbit he turned to the [Dvergatal in the Völuspá](https://en.wikipedia.org/wiki/Dwarves_in_Middle-earth), a medieval Icelandic catalogue of dwarf-names. Thorin, Fíli, Kíli, Óin, Glóin, and a dozen more come almost unchanged from that poem.
+Now slam them together.
 
-Khuzdul is the deeper invention and the more original one. Tolkien built it to feel Semitic rather than Germanic, using triconsonantal roots in the manner of Hebrew or Arabic, where a fixed frame of consonants carries the meaning and the vowels shift around it. The root KH-Z-D gives Khazâd (the dwarves' own name for themselves) and Khuzdul (their language). That contrast was deliberate: the public Norse-sounding names sit on top of a hidden tongue that sounds nothing like the speech of their neighbors, mirroring the dwarves' own guardedness.
+Examples:
 
-The cultural logic ties it together. Tolkien's dwarves are secretive, proud, slow to forgive, and devoted to craft and lineage. A two-name system, one for the world and one kept forever private, is exactly what such a people would build.
+* **Thrain** → Thr + ain
+* **Balur** → Bal + ur
+* **Gródur** → Gró + dur
+* **Frargar** → Frar + gar
+* **Kazrok** → Kaz + rok
+* **Hjaldin** → Hjal + din
+* **Vondnik** → Vond + nik
+* **Dwavi** → Dwa + vi
 
-## famous_examples_md
+Say each one out loud. If it sounds like it could be barked across a forge, you have it. If it sounds like a name an elf would sing, sand off the soft parts and try again.
 
-A few canonical dwarves worth knowing, each a clean model for a different kind of name:
+One rule above all: **no apostrophes.** Dwarf outer names have none. The circumflex-vowel Khuzdul look, like Azaghâl, is for the occasional epithet, not the given name.
 
-- **Durin the Deathless** is the eldest of the Seven Fathers and the founder of Khazad-dûm, his name reborn down the ages through a line of kings all called Durin.
-- **Thorin Oakenshield** leads the company in The Hobbit and shows the full stack: outer name, earned epithet, royal line.
-- **Balin son of Fundin** is the friendly old dwarf of The Hobbit who later dies trying to retake Moria; his tomb gives us that famous lesson about outer names.
-- **Dáin Ironfoot** of the Iron Hills is the warrior-king whose epithet is pure dwarvish, naming a body and a quality.
-- **Dís** is the only named dwarf-woman in Tolkien's writings, sister of Thorin and mother of Fíli and Kíli.
-- **Telchar** of Nogrod is the legendary First Age smith who forged Narsil and the knife Angrist.
-- **Narvi** made the West-gate of Moria and is remembered in its inscription beside the elf Celebrimbor.
+## Male and Female Dwarf Names
 
-## inspiration_sources_md
+Tolkien left dwarf-women almost entirely off the page. Only one is named in all his published work: **Dís**, sister of Thorin. The fan-run [Tolkien Gateway wiki](https://tolkiengateway.net/wiki/Dwarf-women) points out she is recorded only because her sons Fíli and Kíli died young and gallantly.
+
+That scarcity is freeing, not limiting.
+
+### Male dwarf names
+
+The standard pattern. Heavy onset, blunt ending, one or two syllables.
+
+Examples:
+
+* Borin
+* Thraldur
+* Grumni
+* Dalgor
+* Kraddin
+* Hjaltek
+* Skulbar
+
+### Female dwarf names
+
+Same hard Norse phonology, often a touch shorter, frequently ending in **-ís, -dís, -rún, or -unn**.
+
+Examples:
+
+* Dísa
+* Hreldís
+* Skaldrún
+* Thravís
+* Gildrun
+* Bromís
+
+A dwarf-woman often traveled abroad passing as male anyway, dressed and voiced alike. So do not feel boxed into soft sounds. A female dwarf name should ring like stone too. The only real difference is the ending.
+
+## Epithets: The Names Dwarves Earn
+
+A dwarf does not collect a flattering nickname. A dwarf earns a hard, true one.
+
+The epithet is the single public byname a dwarf is given for a deed, a craft, or something everyone can plainly see. It sticks because it is accurate. **Thorin Oakenshield** got his name from the oak branch he raised as a shield in battle. **Dáin Ironfoot** got his from exactly what it sounds like.
+
+Build yours from dwarf life: stone, forge, mining, battle, beards, gold, and grudges.
+
+Good invented examples:
+
+* Stonebeard
+* Grudgebearer
+* Goldhand
+* Anvilborn
+* Deepdelver
+* Mattockstroke
+* Ironheart
+
+There is also a rarer, harsher style that hints at Khuzdul itself, like the First Age warrior **Azaghâl**, all circumflex vowels and three-consonant roots. Use that flavor sparingly, for a dwarf who feels especially old or grim.
+
+Two things to avoid. Skip grand, doom-laden titles, which read as villain branding rather than dwarven honor. And never name a dwarf for a weapon they would scorn. A dwarf is Mattockstroke or Hammerfast, never anything built around a spear or a horse. Their pride is the axe, the pick, and the worked stone.
+
+## Patronymics and the Line of Kings
+
+Lineage is where a dwarf's pride lives, and it shows up the moment they introduce themselves formally.
+
+The form is a chain: **"Thorin son of Thráin son of Thrór."** Each link is another rung on the ladder back to a king, and a dwarf of noble blood will recite the whole thing without a flicker of embarrassment.
+
+A few things to keep straight:
+
+* **The chain uses outer names only.** The true Khuzdul names never enter a public genealogy.
+* **There is no inherited surname** in the human sense. A dwarf belongs to a house and a king's line, and the patronymic carries that weight instead.
+* **The real Khuzdul mark of "son of" is the suffix -ul.** The familiar -in ending on Durin is not a patronymic; it is just part of the borrowed Norse name. The Dwarrow Scholar, a fan site that reconstructs dwarvish in painstaking detail, [lays this distinction out well](https://thedwarrowscholar.com/2012/04/27/namingconventions/).
+* **Women joined their husband's family** rather than keeping their own line, which is part of why they vanish from the recorded genealogies.
+
+When you want depth, stack two or three generations and let the recitation do the work. It costs nothing and sounds exactly right.
+
+## Dwarf Names by House
+
+Dwarves split into seven houses, founded by the Seven Fathers Aulë made. Most names suit any of them, but the flavor shifts, and a little care makes a character feel placed.
+
+### Longbeards (Durin's Folk)
+
+The line you know best, kings of Khazad-dûm and later Erebor. Their roster is the most Dvergatal-heavy: Durin, Thráin, Thorin, Balin. If you want a name that reads as unmistakably "Tolkien dwarf," lean here.
+
+### Firebeards and Broadbeams
+
+The Blue Mountains smiths of Nogrod and Belegost, greatest stoneworkers of the First Age. Telchar, who forged Narsil, came from this side. Names with a forge or metal feel sit naturally with them.
+
+### The Eastern Houses
+
+Ironfists, Stiffbeards, Blacklocks, and Stonefoots. Tolkien barely described them, which makes them the most open ground for a homebrew character. You can shift their sound texture slightly without contradicting any canon.
+
+### The Petty-dwarves
+
+A separate, tragic case. An exiled, dwindling people whose last members were Mím and his sons. Their names should feel older and stranger than the mainstream houses, a useful note if you want an outsider dwarf who unsettles the others.
+
+## Dwarf Name Examples
+
+Ready-to-use names, grouped by the kind of dwarf you need.
+
+### Male warrior names
+
+* Borin Ironbrow
+* Thraldur Grudgebearer
+* Dalgor Stonehelm
+* Kraddin Axefast
+* Grumni Deepdelver
+* Hjaltek Anvilborn
+* Vondak Hammerfast
+* Skulbar Oathkeeper
+
+### Female dwarf names
+
+* Dísa Goldweaver
+* Hreldís Stonebraid
+* Skaldrún Emberhand
+* Thravís Ironheart
+* Gildrun Deepvein
+* Bromís Grudgekeeper
+
+### King and noble names
+
+* Thrór son of Náric
+* Dáivi Ironcrown
+* Brunin son of Frór son of Dwálin
+* Grór Stonecrown
+* Náric the Unbowed
+
+### Smith and craftsman names
+
+* Telmar Goldhand
+* Norvi Anvilborn
+* Kazrok Forgewright
+* Bjaldur Brightdelver
+* Frargar Stonebeard
+
+### Petty-dwarf and outcast names
+
+* Mírok the Dwindled
+* Skulnar No-House
+* Hregli Lastdelver
+* Vondnik the Forgotten
+
+## Dwarf Naming Dos and Don'ts
+
+### Do keep it short and hard
+
+One or two syllables, heavy consonants. Thorin and Dáin land. A four-syllable flowing name does not.
+
+### Don't use apostrophes
+
+Dwarf outer names have none. Save the circumflex-vowel Khuzdul look (Azaghâl) for a rare epithet, never a given name.
+
+### Do treat the true name as unwritten
+
+Your character has a secret Khuzdul inner name. Reference that it exists. Never reveal it. That restraint is the most dwarven choice you can make.
+
+### Don't reach for elf sounds
+
+If the name glides, lilts, or trails off into air, it has wandered into the wrong tradition. Compare the flowing **Legolas** to the blunt **Glóin**. You want the second one.
+
+### Do earn the epithet
+
+Oakenshield came from a real moment with an oak branch. Tie Stonebeard or Grudgebearer to something your character actually did or visibly is.
+
+### Don't copy the canon names
+
+Thorin, Balin, Gimli, and Durin are taken. Borrow the recipe, not the finished dish. Shift a consonant or a vowel and make a fresh one: Thráin becomes Brunin, Dáin becomes Náic.
+
+### Do recite the line
+
+For formal weight, chain the patronymic: "Nori son of Gróin." It costs nothing and sounds exactly right.
+
+## Famous Dwarf Names and What They Teach
+
+### Durin the Deathless
+
+The eldest of the Seven Fathers and founder of Khazad-dûm. His name was reborn down the ages through a whole line of kings all called Durin, which tells you how much a dwarf name can carry: not just a person, but a promise.
+
+### Thorin Oakenshield
+
+The leader of the company in *The Hobbit*, and the cleanest model for the full stack. Outer name, earned epithet, royal line, all in three words.
+
+### Balin son of Fundin
+
+The friendly old dwarf of *The Hobbit* who later dies trying to retake Moria. His tomb gives us the famous lesson: even carved in stone for eternity, a dwarf shows only his outer name.
+
+### Dáin Ironfoot
+
+The warrior-king of the Iron Hills, whose epithet is pure dwarvish. It names a body part and a quality, and it sounds like a man you do not want to meet in a tunnel.
+
+### Dís
+
+The only named dwarf-woman in all of Tolkien's writings. Her short, hard name proves female dwarf names follow the same stone-blunt rules as the men's.
+
+### Telchar
+
+The legendary First Age smith of Nogrod who forged Narsil and the knife Angrist. A craftsman's name, remembered for what his hands made rather than what his axe broke.
+
+## A Simple Dwarf Name Generator Formula
+
+When you need a name fast, run these four steps.
+
+### Step 1: Choose the role
+
+* King or noble
+* Warrior
+* Smith or craftsman
+* Common dwarf
+* Petty-dwarf outcast
+
+### Step 2: Build the outer name
+
+Pick a heavy front piece and a blunt ending and fuse them:
+
+* Thr / Bal / Dur / Gró / Kaz / Hjal
+* + in / ur / ain / dur / rok / din
+
+For a noble, add one accented vowel: Thrór, Dáin, Glóin.
+
+### Step 3: Earn an epithet (optional)
+
+Material or element + body part or deed:
+
+* Iron + foot, Stone + beard, Gold + hand, Grudge + bearer, Deep + delver
+
+### Step 4: Recite the line (optional)
+
+Add "son of" or "daughter of" plus another outer name. Chain two or three for a king:
+
+* Borin Ironbrow, son of Dráin, son of Thrór
+
+If the finished name sounds like it could be hammered into a gate, you are done.
+
+## Where to Read More
 
 If you want to go deeper, start here.
 
-- **The Hobbit and The Lord of the Rings, especially Appendix A ("Durin's Folk") and Appendix F.** This is where Tolkien lays out the outer-name rule and the secrecy of the true names. Primary source, and short.
-- **The [Völuspá and its Dvergatal](https://en.wikipedia.org/wiki/Dwarves_in_Middle-earth).** The Old Norse poem Tolkien borrowed from. Read the dwarf-roll and you will recognize half the company from The Hobbit.
-- **[Tolkien Gateway's articles on the Dwarves, Khuzdul, and Dwarf-women](https://tolkiengateway.net/wiki/Khuzdul).** Well-sourced and good for chasing specific details to their canonical citations.
-- **The Dwarrow Scholar's [naming-conventions write-up](https://thedwarrowscholar.com/2012/04/27/namingconventions/).** A fan resource, but careful and useful on the four-name model and the -ul suffix. Treat its neo-Khuzdul reconstructions as enthusiast work rather than canon.
+- **The appendices to *The Lord of the Rings*** — Appendix A ("Durin's Folk") and Appendix F (on Middle-earth's languages). This is where Tolkien himself lays out the outer-name custom and the secrecy of the true names. Primary source, and short.
+- **The *Völuspá* and its Dvergatal.** The medieval Norse poem whose "roll of the dwarves" Tolkien mined for names. Read the dwarf-roll and you will recognize half the company from *The Hobbit*.
+- **The fan-run [Tolkien Gateway wiki](https://tolkiengateway.net/wiki/Khuzdul)**, especially its articles on the Dwarves and on Khuzdul. Well-sourced, and good for chasing a detail back to its canonical citation.
+- **The [Dwarrow Scholar](https://thedwarrowscholar.com/2012/04/27/namingconventions/)**, a fan site that reconstructs dwarvish in depth. Useful on the four-name model and the -ul suffix, as long as you treat its neo-Khuzdul as enthusiast work rather than canon.
+
+## Final Thoughts: What Makes a Dwarf Name Work?
+
+A great dwarf name should feel like it was made, not chosen.
+
+It should be hard, but not ugly.
+
+Old, but never tired.
+
+Plain on the surface, with something deeper kept out of sight.
+
+The best dwarf names sound like a word struck from stone in a hall lit by forge-fire, where the speaker means every syllable and keeps the truest one to himself.
+
+When in doubt, remember the rule:
+
+**The outer name is the iron face. The epithet is the deed. The true name is never yours to give.**
+
+Build the face well, and the dwarf will sound like he was already old when the mountains were young.

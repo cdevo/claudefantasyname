@@ -522,10 +522,15 @@ ${state.config ? `GENERATION RULES:\n${state.config.generation_rules}\n\nCONFIG:
     if (PHASES.indexOf(startPhase) <= PHASES.indexOf("drafting")) {
       log("▶ Phase 4 — guide drafting");
       const text = await turn(draftingPrompt());
-      const { sections } = extractJson<{ sections: Record<string, string> }>(text);
-      state.outputSummary.sections_drafted = Object.keys(sections).length;
+      const { sections } = extractJson<{
+        sections: { heading: string | null; body_md: string }[];
+      }>(text);
+      state.outputSummary.sections_drafted = sections.length;
 
-      await supabase.from("entities").update(sections).eq("id", state.entityId);
+      await supabase
+        .from("entities")
+        .update({ sections })
+        .eq("id", state.entityId);
       await writeFile(
         path.join(runsDir, "sections.json"),
         JSON.stringify(sections, null, 2),
@@ -603,7 +608,7 @@ ${state.config ? `GENERATION RULES:\n${state.config.generation_rules}\n\nCONFIG:
       })
       .eq("id", runId);
 
-    log(`\n✓ Run complete. Cost $${cost.costUsd.toFixed(2)} · ${state.outputSummary.inserted} pending components · review at /admin/curate/${entitySlug} and /preview/${entitySlug}`);
+    log(`\n✓ Run complete. Cost $${cost.costUsd.toFixed(2)} · ${state.outputSummary.inserted} pending components · review at /admin/curate/${categorySlug}/${entitySlug} and /preview/${categorySlug}/${entitySlug}`);
   } catch (err) {
     if (err instanceof CostHardStopError) {
       await failRun("failed", err.message);
@@ -667,14 +672,10 @@ async function composeDraftFile(
     )
     .join("\n");
 
-  const SECTION_KEYS = [
-    "intro_md", "lore_md", "naming_conventions_md", "gender_notes_md",
-    "lineage_structure_md", "epithet_traditions_md", "subfaction_notes_md",
-    "dos_and_donts_md", "fun_facts_md", "cultural_context_md",
-    "famous_examples_md", "inspiration_sources_md",
-  ];
-  const body = SECTION_KEYS.filter((k) => entity[k])
-    .map((k) => `## ${k}\n\n${entity[k]}`)
+  const sections =
+    (entity.sections as { heading: string | null; body_md: string }[]) ?? [];
+  const body = sections
+    .map((s) => (s.heading ? `## ${s.heading}\n\n${s.body_md}` : s.body_md))
     .join("\n\n");
 
   return `---
@@ -694,8 +695,8 @@ supports_epithet: ${entity.supports_epithet}
 epithet_label: ${entity.epithet_label ?? "null"}
 length_options: ${JSON.stringify(entity.length_options)}
 
-meta_title: ${yamlEscape(fin.meta_title)}
-meta_description: ${yamlEscape(fin.meta_description)}
+meta_title: "${yamlEscape(fin.meta_title)}"
+meta_description: "${yamlEscape(fin.meta_description)}"
 keyword_target: ${fin.keyword_target}
 
 sources:
